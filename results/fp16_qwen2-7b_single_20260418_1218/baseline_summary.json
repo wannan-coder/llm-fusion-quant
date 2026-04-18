@@ -1,0 +1,31 @@
+{
+  "model": "qwen2-7b",
+  "config": "configs/baseline.yaml",
+  "gpu_mode": "single",
+  "output_dir": "results/fp16_qwen2-7b_single_20260418_1218",
+  "reserve_gb": 3.0,
+  "profiling": {
+    "512": {
+      "status": "ok",
+      "ttft_ms": 51.74,
+      "decode_tokens_per_sec": 55.54,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 14632.5
+    },
+    "2048": {
+      "status": "ok",
+      "ttft_ms": 204.75,
+      "decode_tokens_per_sec": 51.57,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 14926.2
+    },
+    "4096": {
+      "status": "ok",
+      "ttft_ms": 429.11,
+      "decode_tokens_per_sec": 46.58,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 15317.3
+    }
+  },
+  "total_elapsed_sec": 112.38
+}

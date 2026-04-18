@@ -1,0 +1,12 @@
+{
+  "model": "qwen2-7b-awq",
+  "config": "configs/awq.yaml",
+  "awq_path": "./models/qwen2-7b-awq",
+  "gpu_mode": "single",
+  "output_dir": "results/awq_w4g128_single_20260418_1218",
+  "reserve_gb": 2.0,
+  "ppl": "ERROR: If passing a string for `device_map`, please choose 'auto', 'balanced', 'balanced_low_0' or 'sequential'.",
+  "zeroshot": "ERROR: If passing a string for `device_map`, please choose 'auto', 'balanced', 'balanced_low_0' or 'sequential'.",
+  "profiling": "ERROR: If passing a string for `device_map`, please choose 'auto', 'balanced', 'balanced_low_0' or 'sequential'.",
+  "total_elapsed_sec": 12.0
+}

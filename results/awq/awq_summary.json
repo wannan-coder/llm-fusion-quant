@@ -1,0 +1,60 @@
+{
+  "model": "qwen2-7b-awq",
+  "config": "configs/awq.yaml",
+  "hardware": "4x RTX 4090 (23.5 GB each)",
+  "quantization": {
+    "bits": 4,
+    "group_size": 128,
+    "zero_point": true,
+    "version": "GEMM",
+    "calibration": {
+      "dataset": "wikitext-2-train",
+      "n_samples": 128,
+      "seq_len": 512
+    },
+    "quantize_sec": 435.0,
+    "disk_size_mb": 5323.7,
+    "fp16_weight_mem_mb": 14525.6
+  },
+  "ppl": 7.3432,
+  "zeroshot": {
+    "piqa": {
+      "acc": 0.791077,
+      "acc_norm": 0.811752
+    },
+    "hellaswag": {
+      "acc": 0.587532,
+      "acc_norm": 0.781318
+    },
+    "lambada_openai": {
+      "acc": 0.730448,
+      "perplexity": 3.420696
+    },
+    "winogrande": {
+      "acc": 0.719021
+    }
+  },
+  "profiling": {
+    "512": {
+      "ttft_ms": 145.95,
+      "decode_tokens_per_sec": 29.47,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 12888.7,
+      "status": "ok"
+    },
+    "2048": {
+      "ttft_ms": 251.24,
+      "decode_tokens_per_sec": 28.72,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 13187.6,
+      "status": "ok"
+    },
+    "4096": {
+      "ttft_ms": 503.82,
+      "decode_tokens_per_sec": 10.03,
+      "actual_new_tokens": 6,
+      "peak_memory_mb": 13784.9,
+      "status": "ok"
+    }
+  }
+}

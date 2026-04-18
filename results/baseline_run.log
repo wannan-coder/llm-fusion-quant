@@ -1,0 +1,194 @@
+[INFO] 
+============================================================
+[INFO] [ 1/3 ] WikiText-2 Perplexity
+[INFO] ============================================================
+[INFO] GPU 0 (NVIDIA GeForce RTX 4090): total=23.5GB  free=22.5GB  → max_memory=20GiB
+[INFO] GPU 1 (NVIDIA GeForce RTX 4090): total=23.5GB  free=22.5GB  → max_memory=20GiB
+[INFO] GPU 2 (NVIDIA GeForce RTX 4090): total=23.5GB  free=22.5GB  → max_memory=20GiB
+[INFO] GPU 3 (NVIDIA GeForce RTX 4090): total=23.5GB  free=18.9GB  → max_memory=17GiB
+[INFO] 加载模型: ./models/qwen2-7b  dtype=float16
+[INFO] max_memory 配置: {0: '20GiB', 1: '20GiB', 2: '20GiB', 3: '17GiB'}
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:33,  3.61it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:04, 76.58it/s]Loading weights:  12%|█▏        | 42/339 [00:00<00:03, 90.41it/s]Loading weights:  19%|█▉        | 64/339 [00:00<00:02, 112.43it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:02, 113.90it/s]Loading weights:  29%|██▉       | 100/339 [00:00<00:01, 121.48it/s]Loading weights:  34%|███▎      | 114/339 [00:01<00:01, 123.63it/s]Loading weights:  40%|████      | 136/339 [00:01<00:01, 133.72it/s]Loading weights:  44%|████▍     | 150/339 [00:01<00:01, 126.30it/s]Loading weights:  51%|█████     | 172/339 [00:01<00:01, 145.10it/s]Loading weights:  55%|█████▌    | 187/339 [00:01<00:01, 135.30it/s]Loading weights:  61%|██████▏   | 208/339 [00:01<00:00, 137.85it/s]Loading weights:  65%|██████▌   | 222/339 [00:01<00:00, 124.99it/s]Loading weights:  72%|███████▏  | 244/339 [00:02<00:00, 133.33it/s]Loading weights:  76%|███████▌  | 258/339 [00:02<00:00, 130.24it/s]Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 140.03it/s]Loading weights:  87%|████████▋ | 294/339 [00:02<00:00, 130.95it/s]Loading weights:  93%|█████████▎| 316/339 [00:02<00:00, 137.48it/s]Loading weights:  97%|█████████▋| 330/339 [00:02<00:00, 127.15it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 125.13it/s]
+[INFO] 模型加载完成，参数量: 7.62B
+[INFO] 加载数据集 wikitext/wikitext-2-raw-v1 split=test ...
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'wikitext' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+[ERROR] `trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'wikitext' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md "HTTP/1.1 200 OK"
+[INFO] HTTP Request: GET https://huggingface.co/api/resolve-cache/datasets/Salesforce/wikitext/b08601e04326c79dfdd32d625aee71d232d685c3/README.md "HTTP/1.1 200 OK"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py "HTTP/1.1 404 Not Found"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/revision/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/.huggingface.yaml "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/.huggingface.yaml "HTTP/1.1 404 Not Found"
+[INFO] HTTP Request: GET https://datasets-server.huggingface.co/info?dataset=wikitext "HTTP/1.1 404 Not Found"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1?recursive=true&expand=false "HTTP/1.1 200 OK"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3?recursive=false&expand=false "HTTP/1.1 200 OK"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/dataset_infos.json "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/dataset_infos.json "HTTP/1.1 404 Not Found"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1?recursive=true&expand=false "HTTP/1.1 200 OK"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet "HTTP/1.1 302 Found"
+[INFO] HTTP Request: GET https://huggingface.co/api/datasets/Salesforce/wikitext/xet-read-token/b08601e04326c79dfdd32d625aee71d232d685c3 "HTTP/1.1 200 OK"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/train-00000-of-00001.parquet "HTTP/1.1 302 Found"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet "HTTP/1.1 307 Temporary Redirect"
+[INFO] HTTP Request: HEAD https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet "HTTP/1.1 302 Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[WARNING] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  GPU 0 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=2.75GB  reserved=2.75GB  free=19.8GB
+  GPU 1 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=3.91GB  reserved=3.91GB  free=18.6GB
+  GPU 2 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=3.91GB  reserved=3.91GB  free=18.6GB
+  GPU 3 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=3.62GB  reserved=3.62GB  free=15.3GB
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 291406.70 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 681592.27 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 687141.43 examples/s]
+[INFO] tokenizing ...
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 32768). Running this sequence through the model will result in indexing errors
+[INFO] 总 token 数: 299,078
+PPL chunks:   0%|          | 0/147 [00:00<?, ?it/s]PPL chunks:   1%|          | 1/147 [00:00<01:48,  1.35it/s]PPL chunks:   1%|▏         | 2/147 [00:00<01:05,  2.20it/s]PPL chunks:   2%|▏         | 3/147 [00:01<00:52,  2.77it/s]PPL chunks:   3%|▎         | 4/147 [00:01<00:45,  3.14it/s]PPL chunks:   3%|▎         | 5/147 [00:01<00:41,  3.40it/s]PPL chunks:   4%|▍         | 6/147 [00:02<00:39,  3.58it/s]PPL chunks:   5%|▍         | 7/147 [00:02<00:37,  3.70it/s]PPL chunks:   5%|▌         | 8/147 [00:02<00:36,  3.78it/s]PPL chunks:   6%|▌         | 9/147 [00:02<00:35,  3.84it/s]PPL chunks:   7%|▋         | 10/147 [00:03<00:35,  3.89it/s]PPL chunks:   7%|▋         | 11/147 [00:03<00:34,  3.91it/s]PPL chunks:   8%|▊         | 12/147 [00:03<00:34,  3.93it/s]PPL chunks:   9%|▉         | 13/147 [00:03<00:33,  3.94it/s]PPL chunks:  10%|▉         | 14/147 [00:04<00:33,  3.95it/s]PPL chunks:  10%|█         | 15/147 [00:04<00:33,  3.96it/s]PPL chunks:  11%|█         | 16/147 [00:04<00:33,  3.97it/s]PPL chunks:  12%|█▏        | 17/147 [00:04<00:32,  3.97it/s]PPL chunks:  12%|█▏        | 18/147 [00:05<00:32,  3.97it/s]PPL chunks:  13%|█▎        | 19/147 [00:05<00:32,  3.97it/s]PPL chunks:  14%|█▎        | 20/147 [00:05<00:31,  3.98it/s]PPL chunks:  14%|█▍        | 21/147 [00:05<00:31,  3.98it/s]PPL chunks:  15%|█▍        | 22/147 [00:06<00:31,  3.98it/s]PPL chunks:  16%|█▌        | 23/147 [00:06<00:31,  3.98it/s]PPL chunks:  16%|█▋        | 24/147 [00:06<00:30,  3.97it/s]PPL chunks:  17%|█▋        | 25/147 [00:06<00:30,  3.98it/s]PPL chunks:  18%|█▊        | 26/147 [00:07<00:30,  3.98it/s]PPL chunks:  18%|█▊        | 27/147 [00:07<00:30,  3.98it/s]PPL chunks:  19%|█▉        | 28/147 [00:07<00:29,  3.98it/s]PPL chunks:  20%|█▉        | 29/147 [00:07<00:29,  3.97it/s]PPL chunks:  20%|██        | 30/147 [00:08<00:29,  3.98it/s]PPL chunks:  21%|██        | 31/147 [00:08<00:29,  3.97it/s]PPL chunks:  22%|██▏       | 32/147 [00:08<00:28,  3.98it/s]PPL chunks:  22%|██▏       | 33/147 [00:08<00:28,  3.97it/s]PPL chunks:  23%|██▎       | 34/147 [00:09<00:28,  3.97it/s]PPL chunks:  24%|██▍       | 35/147 [00:09<00:28,  3.98it/s]PPL chunks:  24%|██▍       | 36/147 [00:09<00:27,  3.98it/s]PPL chunks:  25%|██▌       | 37/147 [00:09<00:27,  3.98it/s]PPL chunks:  26%|██▌       | 38/147 [00:10<00:27,  3.98it/s]PPL chunks:  27%|██▋       | 39/147 [00:10<00:27,  3.98it/s]PPL chunks:  27%|██▋       | 40/147 [00:10<00:26,  3.98it/s]PPL chunks:  28%|██▊       | 41/147 [00:10<00:26,  3.98it/s]PPL chunks:  29%|██▊       | 42/147 [00:11<00:26,  3.98it/s]PPL chunks:  29%|██▉       | 43/147 [00:11<00:26,  3.98it/s]PPL chunks:  30%|██▉       | 44/147 [00:11<00:25,  3.98it/s]PPL chunks:  31%|███       | 45/147 [00:11<00:25,  3.98it/s]PPL chunks:  31%|███▏      | 46/147 [00:12<00:25,  3.97it/s]PPL chunks:  32%|███▏      | 47/147 [00:12<00:25,  3.98it/s]PPL chunks:  33%|███▎      | 48/147 [00:12<00:24,  3.98it/s]PPL chunks:  33%|███▎      | 49/147 [00:12<00:24,  3.98it/s]PPL chunks:  34%|███▍      | 50/147 [00:13<00:24,  3.97it/s]PPL chunks:  35%|███▍      | 51/147 [00:13<00:24,  3.97it/s]PPL chunks:  35%|███▌      | 52/147 [00:13<00:23,  3.98it/s]PPL chunks:  36%|███▌      | 53/147 [00:13<00:23,  3.97it/s]PPL chunks:  37%|███▋      | 54/147 [00:14<00:23,  3.98it/s]PPL chunks:  37%|███▋      | 55/147 [00:14<00:23,  3.97it/s]PPL chunks:  38%|███▊      | 56/147 [00:14<00:22,  3.98it/s]PPL chunks:  39%|███▉      | 57/147 [00:14<00:22,  3.97it/s]PPL chunks:  39%|███▉      | 58/147 [00:15<00:22,  3.97it/s]PPL chunks:  40%|████      | 59/147 [00:15<00:22,  3.97it/s]PPL chunks:  41%|████      | 60/147 [00:15<00:21,  3.97it/s]PPL chunks:  41%|████▏     | 61/147 [00:15<00:21,  3.97it/s]PPL chunks:  42%|████▏     | 62/147 [00:16<00:21,  3.97it/s]PPL chunks:  43%|████▎     | 63/147 [00:16<00:21,  3.97it/s]PPL chunks:  44%|████▎     | 64/147 [00:16<00:20,  3.97it/s]PPL chunks:  44%|████▍     | 65/147 [00:16<00:20,  3.97it/s]PPL chunks:  45%|████▍     | 66/147 [00:17<00:20,  3.97it/s]PPL chunks:  46%|████▌     | 67/147 [00:17<00:20,  3.97it/s]PPL chunks:  46%|████▋     | 68/147 [00:17<00:19,  3.97it/s]PPL chunks:  47%|████▋     | 69/147 [00:17<00:19,  3.97it/s]PPL chunks:  48%|████▊     | 70/147 [00:18<00:19,  3.97it/s]PPL chunks:  48%|████▊     | 71/147 [00:18<00:19,  3.97it/s]PPL chunks:  49%|████▉     | 72/147 [00:18<00:18,  3.97it/s]PPL chunks:  50%|████▉     | 73/147 [00:18<00:18,  3.97it/s]PPL chunks:  50%|█████     | 74/147 [00:19<00:18,  3.97it/s]PPL chunks:  51%|█████     | 75/147 [00:19<00:18,  3.97it/s]PPL chunks:  52%|█████▏    | 76/147 [00:19<00:17,  3.97it/s]PPL chunks:  52%|█████▏    | 77/147 [00:19<00:17,  3.97it/s]PPL chunks:  53%|█████▎    | 78/147 [00:20<00:17,  3.97it/s]PPL chunks:  54%|█████▎    | 79/147 [00:20<00:17,  3.97it/s]PPL chunks:  54%|█████▍    | 80/147 [00:20<00:16,  3.97it/s]PPL chunks:  55%|█████▌    | 81/147 [00:20<00:16,  3.97it/s]PPL chunks:  56%|█████▌    | 82/147 [00:21<00:16,  3.97it/s]PPL chunks:  56%|█████▋    | 83/147 [00:21<00:16,  3.97it/s]PPL chunks:  57%|█████▋    | 84/147 [00:21<00:15,  3.97it/s]PPL chunks:  58%|█████▊    | 85/147 [00:21<00:15,  3.97it/s]PPL chunks:  59%|█████▊    | 86/147 [00:22<00:15,  3.97it/s]PPL chunks:  59%|█████▉    | 87/147 [00:22<00:15,  3.97it/s]PPL chunks:  60%|█████▉    | 88/147 [00:22<00:14,  3.97it/s]PPL chunks:  61%|██████    | 89/147 [00:22<00:14,  3.97it/s]PPL chunks:  61%|██████    | 90/147 [00:23<00:14,  3.97it/s]PPL chunks:  62%|██████▏   | 91/147 [00:23<00:14,  3.97it/s]PPL chunks:  63%|██████▎   | 92/147 [00:23<00:13,  3.97it/s]PPL chunks:  63%|██████▎   | 93/147 [00:23<00:13,  3.97it/s]PPL chunks:  64%|██████▍   | 94/147 [00:24<00:13,  3.97it/s]PPL chunks:  65%|██████▍   | 95/147 [00:24<00:13,  3.97it/s]PPL chunks:  65%|██████▌   | 96/147 [00:24<00:12,  3.97it/s]PPL chunks:  66%|██████▌   | 97/147 [00:24<00:12,  3.97it/s]PPL chunks:  67%|██████▋   | 98/147 [00:25<00:12,  3.97it/s]PPL chunks:  67%|██████▋   | 99/147 [00:25<00:12,  3.97it/s]PPL chunks:  68%|██████▊   | 100/147 [00:25<00:11,  3.97it/s]PPL chunks:  69%|██████▊   | 101/147 [00:25<00:11,  3.97it/s]PPL chunks:  69%|██████▉   | 102/147 [00:26<00:11,  3.97it/s]PPL chunks:  70%|███████   | 103/147 [00:26<00:11,  3.97it/s]PPL chunks:  71%|███████   | 104/147 [00:26<00:10,  3.97it/s]PPL chunks:  71%|███████▏  | 105/147 [00:26<00:10,  3.97it/s]PPL chunks:  72%|███████▏  | 106/147 [00:27<00:10,  3.97it/s]PPL chunks:  73%|███████▎  | 107/147 [00:27<00:10,  3.97it/s]PPL chunks:  73%|███████▎  | 108/147 [00:27<00:09,  3.97it/s]PPL chunks:  74%|███████▍  | 109/147 [00:27<00:09,  3.97it/s]PPL chunks:  75%|███████▍  | 110/147 [00:28<00:09,  3.97it/s]PPL chunks:  76%|███████▌  | 111/147 [00:28<00:09,  3.97it/s]PPL chunks:  76%|███████▌  | 112/147 [00:28<00:08,  3.97it/s]PPL chunks:  77%|███████▋  | 113/147 [00:28<00:08,  3.97it/s]PPL chunks:  78%|███████▊  | 114/147 [00:29<00:08,  3.97it/s]PPL chunks:  78%|███████▊  | 115/147 [00:29<00:08,  3.97it/s]PPL chunks:  79%|███████▉  | 116/147 [00:29<00:07,  3.97it/s]PPL chunks:  80%|███████▉  | 117/147 [00:29<00:07,  3.97it/s]PPL chunks:  80%|████████  | 118/147 [00:30<00:07,  3.97it/s]PPL chunks:  81%|████████  | 119/147 [00:30<00:07,  3.97it/s]PPL chunks:  82%|████████▏ | 120/147 [00:30<00:06,  3.97it/s]PPL chunks:  82%|████████▏ | 121/147 [00:30<00:06,  3.97it/s]PPL chunks:  83%|████████▎ | 122/147 [00:31<00:06,  3.97it/s]PPL chunks:  84%|████████▎ | 123/147 [00:31<00:06,  3.97it/s]PPL chunks:  84%|████████▍ | 124/147 [00:31<00:05,  3.97it/s]PPL chunks:  85%|████████▌ | 125/147 [00:31<00:05,  3.97it/s]PPL chunks:  86%|████████▌ | 126/147 [00:32<00:05,  3.96it/s]PPL chunks:  86%|████████▋ | 127/147 [00:32<00:05,  3.97it/s]PPL chunks:  87%|████████▋ | 128/147 [00:32<00:04,  3.96it/s]PPL chunks:  88%|████████▊ | 129/147 [00:32<00:04,  3.97it/s]PPL chunks:  88%|████████▊ | 130/147 [00:33<00:04,  3.96it/s]PPL chunks:  89%|████████▉ | 131/147 [00:33<00:04,  3.96it/s]PPL chunks:  90%|████████▉ | 132/147 [00:33<00:03,  3.97it/s]PPL chunks:  90%|█████████ | 133/147 [00:33<00:03,  3.97it/s]PPL chunks:  91%|█████████ | 134/147 [00:34<00:03,  3.97it/s]PPL chunks:  92%|█████████▏| 135/147 [00:34<00:03,  3.97it/s]PPL chunks:  93%|█████████▎| 136/147 [00:34<00:02,  3.96it/s]PPL chunks:  93%|█████████▎| 137/147 [00:34<00:02,  3.97it/s]PPL chunks:  94%|█████████▍| 138/147 [00:35<00:02,  3.96it/s]PPL chunks:  95%|█████████▍| 139/147 [00:35<00:02,  3.97it/s]PPL chunks:  95%|█████████▌| 140/147 [00:35<00:01,  3.97it/s]PPL chunks:  96%|█████████▌| 141/147 [00:35<00:01,  3.97it/s]PPL chunks:  97%|█████████▋| 142/147 [00:36<00:01,  3.97it/s]PPL chunks:  97%|█████████▋| 143/147 [00:36<00:01,  3.97it/s]PPL chunks:  98%|█████████▊| 144/147 [00:36<00:00,  3.97it/s]PPL chunks:  99%|█████████▊| 145/147 [00:37<00:00,  3.97it/s]PPL chunks:  99%|█████████▉| 146/147 [00:37<00:00,  3.97it/s]PPL chunks: 100%|██████████| 147/147 [00:37<00:00,  3.94it/s]
+[INFO] PPL = 7.1406  NLL=1.9658  tokens=299,078  chunks=147  skipped=0  elapsed=37.3s
+[INFO] 已保存: ./results/ppl/qwen2-7b_fp16_ppl.json
+[INFO] PPL = 7.1406
+[INFO] 模型已释放，显存已清理
+[INFO] 跳过零样本评测
+[INFO] 
+============================================================
+[INFO] [ 3/3 ] 延迟与显存 Profiling
+[INFO] ============================================================
+[INFO] GPU 0 (NVIDIA GeForce RTX 4090): total=23.5GB  free=19.7GB  → max_memory=18GiB
+[INFO] GPU 1 (NVIDIA GeForce RTX 4090): total=23.5GB  free=18.5GB  → max_memory=17GiB
+[INFO] GPU 2 (NVIDIA GeForce RTX 4090): total=23.5GB  free=18.5GB  → max_memory=17GiB
+[INFO] GPU 3 (NVIDIA GeForce RTX 4090): total=23.5GB  free=15.2GB  → max_memory=14GiB
+[INFO] 加载模型: ./models/qwen2-7b  dtype=float16
+[INFO] max_memory 配置: {0: '18GiB', 1: '17GiB', 2: '17GiB', 3: '14GiB'}
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:53,  2.99it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:04, 75.21it/s]Loading weights:  12%|█▏        | 41/339 [00:00<00:03, 81.84it/s]Loading weights:  19%|█▉        | 65/339 [00:00<00:02, 119.54it/s]Loading weights:  24%|██▎       | 80/339 [00:00<00:02, 122.80it/s]Loading weights:  29%|██▉       | 100/339 [00:00<00:01, 129.35it/s]Loading weights:  34%|███▍      | 115/339 [00:01<00:01, 122.41it/s]Loading weights:  40%|████      | 136/339 [00:01<00:01, 131.54it/s]Loading weights:  44%|████▍     | 150/339 [00:01<00:01, 121.91it/s]Loading weights:  51%|█████     | 172/339 [00:01<00:01, 126.36it/s]Loading weights:  58%|█████▊    | 196/339 [00:01<00:01, 138.30it/s]Loading weights:  62%|██████▏   | 211/339 [00:01<00:00, 131.57it/s]Loading weights:  68%|██████▊   | 232/339 [00:01<00:00, 130.10it/s]Loading weights:  73%|███████▎  | 246/339 [00:02<00:00, 129.06it/s]Loading weights:  79%|███████▉  | 268/339 [00:02<00:00, 135.52it/s]Loading weights:  83%|████████▎ | 282/339 [00:02<00:00, 128.69it/s]Loading weights:  90%|████████▉ | 304/339 [00:02<00:00, 132.87it/s]Loading weights:  94%|█████████▍| 318/339 [00:02<00:00, 130.02it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 123.67it/s]
+[INFO] 模型加载完成，参数量: 7.62B
+[INFO] 
+==================================================
+[INFO] context_length = 512
+[INFO] ==================================================
+[INFO]   预热 forward × 3 ...
+[INFO]   TTFT = 65.74 ms
+[INFO]   预热 generate × 3 ...
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+[INFO]   tokens/s = 48.79  peak_mem = 5718.6 MB
+[INFO] 
+==================================================
+[INFO] context_length = 2048
+[INFO] ==================================================
+[INFO]   预热 forward × 3 ...
+[INFO]   TTFT = 242.08 ms
+[INFO]   预热 generate × 3 ...
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+[INFO]   tokens/s = 46.16  peak_mem = 5939.7 MB
+[INFO] 
+==================================================
+[INFO] context_length = 4096
+[INFO] ==================================================
+[INFO]   预热 forward × 3 ...
+[INFO]   TTFT = 488.08 ms
+[INFO]   预热 generate × 3 ...
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+[INFO]   tokens/s = 42.05  peak_mem = 6233.9 MB
+[INFO] 已保存: ./results/latency/qwen2-7b_fp16_profile.json
+[INFO] 模型已释放，显存已清理
+[INFO] 已保存: ./results/baseline_summary.json
+[INFO] 
+============================================================
+[INFO] 全部完成！
+[INFO]   PPL                : 7.1406
+[INFO]   ctx=  512 tok  TTFT=   65.7ms  tps=  48.8  mem=   5719MB
+[INFO]   ctx= 2048 tok  TTFT=  242.1ms  tps=  46.2  mem=   5940MB
+[INFO]   ctx= 4096 tok  TTFT=  488.1ms  tps=  42.0  mem=   6234MB
+[INFO] ============================================================
+  GPU 0 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=5.51GB  reserved=5.54GB  free=16.9GB
+  GPU 1 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=7.82GB  reserved=7.85GB  free=14.6GB
+  GPU 2 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=7.82GB  reserved=7.85GB  free=14.6GB
+  GPU 3 NVIDIA GeForce RTX 4090: total=23.5GB  allocated=7.25GB  reserved=7.27GB  free=11.6GB

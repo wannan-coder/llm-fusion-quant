@@ -1,0 +1,16 @@
+{
+  "ppl": 7.3432,
+  "nll": 1.993778,
+  "n_tokens": 299078,
+  "n_chunks": 147,
+  "skipped_chunks": 0,
+  "elapsed_sec": 40.52,
+  "memory_snapshot": {
+    "gpu_id": 0,
+    "total_gb": 23.55,
+    "allocated_gb": 0.0,
+    "reserved_gb": 0.0,
+    "free_gb": 22.55,
+    "peak_allocated_gb": 0.0
+  }
+}

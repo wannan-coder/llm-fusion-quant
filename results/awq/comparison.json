@@ -1,0 +1,141 @@
+{
+  "fp16_baseline": {
+    "model": "qwen2-7b",
+    "config": "configs/baseline.yaml",
+    "hardware": "4x RTX 4090 (23.5 GB each)",
+    "dtype": "float16",
+    "ppl": 7.1406,
+    "zeroshot": {
+      "piqa": {
+        "acc": 0.799238,
+        "acc_norm": 0.811752
+      },
+      "hellaswag": {
+        "acc": 0.593408,
+        "acc_norm": 0.787791
+      },
+      "lambada_openai": {
+        "acc": 0.71764,
+        "perplexity": 3.592433
+      },
+      "winogrande": {
+        "acc": 0.722968
+      }
+    },
+    "profiling": {
+      "512": {
+        "ttft_ms": 65.74,
+        "decode_tokens_per_sec": 48.79,
+        "peak_memory_mb": 5718.6
+      },
+      "2048": {
+        "ttft_ms": 242.08,
+        "decode_tokens_per_sec": 46.16,
+        "peak_memory_mb": 5939.7
+      },
+      "4096": {
+        "ttft_ms": 488.08,
+        "decode_tokens_per_sec": 42.05,
+        "peak_memory_mb": 6233.9
+      }
+    }
+  },
+  "awq_w4a16": {
+    "model": "qwen2-7b-awq",
+    "config": "configs/awq.yaml",
+    "hardware": "4x RTX 4090 (23.5 GB each)",
+    "quantization": {
+      "bits": 4,
+      "group_size": 128,
+      "zero_point": true,
+      "version": "GEMM",
+      "calibration": {
+        "dataset": "wikitext-2-train",
+        "n_samples": 128,
+        "seq_len": 512
+      },
+      "quantize_sec": 435.0,
+      "disk_size_mb": 5323.7,
+      "fp16_weight_mem_mb": 14525.6
+    },
+    "ppl": 7.3432,
+    "zeroshot": {
+      "piqa": {
+        "acc": 0.791077,
+        "acc_norm": 0.811752
+      },
+      "hellaswag": {
+        "acc": 0.587532,
+        "acc_norm": 0.781318
+      },
+      "lambada_openai": {
+        "acc": 0.730448,
+        "perplexity": 3.420696
+      },
+      "winogrande": {
+        "acc": 0.719021
+      }
+    },
+    "profiling": {
+      "512": {
+        "ttft_ms": 145.95,
+        "decode_tokens_per_sec": 29.47,
+        "actual_new_tokens": 128,
+        "peak_memory_mb": 12888.7,
+        "status": "ok"
+      },
+      "2048": {
+        "ttft_ms": 251.24,
+        "decode_tokens_per_sec": 28.72,
+        "actual_new_tokens": 128,
+        "peak_memory_mb": 13187.6,
+        "status": "ok"
+      },
+      "4096": {
+        "ttft_ms": 503.82,
+        "decode_tokens_per_sec": 10.03,
+        "actual_new_tokens": 6,
+        "peak_memory_mb": 13784.9,
+        "status": "ok"
+      }
+    }
+  },
+  "delta": {
+    "ppl_degradation": 0.2026,
+    "ppl_rel_pct": 2.84,
+    "zeroshot_acc_delta": {
+      "piqa_acc_norm": 0.0,
+      "hellaswag_acc_norm": -0.0065,
+      "lambada_acc": 0.0128,
+      "winogrande_acc": -0.0039
+    },
+    "profiling_delta": {
+      "512": {
+        "ttft_ms_delta": 80.21,
+        "ttft_speedup": 0.45,
+        "tps_delta": -19.32,
+        "tps_ratio": 0.604,
+        "mem_delta_mb": 7170.1,
+        "mem_ratio": 2.254
+      },
+      "2048": {
+        "ttft_ms_delta": 9.16,
+        "ttft_speedup": 0.964,
+        "tps_delta": -17.44,
+        "tps_ratio": 0.622,
+        "mem_delta_mb": 7247.9,
+        "mem_ratio": 2.22
+      },
+      "4096": {
+        "ttft_ms_delta": 15.74,
+        "ttft_speedup": 0.969,
+        "tps_delta": -32.02,
+        "tps_ratio": 0.239,
+        "mem_delta_mb": 7551.0,
+        "mem_ratio": 2.211
+      }
+    },
+    "model_size_compression": 26.3,
+    "weight_compression_ratio": 2.73
+  }
+}

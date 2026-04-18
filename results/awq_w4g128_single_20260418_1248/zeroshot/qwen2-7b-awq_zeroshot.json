@@ -1,0 +1,18 @@
+{
+  "hellaswag": {
+    "acc": 0.587532,
+    "acc_norm": 0.781318
+  },
+  "lambada_openai": {
+    "perplexity": 3.420346,
+    "acc": 0.73006
+  },
+  "piqa": {
+    "acc": 0.792165,
+    "acc_norm": 0.81284
+  },
+  "winogrande": {
+    "acc": 0.715075
+  },
+  "_elapsed_sec": 1186.57
+}

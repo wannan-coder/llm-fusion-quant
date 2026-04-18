@@ -1,0 +1,31 @@
+model:
+  name: qwen2-7b
+  path: ./models/qwen2-7b
+  dtype: float16      # FP16 基线，后续对比组保持一致
+  device_map: auto    # 自动分配 GPU/CPU
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    seq_len: 2048       # 与 GPTQ 论文设置一致的非重叠分段长度
+    stride: 2048        # stride == seq_len 表示非重叠（overlapping 会低估 PPL）
+
+  zeroshot:
+    tasks:
+      - piqa
+      - hellaswag
+      - lambada_openai
+      - winogrande
+    num_fewshot: 0
+    batch_size: 4
+
+  profiling:
+    context_lengths: [512, 2048, 4096]   # 短/中/长上下文三档
+    generation_length: 128               # 每次生成的 token 数，用于测 tokens/s
+    n_warmup: 3                          # 预热次数，排除 CUDA 初始化影响
+    n_runs: 10                           # 正式测量次数，取均值
+    batch_size: 1                        # 边缘推理场景对齐
+
+output_dir: ./results

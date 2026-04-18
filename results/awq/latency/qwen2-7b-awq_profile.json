@@ -1,0 +1,23 @@
+{
+  "512": {
+    "status": "ok",
+    "ttft_ms": 145.95,
+    "decode_tokens_per_sec": 29.47,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 12888.7
+  },
+  "2048": {
+    "status": "ok",
+    "ttft_ms": 251.24,
+    "decode_tokens_per_sec": 28.72,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 13187.6
+  },
+  "4096": {
+    "status": "ok",
+    "ttft_ms": 503.82,
+    "decode_tokens_per_sec": 10.03,
+    "actual_new_tokens": 6,
+    "peak_memory_mb": 13784.9
+  }
+}

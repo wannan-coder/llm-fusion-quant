@@ -1,0 +1,50 @@
+# 精确版本锁定（本次实验验证通过的组合）
+# 用法见 docs/baseline_troubleshooting.md § 3.1
+#
+# !! torch 不在此文件中 !!
+# torch 的版本号里含 CUDA 后缀（如 2.6.0+cu124），必须用 --index-url 单独安装，
+# 否则 pip 会从 PyPI 找不到带后缀的包。安装命令见下方注释。
+#
+# CUDA 12.4（当前服务器）：
+#   pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+#       --index-url https://download.pytorch.org/whl/cu124
+#
+# CUDA 12.1：
+#   pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+#       --index-url https://download.pytorch.org/whl/cu121
+#
+# CUDA 11.8：
+#   pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
+#       --index-url https://download.pytorch.org/whl/cu118
+#
+# 国内镜像（pip 慢时加 -i https://pypi.tuna.tsinghua.edu.cn/simple）
+
+# --- 核心推理依赖 ---
+transformers==5.5.0
+accelerate==1.13.0
+tokenizers==0.22.2
+safetensors==0.7.0
+sentencepiece==0.2.1
+huggingface_hub==1.9.2
+
+# --- 评测依赖 ---
+datasets==4.8.4
+lm_eval==0.4.11
+
+# --- 工具库 ---
+numpy==2.4.4
+scipy==1.17.1
+tqdm==4.67.3
+PyYAML==6.0.3
+einops==0.8.2
+ninja==1.13.0
+
+# --- triton（GPU kernel 编译，与 torch 版本强绑定） ---
+# triton==3.2.0 对应 torch==2.6.0，通常由 torch 自动安装，无需单独指定
+# 若自动安装版本不对：pip install triton==3.2.0
+
+# --- AWQ 量化（阶段二新增）---
+# autoawq==0.2.9 已宣布停止维护，但功能完整支持 Qwen2 + torch 2.6.0
+# 注意：autoawq 声称最后测试的 transformers 版本为 4.51.3，
+#       实测与 transformers==5.5.0 兼容（校准、量化、加载均正常）
+autoawq==0.2.9

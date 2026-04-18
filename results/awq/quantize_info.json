@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "awq_path": "./models/qwen2-7b-awq",
+  "model_load_sec": 4.3,
+  "fp16_weight_mem_mb": 14525.6,
+  "calib_load_sec": 10.2,
+  "quantize_sec": 435.0,
+  "save_sec": 7.3,
+  "disk_size_mb": 5323.7,
+  "total_sec": 456.8,
+  "quant_config": {
+    "zero_point": true,
+    "q_group_size": 128,
+    "w_bit": 4,
+    "version": "GEMM"
+  }
+}

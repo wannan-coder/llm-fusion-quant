@@ -1,0 +1,46 @@
+model:
+  name: qwen2-7b-awq
+  fp16_path: ./models/qwen2-7b           # FP16 原模型（量化时的输入，只读）
+  awq_path:  ./models/qwen2-7b-awq       # AWQ 量化后模型（评测时加载）
+  dtype: float16                          # 激活精度（W4A16：权重 INT4，激活 FP16）
+  device_map: auto
+
+quantization:
+  bits: 4                     # 权重比特数（INT4）
+  group_size: 128             # 每组共享 scale + zero_point，128 是 AWQ 论文标准值
+  zero_point: true            # 非对称量化（Qwen2 权重分布非中心对称，非对称更优）
+  version: "GEMM"             # kernel 类型：GEMM（通用）/ GEMV（batch=1 特化）
+  calib_dataset: "wikitext"   # 校准数据集（WikiText-2 train split）
+  calib_subset: "wikitext-2-raw-v1"
+  calib_split: "train"        # 校准用训练集，不与 PPL test 集重叠
+  calib_n_samples: 128        # 校准样本数（AWQ 论文默认，足够稳定）
+  calib_seq_len: 512          # 每条校准样本的截断长度（token 数）
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    seq_len: 2048             # 与 Phase 1 一致（非重叠分段）
+    stride: 2048
+
+  zeroshot:
+    tasks:
+      - piqa
+      - hellaswag
+      - lambada_openai
+      - winogrande
+    num_fewshot: 0
+    batch_size: 4
+
+  profiling:
+    context_lengths: [512, 2048, 4096]   # 与 Phase 1 完全相同，方便直接对比
+    generation_length: 128
+    n_warmup: 3
+    n_runs: 10
+    batch_size: 1
+    fuse_layers: false                   # 4-GPU device_map=auto 场景下 fuse_layers=True 反而更慢
+                                         # 见 docs/baseline_troubleshooting.md 问题 E
+
+output_dir: ./results/awq
+fp16_results_dir: ./results              # FP16 基线结果目录，用于生成对比表
