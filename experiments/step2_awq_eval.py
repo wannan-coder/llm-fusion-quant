@@ -50,9 +50,10 @@ from transformers import AutoTokenizer
 sys.path.insert(0, _PROJECT_ROOT)
 from utils.gpu_utils import get_max_memory, print_gpu_summary
 from utils.run_utils  import make_run_dir
-from eval.run_ppl      import compute_ppl
+from eval.run_ppl        import compute_ppl
 from eval.profile_memory import profile_memory_and_latency
-from eval.run_zeroshot import run_zeroshot
+from eval.profile_vllm   import profile_vllm
+from eval.run_zeroshot   import run_zeroshot
 
 logging.basicConfig(
     level=logging.INFO,
@@ -255,6 +256,13 @@ def main():
                              "反量化为 FP16（内存从 ~5.3GB 膨胀至 ~15.7GB），"
                              "消除显存带宽优势，实测 decode 速度反而不如 FP16。"
                              "建议保持默认 False，使用真正的 INT4 GEMM kernel 测速。")
+    parser.add_argument("--use_vllm",      action="store_true",
+                        help="Profiling 阶段改用 vLLM 引擎（其余阶段 PPL/零样本不变）。"
+                             "vLLM 自动检测 config.json 中的 quantization_config，"
+                             "在 RTX 4090 上为 AWQ W4A16 选择 Marlin kernel（比 AutoAWQ GEMM 快 2–4×）。"
+                             "结果目录自动加 _vllm 后缀。")
+    parser.add_argument("--gpu_memory_utilization", type=float, default=0.90,
+                        help="vLLM KV cache 预留比例，仅 --use_vllm 时生效，默认 0.90")
     args = parser.parse_args()
 
     if args.only_profile:
@@ -264,14 +272,16 @@ def main():
     cfg        = load_config(args.config)
     model_name = cfg["model"]["name"]        # "qwen2-7b-awq"
     gpu_mode   = "single" if args.single_gpu else "multi"
+    backend    = "vllm" if args.use_vllm else "hf"
     q          = cfg["quantization"]
 
     if args.output_dir:
         out_dir = args.output_dir
     else:
         # 自动生成：results/awq_w4g128_single_20260418_1430
+        #          results/awq_w4g128_single_vllm_20260418_1430（vLLM 模式）
         quant_tag = f"w{q['bits']}g{q['group_size']}"
-        out_dir   = make_run_dir(f"awq_{quant_tag}", gpu_mode=gpu_mode)
+        out_dir   = make_run_dir(f"awq_{quant_tag}", gpu_mode=gpu_mode, backend=backend)
 
     logger.info(f"输出目录: {out_dir}  GPU 模式: {gpu_mode}")
     awq_path   = cfg["model"]["awq_path"]
@@ -289,6 +299,7 @@ def main():
         "config":     args.config,
         "awq_path":   awq_path,
         "gpu_mode":   gpu_mode,
+        "backend":    backend,
         "output_dir": out_dir,
         "reserve_gb": args.reserve_gb,
     }
@@ -396,41 +407,51 @@ def main():
         logger.info("跳过零样本评测")
 
     # ------------------------------------------------------------------ #
-    # 3. 延迟与显存 Profiling（fuse_layers=False：保持 INT4 GEMM kernel，测真实带宽优势）
+    # 3. 延迟与显存 Profiling
     # ------------------------------------------------------------------ #
     if not args.skip_profile:
         logger.info("\n" + "=" * 60)
-        logger.info("[ 3/3 ] 延迟与显存 Profiling（AWQ 模型）")
+        logger.info(f"[ 3/3 ] 延迟与显存 Profiling（AWQ 模型，backend={backend}）")
         logger.info("=" * 60)
+        prof_cfg = cfg["evaluation"]["profiling"]
         try:
-            # fuse_layers 默认 False：保持 INT4 权重在 GPU 上，使用 on-the-fly GEMM 反量化 kernel，
-            # 这是 AWQ 真实的显存带宽优势来源（内存 ~5.3GB，decode 应快于 FP16）。
-            # fuse_layers=True 会在加载时将 INT4→FP16，内存膨胀至 ~15.7GB，反而消除优势。
-            prof_fuse = args.fuse_layers_profiling
-            logger.info(f"fuse_layers={prof_fuse} for profiling（可通过 --fuse_layers_profiling 开启）")
-            model, tokenizer, weight_mem_mb = load_awq_model(
-                cfg, fuse_layers=prof_fuse, reserve_gb=args.reserve_gb,
-                single_gpu=args.single_gpu,
-            )
-            summary["weight_mem_mb"] = weight_mem_mb
-
-            prof_cfg = cfg["evaluation"]["profiling"]
-            profile_result = profile_memory_and_latency(
-                model, tokenizer,
-                context_lengths=prof_cfg["context_lengths"],
-                generation_length=prof_cfg["generation_length"],
-                n_warmup=prof_cfg["n_warmup"],
-                n_runs=prof_cfg["n_runs"],
-                batch_size=prof_cfg["batch_size"],
-            )
+            if args.use_vllm:
+                # vLLM 自动从 config.json 检测 quantization_config，
+                # 在 RTX 4090（Ada）上自动选择 AWQ Marlin kernel
+                logger.info("使用 vLLM 引擎 profiling（AWQ + Marlin kernel）")
+                profile_result = profile_vllm(
+                    model_path=cfg["model"]["awq_path"],
+                    dtype=cfg["model"]["dtype"],
+                    tensor_parallel_size=1 if args.single_gpu else torch.cuda.device_count(),
+                    context_lengths=prof_cfg["context_lengths"],
+                    generation_length=prof_cfg["generation_length"],
+                    n_warmup=prof_cfg["n_warmup"],
+                    n_runs=prof_cfg["n_runs"],
+                    gpu_memory_utilization=args.gpu_memory_utilization,
+                )
+            else:
+                # AutoAWQ HF 后端（on-the-fly GEMM 反量化，比 FP16 慢，见 docs/awq_single_gpu_notes.md 问题 D）
+                prof_fuse = args.fuse_layers_profiling
+                logger.info(f"使用 AutoAWQ HF 后端 profiling（fuse_layers={prof_fuse}）")
+                model, tokenizer, weight_mem_mb = load_awq_model(
+                    cfg, fuse_layers=prof_fuse, reserve_gb=args.reserve_gb,
+                    single_gpu=args.single_gpu,
+                )
+                summary["weight_mem_mb"] = weight_mem_mb
+                profile_result = profile_memory_and_latency(
+                    model, tokenizer,
+                    context_lengths=prof_cfg["context_lengths"],
+                    generation_length=prof_cfg["generation_length"],
+                    n_warmup=prof_cfg["n_warmup"],
+                    n_runs=prof_cfg["n_runs"],
+                    batch_size=prof_cfg["batch_size"],
+                )
+                release_model(model)
             save_json(profile_result, f"{out_dir}/latency/{model_name}_profile.json")
             summary["profiling"] = profile_result
         except Exception as e:
             logger.error(f"Profiling 失败: {e}", exc_info=True)
             summary["profiling"] = f"ERROR: {e}"
-        finally:
-            if "model" in dir():
-                release_model(model)
     else:
         logger.info("跳过 Profiling")
 

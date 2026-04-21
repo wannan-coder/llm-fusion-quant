@@ -10,3 +10,6 @@ numpy>=1.26.4
 matplotlib>=3.8.4
 tqdm>=4.66.2
 huggingface_hub[cli]
+# vLLM — profiling 后端（FP16 PagedAttention + AWQ Marlin kernel）
+# 安装时需绕过损坏的 sympy：pip install vllm --ignore-installed sympy
+vllm>=0.6.0

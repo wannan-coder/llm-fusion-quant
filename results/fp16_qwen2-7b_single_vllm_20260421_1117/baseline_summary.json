@@ -1,0 +1,10 @@
+{
+  "model": "qwen2-7b",
+  "config": "configs/baseline.yaml",
+  "gpu_mode": "single",
+  "backend": "vllm",
+  "output_dir": "results/fp16_qwen2-7b_single_vllm_20260421_1117",
+  "reserve_gb": 3.0,
+  "profiling": "ERROR: Engine core initialization failed. See root cause above. Failed core proc(s): {}",
+  "total_elapsed_sec": 12.15
+}

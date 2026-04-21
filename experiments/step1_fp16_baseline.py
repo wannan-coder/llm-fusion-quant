@@ -41,9 +41,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.gpu_utils import get_max_memory, print_gpu_summary
 from utils.run_utils  import make_run_dir
-from eval.run_ppl      import compute_ppl
+from eval.run_ppl        import compute_ppl
 from eval.profile_memory import profile_memory_and_latency
-from eval.run_zeroshot import run_zeroshot
+from eval.profile_vllm   import profile_vllm
+from eval.run_zeroshot   import run_zeroshot
 
 logging.basicConfig(
     level=logging.INFO,
@@ -131,7 +132,13 @@ def main():
                              "单卡模式下无 PCIe 通信开销，decode 速度更快，是 AWQ 单卡的配套基线。")
     parser.add_argument("--output_dir",    type=str, default=None,
                         help="手动指定输出目录（覆盖自动命名）。不填则自动生成带时间戳的目录，"
-                             "格式：results/fp16_<model>_<single|multi>_YYYYMMDD_HHMM")
+                             "格式：results/fp16_<model>_<single|multi>[_vllm]_YYYYMMDD_HHMM")
+    parser.add_argument("--use_vllm",      action="store_true",
+                        help="Profiling 阶段改用 vLLM 引擎（其余阶段 PPL/零样本不变）。"
+                             "vLLM 对 FP16 使用 cuBLAS + PagedAttention，"
+                             "结果目录自动加 _vllm 后缀以与 HF 结果区分。")
+    parser.add_argument("--gpu_memory_utilization", type=float, default=0.90,
+                        help="vLLM KV cache 预留比例，仅 --use_vllm 时生效，默认 0.90")
     args = parser.parse_args()
 
     if args.only_profile:
@@ -141,12 +148,12 @@ def main():
     cfg        = load_config(args.config)
     model_name = cfg["model"]["name"]
     gpu_mode   = "single" if args.single_gpu else "multi"
+    backend    = "vllm" if args.use_vllm else "hf"
 
     if args.output_dir:
         out_dir = args.output_dir
     else:
-        # 自动生成带时间戳的目录，格式：results/fp16_qwen2-7b_single_20260418_1430
-        out_dir = make_run_dir(f"fp16_{model_name}", gpu_mode=gpu_mode)
+        out_dir = make_run_dir(f"fp16_{model_name}", gpu_mode=gpu_mode, backend=backend)
 
     logger.info(f"输出目录: {out_dir}  GPU 模式: {gpu_mode}")
 
@@ -154,6 +161,7 @@ def main():
         "model":      model_name,
         "config":     args.config,
         "gpu_mode":   gpu_mode,
+        "backend":    backend,
         "output_dir": out_dir,
         "reserve_gb": args.reserve_gb,
     }
@@ -237,27 +245,38 @@ def main():
     # ------------------------------------------------------------------ #
     if not args.skip_profile:
         logger.info("\n" + "="*60)
-        logger.info("[ 3/3 ] 延迟与显存 Profiling")
+        logger.info(f"[ 3/3 ] 延迟与显存 Profiling（backend={backend}）")
         logger.info("="*60)
+        prof_cfg = cfg["evaluation"]["profiling"]
         try:
-            model, tokenizer = load_model(cfg, args.reserve_gb, single_gpu=args.single_gpu)
-            prof_cfg = cfg["evaluation"]["profiling"]
-            profile_result = profile_memory_and_latency(
-                model, tokenizer,
-                context_lengths=prof_cfg["context_lengths"],
-                generation_length=prof_cfg["generation_length"],
-                n_warmup=prof_cfg["n_warmup"],
-                n_runs=prof_cfg["n_runs"],
-                batch_size=prof_cfg["batch_size"],
-            )
+            if args.use_vllm:
+                logger.info("使用 vLLM 引擎 profiling（FP16 + PagedAttention）")
+                profile_result = profile_vllm(
+                    model_path=cfg["model"]["path"],
+                    dtype=cfg["model"]["dtype"],
+                    tensor_parallel_size=1 if args.single_gpu else torch.cuda.device_count(),
+                    context_lengths=prof_cfg["context_lengths"],
+                    generation_length=prof_cfg["generation_length"],
+                    n_warmup=prof_cfg["n_warmup"],
+                    n_runs=prof_cfg["n_runs"],
+                    gpu_memory_utilization=args.gpu_memory_utilization,
+                )
+            else:
+                model, tokenizer = load_model(cfg, args.reserve_gb, single_gpu=args.single_gpu)
+                profile_result = profile_memory_and_latency(
+                    model, tokenizer,
+                    context_lengths=prof_cfg["context_lengths"],
+                    generation_length=prof_cfg["generation_length"],
+                    n_warmup=prof_cfg["n_warmup"],
+                    n_runs=prof_cfg["n_runs"],
+                    batch_size=prof_cfg["batch_size"],
+                )
+                release_model(model)
             save_json(profile_result, f"{out_dir}/latency/{model_name}_fp16_profile.json")
             summary["profiling"] = profile_result
         except Exception as e:
-            logger.error(f"Profiling 失败: {e}")
+            logger.error(f"Profiling 失败: {e}", exc_info=True)
             summary["profiling"] = f"ERROR: {e}"
-        finally:
-            if "model" in dir():
-                release_model(model)
     else:
         logger.info("跳过 Profiling")
 
@@ -276,6 +295,8 @@ def main():
             logger.info(f"  {task:<22}: {acc}")
     if isinstance(summary.get("profiling"), dict):
         for ctx, m in summary["profiling"].items():
+            if not isinstance(m, dict):
+                continue
             if m.get("status") == "ok":
                 logger.info(
                     f"  ctx={ctx:>5} tok  "

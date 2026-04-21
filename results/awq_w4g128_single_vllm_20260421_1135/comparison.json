@@ -1,0 +1,88 @@
+{
+  "ppl": {
+    "fp16": 7.1406,
+    "awq": "N/A"
+  },
+  "zeroshot": {
+    "piqa": {
+      "fp16": {
+        "acc": 0.799238,
+        "acc_norm": 0.811752
+      },
+      "awq": "N/A"
+    },
+    "hellaswag": {
+      "fp16": {
+        "acc": 0.593408,
+        "acc_norm": 0.787791
+      },
+      "awq": "N/A"
+    },
+    "lambada_openai": {
+      "fp16": {
+        "acc": 0.71764,
+        "perplexity": 3.592433
+      },
+      "awq": "N/A"
+    },
+    "winogrande": {
+      "fp16": {
+        "acc": 0.722968
+      },
+      "awq": "N/A"
+    }
+  },
+  "profiling": {
+    "ctx_512": {
+      "ttft_ms": {
+        "fp16": 65.74,
+        "awq": 10.64,
+        "delta": -55.1
+      },
+      "tokens_per_sec": {
+        "fp16": 48.79,
+        "awq": 175.98,
+        "speedup": 3.607
+      },
+      "peak_mem_mb": {
+        "fp16": 5718.6,
+        "awq": 0.0,
+        "reduction_pct": 100.0
+      }
+    },
+    "ctx_2048": {
+      "ttft_ms": {
+        "fp16": 242.08,
+        "awq": 13.49,
+        "delta": -228.59
+      },
+      "tokens_per_sec": {
+        "fp16": 46.16,
+        "awq": 174.35,
+        "speedup": 3.777
+      },
+      "peak_mem_mb": {
+        "fp16": 5939.7,
+        "awq": 0.0,
+        "reduction_pct": 100.0
+      }
+    },
+    "ctx_4096": {
+      "ttft_ms": {
+        "fp16": 488.08,
+        "awq": 17.13,
+        "delta": -470.95
+      },
+      "tokens_per_sec": {
+        "fp16": 42.05,
+        "awq": 202.47,
+        "speedup": 4.815
+      },
+      "peak_mem_mb": {
+        "fp16": 6233.9,
+        "awq": 0.0,
+        "reduction_pct": 100.0
+      }
+    }
+  }
+}

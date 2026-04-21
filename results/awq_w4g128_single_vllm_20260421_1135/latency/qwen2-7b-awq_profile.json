@@ -1,0 +1,25 @@
+{
+  "512": {
+    "status": "ok",
+    "ttft_ms": 10.64,
+    "decode_tokens_per_sec": 175.98,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 0.0
+  },
+  "2048": {
+    "status": "ok",
+    "ttft_ms": 13.49,
+    "decode_tokens_per_sec": 174.35,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 0.0
+  },
+  "4096": {
+    "status": "ok",
+    "ttft_ms": 17.13,
+    "decode_tokens_per_sec": 202.47,
+    "actual_new_tokens": 6,
+    "peak_memory_mb": 0.0
+  },
+  "_backend": "vllm",
+  "_vllm_version": "0.19.1"
+}

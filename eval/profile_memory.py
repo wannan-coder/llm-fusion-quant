@@ -38,10 +38,22 @@ def _sync():
 
 
 def _make_input(tokenizer, length: int, device: torch.device):
-    """生成长度为 length 的虚拟 input_ids + attention_mask（全 1）。"""
-    pad_id = tokenizer.pad_token_id or tokenizer.eos_token_id or 0
-    input_ids     = torch.full((1, length), pad_id,  dtype=torch.long,  device=device)
-    attention_mask = torch.ones((1, length),          dtype=torch.long,  device=device)
+    """
+    生成长度为 length 的虚拟 input_ids + attention_mask。
+    用真实文本重复填充，避免 pad/EOS token 导致模型提前输出 EOS（Problem E）。
+    Qwen2 等模型的 pad_token_id == eos_token_id，若用 pad_id 填充，
+    模型在 decode 阶段会立即预测停止，只生成 1–6 个 token。
+    """
+    sample_ids = tokenizer.encode(
+        "The quick brown fox jumps over the lazy dog. ",
+        add_special_tokens=False,
+    )
+    if not sample_ids:
+        eos = tokenizer.eos_token_id or 0
+        sample_ids = [1 if eos != 1 else 2]
+    repeated = (sample_ids * ((length // len(sample_ids)) + 1))[:length]
+    input_ids      = torch.tensor([repeated], dtype=torch.long, device=device)
+    attention_mask = torch.ones((1, length),  dtype=torch.long, device=device)
     return input_ids, attention_mask
 
 

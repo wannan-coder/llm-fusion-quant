@@ -1,0 +1,28 @@
+{
+  "512": {
+    "status": "ok",
+    "ttft_ms": 20.21,
+    "decode_tokens_per_sec": 65.51,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 0.0
+  },
+  "2048": {
+    "status": "ok",
+    "ttft_ms": 25.91,
+    "decode_tokens_per_sec": 65.29,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 0.0
+  },
+  "4096": {
+    "status": "ok",
+    "ttft_ms": 30.41,
+    "decode_tokens_per_sec": 64.63,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 0.0
+  },
+  "_backend": "vllm",
+  "_vllm_version": "0.19.1",
+  "_weight_memory_mb": 14627.1,
+  "_init_total_memory_mb": 20428.8,
+  "_note_memory": "weight=14.27GB from vLLM log; total=weight+KV cache(5.76GB/107K tokens); peak_memory_mb=0.0 in per-ctx entries because old profiler used torch.cuda.max_memory_allocated which misses vLLM cudaMalloc KV cache"
+}

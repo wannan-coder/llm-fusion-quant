@@ -1,0 +1,35 @@
+{
+  "model": "qwen2-7b-awq",
+  "config": "configs/awq.yaml",
+  "awq_path": "./models/qwen2-7b-awq",
+  "gpu_mode": "single",
+  "backend": "vllm",
+  "output_dir": "results/awq_w4g128_single_vllm_20260421_1135",
+  "reserve_gb": 2.0,
+  "profiling": {
+    "512": {
+      "status": "ok",
+      "ttft_ms": 10.64,
+      "decode_tokens_per_sec": 175.98,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 0.0
+    },
+    "2048": {
+      "status": "ok",
+      "ttft_ms": 13.49,
+      "decode_tokens_per_sec": 174.35,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 0.0
+    },
+    "4096": {
+      "status": "ok",
+      "ttft_ms": 17.13,
+      "decode_tokens_per_sec": 202.47,
+      "actual_new_tokens": 6,
+      "peak_memory_mb": 0.0
+    },
+    "_backend": "vllm",
+    "_vllm_version": "0.19.1"
+  },
+  "total_elapsed_sec": 48.93
+}

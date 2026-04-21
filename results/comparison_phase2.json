@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "model": "Qwen2-7B",
+    "quantization": "AWQ W4A16 G128 (AutoAWQ 0.2.9)",
+    "gpu": "RTX 4090 24GB",
+    "date": "2026-04-21",
+    "note": "FP16 accuracy tested 2026-04-18; AWQ HF profiling re-run 2026-04-21 (Problem E fix)"
+  },
+  "accuracy": {
+    "ppl_wikitext2": {
+      "fp16": 7.1406,
+      "awq_w4g128": 7.3432,
+      "delta": "+0.2026",
+      "delta_pct": "+2.84%"
+    },
+    "zeroshot": {
+      "hellaswag_acc_norm": {
+        "fp16": 0.787791,
+        "awq_w4g128": 0.781318,
+        "delta": "-0.006473",
+        "delta_pct": "-0.82%"
+      },
+      "lambada_acc": {
+        "fp16": 0.71764,
+        "awq_w4g128": 0.73006,
+        "delta": "+0.01242",
+        "delta_pct": "+1.73%"
+      },
+      "piqa_acc_norm": {
+        "fp16": 0.811752,
+        "awq_w4g128": 0.81284,
+        "delta": "+0.001088",
+        "delta_pct": "+0.13%"
+      },
+      "winogrande_acc": {
+        "fp16": 0.722968,
+        "awq_w4g128": 0.715075,
+        "delta": "-0.007893",
+        "delta_pct": "-1.09%"
+      }
+    }
+  },
+  "profiling": {
+    "note": "batch=1, decode 128 tokens, RTX 4090 single GPU",
+    "fp16_hf": {
+      "backend": "HuggingFace transformers",
+      "weight_memory_gb": 14.22,
+      "ctx_512":  { "ttft_ms": 51.74,  "decode_tps": 55.54, "peak_mem_mb": 14632.5 },
+      "ctx_2048": { "ttft_ms": 204.75, "decode_tps": 51.57, "peak_mem_mb": 14926.2 },
+      "ctx_4096": { "ttft_ms": 429.11, "decode_tps": 46.58, "peak_mem_mb": 15317.3 }
+    },
+    "awq_hf": {
+      "backend": "HuggingFace + AutoAWQ (WQLinear_GEMM kernel, fuse_layers=False)",
+      "weight_memory_gb": 5.27,
+      "note": "Re-run 2026-04-21 with real-text dummy prompt (Problem E fix)",
+      "ctx_512":  { "ttft_ms": 135.33, "decode_tps": 43.38, "peak_mem_mb": 5471.8 },
+      "ctx_2048": { "ttft_ms": 229.28, "decode_tps": 41.81, "peak_mem_mb": 5819.9 },
+      "ctx_4096": { "ttft_ms": 463.28, "decode_tps": 39.34, "peak_mem_mb": 6155.5 }
+    },
+    "fp16_vllm": {
+      "backend": "vLLM 0.19.1 (FlashAttention v2 + PagedAttention + CUDA Graphs)",
+      "weight_memory_gb": 14.27,
+      "kv_cache_gb": 5.76,
+      "kv_cache_capacity_tokens": 107000,
+      "init_total_memory_gb": 19.96,
+      "note_memory": "weight+KV cache pre-allocated at startup; old profiler recorded 0.0 due to torch.cuda.max_memory_allocated missing vLLM cudaMalloc pool; fixed in profile_vllm.py",
+      "ctx_512":  { "ttft_ms": 20.21, "decode_tps": 65.51, "peak_mem_mb": 20459.0 },
+      "ctx_2048": { "ttft_ms": 25.91, "decode_tps": 65.29, "peak_mem_mb": 20459.0 },
+      "ctx_4096": { "ttft_ms": 30.41, "decode_tps": 64.63, "peak_mem_mb": 20459.0 },
+      "peak_mem_note": "vLLM pre-allocates weight+KV cache at startup (fixed, not per-ctx); value from pynvml process memory"
+    },
+    "awq_vllm": {
+      "backend": "vLLM 0.19.1 (Marlin kernel + FlashAttention v2 + PagedAttention)",
+      "weight_memory_gb": 5.23,
+      "kv_cache_gb": 14.73,
+      "kv_cache_capacity_tokens": 275000,
+      "init_total_memory_gb": 20.20,
+      "note_memory": "smaller weights free more VRAM for KV cache; 275K vs 107K token capacity (+157%)",
+      "ctx_512":  { "ttft_ms": 10.04, "decode_tps": 175.68, "peak_mem_mb": 20684.8 },
+      "ctx_2048": { "ttft_ms": 12.33, "decode_tps": 174.09, "peak_mem_mb": 20684.8 },
+      "ctx_4096": { "ttft_ms": 19.50, "decode_tps": 169.30, "peak_mem_mb": 20684.8 },
+      "peak_mem_note": "vLLM pre-allocates weight+KV cache at startup (fixed, not per-ctx); value from pynvml process memory"
+    }
+  },
+  "speedup_awq_vllm_vs_fp16_vllm": {
+    "ctx_512":  { "decode_tps_ratio": 2.68, "ttft_reduction_pct": -50.2 },
+    "ctx_2048": { "decode_tps_ratio": 2.67, "ttft_reduction_pct": -52.4 },
+    "ctx_4096": { "decode_tps_ratio": 2.62, "ttft_reduction_pct": -35.8 }
+  }
+}

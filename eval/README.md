@@ -98,6 +98,59 @@ CLI 参数：`--model_path`、`--config`、`--output`
 文件保存到 `results/latency/<model_name>_profile.json`。
 
 ### 注意
+
 - 每次测量前调用 `torch.cuda.reset_peak_memory_stats()` 清空峰值记录。
 - `n_warmup` 预热确保 CUDA kernel 已编译，避免首次运行偏高。
 - TTFT 用 `model(input_ids)` 单次 forward 耗时近似（不含 KV Cache 写入）。
+- AWQ 模型使用 AutoAWQ HF 后端（`fuse_layers=False`），实测比 FP16 慢 27–31%；如需真实速度对比，改用 `profile_vllm.py`。
+
+---
+
+## profile_vllm.py — vLLM 引擎 Profiling（推荐用于速度对比）
+
+### 作用
+
+与 `profile_memory.py` 相同的指标，但使用 vLLM 引擎代替 HuggingFace `generate()`：
+
+- **FP16**：vLLM 用 cuBLAS + PagedAttention，比 HF 更接近生产环境性能
+- **AWQ**：vLLM 自动检测 `config.json` 中的 `quantization_config`，在 RTX 4090（Ada）上切换为 **Marlin kernel**，比 AutoAWQ GEMM kernel 快 2–4×
+- **TTFT**：从 `RequestOutput.metrics.first_token_latency` 读取，engine 侧精确计时
+
+模型由 vLLM 内部加载，**不需要传入预加载的 model 对象**。
+
+### 输入
+
+| 参数 | 类型 | 说明 |
+|---|---|---|
+| `model_path` | str | 模型目录路径（FP16 或 AWQ 均可） |
+| `dtype` | str | `"float16"` |
+| `tensor_parallel_size` | int | 单卡填 1 |
+| `context_lengths` | list[int] | 如 `[512, 2048, 4096]` |
+| `generation_length` | int | decode 阶段生成 token 数 |
+| `n_warmup` / `n_runs` | int | 预热次数 / 正式测量次数 |
+| `gpu_memory_utilization` | float | vLLM KV cache 预留比例，默认 0.90 |
+
+CLI：`--model_path`、`--config`、`--output`、`--gpu_memory_utilization`、`--tensor_parallel_size`、`--enforce_eager`
+
+### 输出
+
+格式与 `profile_memory.py` 兼容，附加 `_backend` / `_vllm_version` 字段：
+
+```json
+{
+  "512":  {"status": "ok", "ttft_ms": 12.3, "decode_tokens_per_sec": 178.4, "actual_new_tokens": 128, "peak_memory_mb": 6234},
+  "2048": {"status": "ok", "ttft_ms": 28.1, "decode_tokens_per_sec": 165.2, "actual_new_tokens": 128, "peak_memory_mb": 6891},
+  "_backend": "vllm",
+  "_vllm_version": "0.19.1"
+}
+```
+
+### 与 profile_memory.py 的关键差异
+
+| 维度 | profile_memory.py（HF） | profile_vllm.py（vLLM） |
+|---|---|---|
+| AWQ kernel | WQLinear_GEMM（慢） | Marlin（快 2–4×） |
+| 内存管理 | PyTorch 分配器 | vLLM PagedAttention 预分配 |
+| TTFT 测量 | `model.forward()` wall-clock | engine 侧 `first_token_latency` |
+| 模型加载 | 外部传入 model 对象 | vLLM 内部加载 |
+| 触发方式 | 实验脚本默认 | `--use_vllm` 标志 |
