@@ -119,11 +119,101 @@ python experiments/step2_awq_eval.py --config configs/awq.yaml --only_profile
 
 ---
 
+## step3_kv_quant.py — KV Cache INT2 量化基线（KIVI 风格）
+
+### 作用
+
+在 FP16 模型上注入 QuantizedCache（HQQ 后端，INT2），评测 KV 量化单独对精度和推理性能的影响。
+PPL/zeroshot 使用 teacher-forcing（不走 KV cache），profiling 注入 KV2 patch。
+
+### 与 step2 的差异
+
+| 方面 | step2（AWQ 评测） | step3（KV2 基线） |
+| --- | --- | --- |
+| 模型 | AWQ 量化模型（weights INT4）| FP16 模型（weights FP16）|
+| 量化对象 | 线性层权重 | KV cache（generate 路径）|
+| PPL 影响 | W4 引入约 +0.2 PPL | ≈0（teacher-forcing 不走 cache）|
+| 显存节省 | 权重 14.2→5.2 GB | KV cache 节省（ctx=8192 时约 2.3% 总体）|
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--config` | `configs/kv_quant.yaml` | KV 量化配置（含 model.path 指向 FP16 模型）|
+| `--fp16_results_dir` | 自动检测 | FP16 基线目录，生成对比表用 |
+| `--only_profile` | False | 仅跑 profiling（快速验证 KV 量化是否正常）|
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/kv2_qwen2-7b_single_YYYYMMDD_HHMM/kv2_summary.json` | 汇总 |
+| `results/.../ppl/` `zeroshot/` `latency/` | 详细结果 |
+| `results/.../comparison.json` | vs FP16 对比（含显存节省率）|
+
+### 推荐运行
+
+```bash
+nohup python experiments/step3_kv_quant.py --single_gpu \
+    --fp16_results_dir results/fp16_qwen2-7b_single_20260422_0947 \
+    > logs/kv2_single.log 2>&1 & echo "PID: $!"
+```
+
+---
+
+## step4_w4kv2_naive.py — W4A16 + KV INT2 朴素叠加
+
+### 作用
+
+在 AWQ 量化模型上注入 QuantizedCache，同时叠加 W4 权重量化和 KV INT2，无 kernel 融合。
+建立阶段五自适应方案的"全量叠加基线"（上界）。
+
+PPL/zeroshot 反映 AWQ 权重精度损失（与 Phase 2 相同），profiling 测量叠加后的显存/速度。
+
+### 与 step3 的核心差异
+
+| 方面 | step3（FP16+KV2）| step4（W4+KV2）|
+| --- | --- | --- |
+| 模型 | FP16（14.2 GB）| AWQ（5.2 GB）|
+| KV cache 占比（8k ctx）| ~10% | ~24% |
+| 显存节省潜力 | 有限（权重主导）| 更显著 |
+| decode 速度预期 | −17%（KV 反量化）| −30~40%（双重反量化）|
+| PPL 变化 | ≈0 | ≈+0.2（AWQ 权重量化）|
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--config` | `configs/w4kv2.yaml` | W4+KV2 配置（含 AWQ 模型路径 + KV 量化参数）|
+| `--fp16_results_dir` | `results/fp16_qwen2-7b_single_20260422_0947` | FP16 基线 |
+| `--awq_results_dir` | `results/awq_w4g128_single_20260418_1248` | AWQ-only 基线 |
+| `--kv2_results_dir` | `results/kv2_qwen2-7b_single_20260422_0949` | KV2-only 基线 |
+| `--only_profile` | False | 仅跑 profiling |
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/w4kv2_naive_qwen2-7b_single_YYYYMMDD_HHMM/w4kv2_summary.json` | 汇总 |
+| `results/.../ppl/` `zeroshot/` `latency/` | 详细结果 |
+| `results/.../comparison.json` | vs FP16 / vs AWQ-only / vs KV2-only 三路对比 |
+
+### 推荐运行
+
+```bash
+nohup python experiments/step4_w4kv2_naive.py --single_gpu \
+    --fp16_results_dir results/fp16_qwen2-7b_single_20260422_0947 \
+    --awq_results_dir  results/awq_w4g128_single_20260418_1248 \
+    --kv2_results_dir  results/kv2_qwen2-7b_single_20260422_0949 \
+    > logs/w4kv2_single.log 2>&1 & echo "PID: $!"
+```
+
+---
+
 ## 后续步骤（待实现）
 
-| 文件 | 对应 Need.md 步骤 | 核心新增内容 |
+| 文件 | 对应阶段 | 核心新增内容 |
 | --- | --- | --- |
-| `step3_kv2_eval.py` | Step 3：仅 KV2 | KIVI-style KV 量化（需适配 Qwen2） |
-| `step4_naive_combine.py` | Step 4：朴素叠加 | W4 权重 + KV2，无 kernel 融合 |
-| `step5_fused_kernel.py` | Step 5：你的方法 | Triton 融合 kernel，论文核心贡献 |
-| `step6_ablation.py` | Step 6：消融实验 | r∈{64,128,256}，g64 vs g128 |
+| `step5a_kv_sensitivity.py` | Phase 5 Step A | per-layer KV 量化误差 MSE 分析 |
+| `step5b_adaptive_eval.py`  | Phase 5 Step B | 自适应精度分配（2.5 bit 均值）|
+| `step5c_extended_eval.py`  | Phase 5 Step C | 扩展场景（batch=8 / ctx=32K）|

@@ -1,0 +1,44 @@
+model:
+  name: qwen2-7b-awq
+  awq_path: ./models/qwen2-7b-awq   # AWQ 量化模型（W4A16，weights INT4）
+  dtype: float16                     # 激活精度保持 FP16
+  device_map: auto
+
+# AWQ 量化参数（与 Phase 2 完全相同，仅用于说明，不重新量化）
+awq_quantization:
+  bits: 4
+  group_size: 128
+  zero_point: true
+
+# KV Cache 量化参数（与 Phase 3 完全相同）
+kv_quant:
+  backend: hqq          # transformers QuantizedCache 的 HQQ 后端
+  nbits: 2              # INT2，与 KIVI 论文一致
+  axis_key: 0           # HQQ 合法轴（见 docs/kv_quant_troubleshooting.md 问题 1）
+  axis_value: 0
+  q_group_size: 64      # 每组共享 scale/zero
+  residual_length: 128  # 最近 128 token 保持 FP16（KIVI 默认）
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    seq_len: 2048
+    stride: 2048
+
+  zeroshot:
+    tasks:
+      - piqa
+      - hellaswag
+      - lambada_openai
+      - winogrande
+    num_fewshot: 0
+    batch_size: 4
+
+  profiling:
+    context_lengths: [512, 2048, 4096, 8192]  # 与 Phase 3 对齐，包含 8192
+    generation_length: 128
+    n_warmup: 3
+    n_runs: 10
+    batch_size: 1

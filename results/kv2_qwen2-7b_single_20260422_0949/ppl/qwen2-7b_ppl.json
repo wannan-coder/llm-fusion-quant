@@ -1,0 +1,17 @@
+{
+  "ppl": 7.1405,
+  "nll": 1.965787,
+  "n_tokens": 299078,
+  "n_chunks": 147,
+  "skipped_chunks": 0,
+  "elapsed_sec": 33.31,
+  "memory_snapshot": {
+    "gpu_id": 0,
+    "total_gb": 23.55,
+    "allocated_gb": 14.22,
+    "reserved_gb": 18.72,
+    "free_gb": 3.75,
+    "peak_allocated_gb": 17.91
+  },
+  "_note": "teacher-forcing，不经过 KV cache，与 FP16 基线相同"
+}

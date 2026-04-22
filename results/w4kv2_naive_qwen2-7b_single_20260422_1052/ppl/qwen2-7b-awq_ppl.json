@@ -1,0 +1,17 @@
+{
+  "ppl": 7.3433,
+  "nll": 1.993794,
+  "n_tokens": 299078,
+  "n_chunks": 147,
+  "skipped_chunks": 0,
+  "elapsed_sec": 35.54,
+  "memory_snapshot": {
+    "gpu_id": 0,
+    "total_gb": 23.55,
+    "allocated_gb": 5.27,
+    "reserved_gb": 9.78,
+    "free_gb": 12.69,
+    "peak_allocated_gb": 8.74
+  },
+  "_note": "AWQ 模型 teacher-forcing PPL，KV 量化不参与，数字应与 Phase 2 AWQ-only 基本相同"
+}

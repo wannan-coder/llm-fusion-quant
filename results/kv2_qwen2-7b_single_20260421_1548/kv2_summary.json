@@ -1,0 +1,17 @@
+{
+  "model": "qwen2-7b",
+  "config": "configs/kv_quant.yaml",
+  "kv_cfg": {
+    "backend": "hqq",
+    "nbits": 2,
+    "axis_key": -2,
+    "axis_value": -1,
+    "q_group_size": 64,
+    "residual_length": 128
+  },
+  "gpu_mode": "single",
+  "output_dir": "results/kv2_qwen2-7b_single_20260421_1548",
+  "weight_mem_mb": 14526.6,
+  "profiling": "ERROR: `axis_key` for `HQQ` backend has to be one of [`0`, `1`] but got -2",
+  "total_elapsed_sec": 5.79
+}

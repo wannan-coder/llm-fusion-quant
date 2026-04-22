@@ -1,0 +1,42 @@
+model:
+  name: qwen2-7b
+  path: ./models/qwen2-7b
+  dtype: float16
+  device_map: auto
+
+kv_quant:
+  backend: hqq          # 量化后端：hqq（已安装 0.2.8.post1）
+  nbits: 2              # INT2，与 KIVI 论文一致
+  axis_key: 0           # HQQ 合法值（0 或 1）。KIVI 原论文写 -2（PyTorch 4D 轴），
+                        # 但 transformers HQQ 后端先展平张量，axis 是分组方向而非 4D 轴编号。
+                        # axis=0: reshape[group_size,-1]，scale 沿第 0 轴 → 接近 per-channel
+  axis_value: 0         # axis=0: 同上，接近 per-token（group_size=64 个 head_dim 通道共享一个 scale）
+                        # 详见 docs/kv_quant_troubleshooting.md 问题 1
+  q_group_size: 64      # 每组共享 scale/zero，KIVI 论文默认值
+  residual_length: 128  # 最近 128 token 保持 FP16（KIVI 论文默认值）
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    seq_len: 2048
+    stride: 2048
+
+  zeroshot:
+    tasks:
+      - piqa
+      - hellaswag
+      - lambada_openai
+      - winogrande
+    num_fewshot: 0
+    batch_size: 4
+
+  profiling:
+    context_lengths: [512, 2048, 4096, 8192]  # 新增 8192，KV 量化收益在长上下文才显现
+    generation_length: 128
+    n_warmup: 3
+    n_runs: 10
+    batch_size: 1
+
+output_dir: ./results

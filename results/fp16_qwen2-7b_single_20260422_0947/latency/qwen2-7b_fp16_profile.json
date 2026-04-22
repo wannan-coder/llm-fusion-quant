@@ -1,0 +1,30 @@
+{
+  "512": {
+    "status": "ok",
+    "ttft_ms": 53.8,
+    "decode_tokens_per_sec": 55.07,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 14633.5
+  },
+  "2048": {
+    "status": "ok",
+    "ttft_ms": 214.83,
+    "decode_tokens_per_sec": 51.2,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 14927.2
+  },
+  "4096": {
+    "status": "ok",
+    "ttft_ms": 447.78,
+    "decode_tokens_per_sec": 46.37,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 15318.3
+  },
+  "8192": {
+    "status": "ok",
+    "ttft_ms": 961.08,
+    "decode_tokens_per_sec": 38.78,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 16100.5
+  }
+}

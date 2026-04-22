@@ -22,7 +22,7 @@ evaluation:
     batch_size: 4
 
   profiling:
-    context_lengths: [512, 2048, 4096]   # 短/中/长上下文三档
+    context_lengths: [512, 2048, 4096, 8192]   # 新增 8192，与 Phase 3 KV2 对齐
     generation_length: 128               # 每次生成的 token 数，用于测 tokens/s
     n_warmup: 3                          # 预热次数，排除 CUDA 初始化影响
     n_runs: 10                           # 正式测量次数，取均值

@@ -1,0 +1,83 @@
+# quantization/kivi/
+
+本目录实现 **KIVI 风格的 KV Cache INT2 量化**，作为阶段三（KV-only baseline）的量化模块。
+
+---
+
+## 方法简介
+
+KIVI（Liu et al., 2024）对 KV cache 进行低比特量化，核心设计：
+
+| 组件 | 量化方式 | 说明 |
+|---|---|---|
+| K cache | per-channel（沿 seq_len 维度） | head_dim 每通道有独立 scale，通道间数值分布稳定 |
+| V cache | per-token（沿 head_dim 维度） | 每 token 有独立 scale，token 间分布差异较大 |
+| 残差窗口 | 最近 r=128 token 保持 FP16 | 保护近期 token 精度，避免下一步生成误差累积 |
+
+---
+
+## 实现方案
+
+**不从零实现量化算子**，而是直接使用 transformers 5.5.x 内置的 `QuantizedCache` + HQQ 后端：
+
+```python
+from transformers import QuantizedCache
+from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained(...)
+cache = QuantizedCache(
+    backend="hqq",
+    config=model.config,
+    nbits=2,
+    axis_key=-2,         # K per-channel
+    axis_value=-1,       # V per-token
+    q_group_size=64,
+    residual_length=128,
+)
+# 传入 model.generate(..., past_key_values=cache)
+```
+
+本目录的主要工作是：
+1. 封装 cache 构建逻辑（`cache.py`）
+2. 提供与评测脚本的适配接口（`patch.py`）
+
+---
+
+## 文件说明
+
+| 文件 | 作用 |
+|---|---|
+| `cache.py` | 构建 `QuantizedCache` 实例，封装参数验证和 fallback 逻辑 |
+| `patch.py` | 将 KV 量化 cache 注入 `model.generate()` 和 PPL 评测中 |
+| `__init__.py` | 导出公共接口 |
+
+---
+
+## 输入
+
+- `model`：已加载到 GPU 的 FP16（或 AWQ）模型
+- `config`：来自 `configs/kv_quant.yaml` 的量化参数
+
+## 输出
+
+- 替换了 KV cache 实现的模型（可直接用于 generate / ppl / profiling）
+- 内存占用：理论上 KV cache 部分减少约 8×（INT2 vs FP16），含 residual 后实际约 4–6×
+
+---
+
+## 依赖
+
+```
+hqq==0.2.8.post1      # KV INT2 量化后端（已安装）
+transformers>=5.5.0   # QuantizedCache 内置支持
+```
+
+---
+
+## 已知限制
+
+1. `QuantizedCache` 目前在 `model.generate()` 路径下工作正常，但 PPL 计算
+   （逐 chunk 的 teacher-forcing forward）需要额外适配，见 `patch.py`。
+2. HQQ INT2 + Qwen2 GQA（4 KV heads）的兼容性需实测，若有问题见 `docs/kv_quant_troubleshooting.md`。
+3. 没有自定义 CUDA kernel，反量化开销在 decode 阶段会带来一定速度损失（理论上 INT2 带宽节省
+   被 Python 层调度开销抵消）。阶段五才会做 kernel 融合。

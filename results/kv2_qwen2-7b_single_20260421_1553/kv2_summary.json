@@ -1,0 +1,46 @@
+{
+  "model": "qwen2-7b",
+  "config": "configs/kv_quant.yaml",
+  "kv_cfg": {
+    "backend": "hqq",
+    "nbits": 2,
+    "axis_key": 0,
+    "axis_value": 0,
+    "q_group_size": 64,
+    "residual_length": 128
+  },
+  "gpu_mode": "single",
+  "output_dir": "results/kv2_qwen2-7b_single_20260421_1553",
+  "weight_mem_mb": 14526.6,
+  "profiling": {
+    "512": {
+      "status": "ok",
+      "ttft_ms": 53.46,
+      "decode_tokens_per_sec": 45.0,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 14609.9
+    },
+    "2048": {
+      "status": "ok",
+      "ttft_ms": 215.16,
+      "decode_tokens_per_sec": 42.33,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 14832.3
+    },
+    "4096": {
+      "status": "ok",
+      "ttft_ms": 447.15,
+      "decode_tokens_per_sec": 38.26,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 15128.9
+    },
+    "8192": {
+      "status": "ok",
+      "ttft_ms": 958.98,
+      "decode_tokens_per_sec": 30.98,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 15722.5
+    }
+  },
+  "total_elapsed_sec": 201.13
+}

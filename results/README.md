@@ -34,8 +34,11 @@
 | --- | --- | --- |
 | FP16 PPL + 零样本 | `fp16_qwen2-7b_single_20260418_1218/` | `ppl/` `zeroshot/` |
 | AWQ PPL + 零样本 | `awq_w4g128_single_20260418_1248/` | `ppl/` `zeroshot/` |
-| **FP16 vs AWQ 延迟（vLLM，推荐）** | `fp16_*_vllm_20260421_1313/` `awq_*_vllm_20260421_1315/` | `latency/` `README.md` |
+| **FP16 vs AWQ 延迟（vLLM，推荐）** | `fp16_*_vllm_20260421_1313/` `awq_*_vllm_20260421_1315/` | `latency/` |
 | AWQ vs FP16 完整对比 | `awq_w4g128_single_vllm_20260421_1315/` | `comparison.json` |
+| **FP16 含 ctx=8192（Phase 3 对比用）** | `fp16_qwen2-7b_single_20260422_0947/` | `latency/` |
+| **KV2 完整评测（Phase 3）** | `kv2_qwen2-7b_single_20260422_0949/` | `kv2_summary.json` `comparison.json` |
+| **W4+KV2 朴素叠加（Phase 4）** | `w4kv2_naive_qwen2-7b_single_20260422_1052/` | `w4kv2_summary.json` `comparison.json` |
 | 多卡历史结果 | `awq/` `results/`（根目录散文件） | `awq_summary.json` |
 
 ### 每个结果目录内的文件结构
@@ -76,7 +79,15 @@ results/
 ├── fp16_qwen2-7b_single_vllm_20260421_1313/     ← FP16 vLLM 修正版（推荐）★
 │
 ├── awq_w4g128_single_vllm_20260421_1135/        ← AWQ vLLM（ctx=4096 prompt 有问题）
-└── awq_w4g128_single_vllm_20260421_1315/        ← AWQ vLLM 修正版（推荐）★
+├── awq_w4g128_single_vllm_20260421_1315/        ← AWQ vLLM 修正版（推荐）★
+│
+├── fp16_qwen2-7b_single_20260422_0947/          ← FP16 单卡 HF，含 ctx=8192（Phase 3 对比补充）★
+│
+├── kv2_qwen2-7b_single_20260421_1548/           ← KV2 smoke test（axis=-2 报错，废弃）
+├── kv2_qwen2-7b_single_20260421_1553/           ← KV2 smoke test 修正版（axis=0，profiling 验证）★
+├── kv2_qwen2-7b_single_20260422_0949/          ← KV2 完整评测（PPL+zeroshot+profiling，最终结果）★
+│
+└── w4kv2_naive_qwen2-7b_single_20260422_1052/  ← W4+KV2 朴素叠加完整评测（Phase 4，最终结果）★
 ```
 
 > ★ 标记的是每类测试的最终可信结果。
@@ -103,8 +114,46 @@ results/
 | AWQ HF | 141.4 ms | 38.5 | ~5.5 GB |
 | FP16 vLLM | 20.2 ms | 65.5 | ~14.3 GB |
 | **AWQ vLLM** | **10.0 ms** | **175.7** | **~5.2 GB** |
+| **KV2 HF（Phase 3）** | **54.4 ms** | **45.4** | **~14.2 GB** |
 
 > AWQ vLLM（Marlin kernel）比 FP16 vLLM 快 **2.62–2.68×**，TTFT 快约 **50%**，权重显存少 **64%**。
+>
+> KV2（无 kernel 融合）decode 比 FP16 HF 慢约 **19%**（反量化开销），但在 ctx=8192 峰值显存
+> 节省 **2.3%**（FP16 16100 MB vs KV2 15722 MB）。显存节省的绝对值有限，因为权重占据 14.2 GB，
+> KV cache 本身占比小。kernel 融合后的收益见阶段五。
+
+**FP16 HF 各 context 下的性能**（Phase 3 对比基准，含 ctx=8192）
+
+| ctx | TTFT (ms) | decode tps | 峰值显存 (MB) |
+| --- | --- | --- | --- |
+| 512 | 53.8 | 55.1 | 14,634 |
+| 2048 | 214.8 | 51.2 | 14,927 |
+| 4096 | 447.8 | 46.4 | 15,318 |
+| **8192** | **961.1** | **38.8** | **16,100** |
+
+**KV2 HF 各 context 下的性能**（Phase 3，profiling 验证结果）
+
+| ctx | TTFT (ms) | decode tps | 峰值显存 (MB) | vs FP16 显存 |
+| --- | --- | --- | --- | --- |
+| 512 | 53.5 | 45.0 | 14,610 | −0.2% |
+| 2048 | 215.2 | 42.3 | 14,832 | −0.6% |
+| 4096 | 447.1 | 38.3 | 15,129 | −1.2% |
+| **8192** | **959.0** | **31.0** | **15,722** | **−2.3%** |
+
+**W4+KV2 HF 各 context 下的性能**（Phase 4，朴素叠加基线）
+
+| ctx | TTFT (ms) | decode tps | 峰值显存 (MB) | vs FP16 显存 | vs AWQ-only 显存 |
+| --- | --- | --- | --- | --- | --- |
+| 512 | 136.9 | 32.7 | 5,439 | −62.8% | −0.6% |
+| 2048 | 231.0 | 30.2 | 5,717 | −61.7% | −1.8% |
+| 4096 | 464.1 | 28.7 | 5,958 | −61.1% | −3.2% |
+| **8192** | **974.3** | **24.0** | **6,551** | **−59.3%** | **~−3.3%（估）** |
+
+> W4+KV2 HF decode 比 FP16 慢约 **38–41%**（双重反量化：W4 GEMV + KV2 dequant，无 kernel 融合）。
+>
+> 显存节省 **59–63%** 相对 FP16，绝大部分来自 AWQ 权重压缩；KV2 在 AWQ 基础上额外节省 0.6–3.3%。
+>
+> 精度：PPL 7.3433（与 AWQ-only 7.3432 仅差 0.0001），零样本全部在统计误差内。
 
 ---
 
@@ -127,4 +176,4 @@ python experiments/step2_awq_eval.py --single_gpu --use_vllm \
 | --- | --- | --- |
 | `fp16_*` | `experiments/step1_fp16_baseline.py` | `--single_gpu` `--use_vllm` |
 | `awq_w4g128_*` | `experiments/step2_awq_eval.py` | `--single_gpu` `--use_vllm` |
-| `kv_*/`（待实现） | `experiments/step3_kv_quant.py` | — |
+| `kv2_*` | `experiments/step3_kv_quant.py` | `--single_gpu` `--fp16_results_dir` |

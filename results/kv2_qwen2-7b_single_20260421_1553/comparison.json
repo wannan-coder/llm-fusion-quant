@@ -1,0 +1,92 @@
+{
+  "ppl": {
+    "fp16": "N/A",
+    "kv2": "N/A",
+    "_note": "PPL 使用 teacher-forcing，不经过 KV cache，数字应与 FP16 几乎相同"
+  },
+  "zeroshot": {
+    "piqa": {
+      "fp16": "N/A",
+      "kv2": "N/A"
+    },
+    "hellaswag": {
+      "fp16": "N/A",
+      "kv2": "N/A"
+    },
+    "lambada_openai": {
+      "fp16": "N/A",
+      "kv2": "N/A"
+    },
+    "winogrande": {
+      "fp16": "N/A",
+      "kv2": "N/A"
+    }
+  },
+  "profiling": {
+    "ctx_512": {
+      "ttft_ms": {
+        "fp16": 51.74,
+        "kv2": 53.46,
+        "delta": 1.72
+      },
+      "tokens_per_sec": {
+        "fp16": 55.54,
+        "kv2": 45.0,
+        "speedup": 0.81
+      },
+      "peak_mem_mb": {
+        "fp16": 14632.5,
+        "kv2": 14609.9,
+        "reduction_pct": 0.2
+      }
+    },
+    "ctx_2048": {
+      "ttft_ms": {
+        "fp16": 204.75,
+        "kv2": 215.16,
+        "delta": 10.41
+      },
+      "tokens_per_sec": {
+        "fp16": 51.57,
+        "kv2": 42.33,
+        "speedup": 0.821
+      },
+      "peak_mem_mb": {
+        "fp16": 14926.2,
+        "kv2": 14832.3,
+        "reduction_pct": 0.6
+      }
+    },
+    "ctx_4096": {
+      "ttft_ms": {
+        "fp16": 429.11,
+        "kv2": 447.15,
+        "delta": 18.04
+      },
+      "tokens_per_sec": {
+        "fp16": 46.58,
+        "kv2": 38.26,
+        "speedup": 0.821
+      },
+      "peak_mem_mb": {
+        "fp16": 15317.3,
+        "kv2": 15128.9,
+        "reduction_pct": 1.2
+      }
+    },
+    "ctx_8192": {
+      "ttft_ms": {
+        "fp16": "N/A",
+        "kv2": 958.98
+      },
+      "tokens_per_sec": {
+        "fp16": "N/A",
+        "kv2": 30.98
+      },
+      "peak_mem_mb": {
+        "fp16": "N/A",
+        "kv2": 15722.5
+      }
+    }
+  }
+}
