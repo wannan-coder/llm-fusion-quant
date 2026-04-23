@@ -1,0 +1,52 @@
+{
+  "timestamp": "20260423_0946",
+  "config": "configs/adaptive_kv.yaml",
+  "methods": [
+    "adaptive",
+    "w4kv2"
+  ],
+  "context_lengths": [
+    512
+  ],
+  "n_samples": 2,
+  "eval_len": 16,
+  "elapsed_sec": 27.7,
+  "ppl_table": {
+    "adaptive": {
+      "512": 405.9891
+    },
+    "w4kv2": {
+      "512": 390.4262
+    }
+  },
+  "details": {
+    "adaptive": {
+      "512": {
+        "ppl": 405.9891,
+        "total_tokens": 32,
+        "n_samples": 2,
+        "elapsed_sec": 2.3,
+        "per_sample_ppls": [
+          112.5789,
+          1464.104
+        ],
+        "method": "adaptive",
+        "context_len": 512
+      }
+    },
+    "w4kv2": {
+      "512": {
+        "ppl": 390.4262,
+        "total_tokens": 32,
+        "n_samples": 2,
+        "elapsed_sec": 1.6,
+        "per_sample_ppls": [
+          178.6581,
+          853.2089
+        ],
+        "method": "w4kv2",
+        "context_len": 512
+      }
+    }
+  }
+}

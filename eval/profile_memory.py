@@ -11,6 +11,7 @@
 """
 
 import argparse
+import gc
 import json
 import logging
 import os
@@ -37,23 +38,39 @@ def _sync():
         torch.cuda.synchronize()
 
 
-def _make_input(tokenizer, length: int, device: torch.device):
+# 多样化 profiling 提示文本：覆盖不同领域，避免模型在超长 context 下预测到 EOS。
+# 单句约 80 token，循环拼接后形成自然流动的长文本，在 ctx=16384/32768 下也能正常生成。
+_PROFILING_SENTENCES = [
+    "Scientists study the universe to understand physical laws governing matter and energy. ",
+    "The development of programming languages transformed how humans interact with computers. ",
+    "Global temperatures have risen significantly since the industrial revolution began. ",
+    "Neural networks learn hierarchical representations through multiple layers of computation. ",
+    "Historical civilizations built complex societies with agriculture, writing, and trade. ",
+    "The human immune system defends against pathogens through innate and adaptive responses. ",
+    "Economic theories attempt to explain how markets allocate resources among participants. ",
+    "Renewable energy sources like solar and wind power are expanding rapidly worldwide. ",
+    "Deep sea ecosystems host unique organisms adapted to extreme pressure and darkness. ",
+    "Philosophers have debated the nature of consciousness and free will for centuries. ",
+    "Modern medicine relies on evidence-based practices developed through clinical trials. ",
+    "The internet has fundamentally changed communication, commerce, and access to information. ",
+]
+_PROFILING_BASE = "".join(_PROFILING_SENTENCES)
+
+
+def _make_input(tokenizer, length: int, device: torch.device, batch_size: int = 1):
     """
-    生成长度为 length 的虚拟 input_ids + attention_mask。
-    用真实文本重复填充，避免 pad/EOS token 导致模型提前输出 EOS（Problem E）。
-    Qwen2 等模型的 pad_token_id == eos_token_id，若用 pad_id 填充，
-    模型在 decode 阶段会立即预测停止，只生成 1–6 个 token。
+    生成长度为 length 的虚拟 input_ids + attention_mask，支持 batch_size > 1。
+
+    使用多样化句子循环填充，覆盖不同领域话题，避免模型在超长 context（>8K token）
+    下将重复文本误判为序列结束而提前生成 EOS token。
     """
-    sample_ids = tokenizer.encode(
-        "The quick brown fox jumps over the lazy dog. ",
-        add_special_tokens=False,
-    )
+    sample_ids = tokenizer.encode(_PROFILING_BASE, add_special_tokens=False)
     if not sample_ids:
         eos = tokenizer.eos_token_id or 0
         sample_ids = [1 if eos != 1 else 2]
     repeated = (sample_ids * ((length // len(sample_ids)) + 1))[:length]
-    input_ids      = torch.tensor([repeated], dtype=torch.long, device=device)
-    attention_mask = torch.ones((1, length),  dtype=torch.long, device=device)
+    input_ids      = torch.tensor([repeated] * batch_size, dtype=torch.long, device=device)
+    attention_mask = torch.ones((batch_size, length), dtype=torch.long, device=device)
     return input_ids, attention_mask
 
 
@@ -90,7 +107,8 @@ def profile_memory_and_latency(
     generation_length: decode 阶段生成的新 token 数（影响 tokens/s 计算）
     n_warmup         : 预热次数（不计入统计，排除 CUDA kernel 编译开销）
     n_runs           : 正式测量次数，取去头尾均值
-    batch_size       : 当前仅支持 1（边缘场景对齐）
+    batch_size       : 批大小，支持 > 1（用于高并发场景验证）。
+                       tokens/s 按总吞吐计算（batch_size × tokens_per_req / time）。
 
     返回
     ----
@@ -113,12 +131,12 @@ def profile_memory_and_latency(
 
     for ctx_len in context_lengths:
         logger.info(f"\n{'='*50}")
-        logger.info(f"context_length = {ctx_len}")
+        logger.info(f"context_length = {ctx_len}  batch_size = {batch_size}")
         logger.info(f"{'='*50}")
-        entry = {"status": "ok"}
+        entry = {"status": "ok", "batch_size": batch_size}
 
         try:
-            input_ids, attention_mask = _make_input(tokenizer, ctx_len, device)
+            input_ids, attention_mask = _make_input(tokenizer, ctx_len, device, batch_size)
 
             # ---- 预热（forward） ----
             logger.info(f"  预热 forward × {n_warmup} ...")
@@ -154,6 +172,9 @@ def profile_memory_and_latency(
             _sync()
 
             # ---- 测量 generate（tokens/s + 峰值显存） ----
+            # 先 GC + 清理显存碎片，再重置峰值统计，确保 peak_memory 不含 warmup 残留。
+            gc.collect()
+            torch.cuda.empty_cache()
             torch.cuda.reset_peak_memory_stats()
             gen_times = []
             actual_tokens_list = []
@@ -181,8 +202,9 @@ def profile_memory_and_latency(
             avg_gen_sec = _trim_mean(gen_times)
             avg_actual_tokens = sum(actual_tokens_list) / len(actual_tokens_list)
 
-            # tokens/s 用实际生成 token 数计算，避免 EOS 提前结束导致的虚高
-            entry["decode_tokens_per_sec"] = round(avg_actual_tokens / avg_gen_sec, 2)
+            # tokens/s 按总吞吐计算（batch_size × 每请求实际 token 数 / 时间）
+            entry["decode_tokens_per_sec"] = round(batch_size * avg_actual_tokens / avg_gen_sec, 2)
+            entry["tokens_per_req"]        = round(avg_actual_tokens)
             entry["actual_new_tokens"]     = round(avg_actual_tokens)
             entry["peak_memory_mb"]        = round(peak_bytes / 1024**2, 1)
 

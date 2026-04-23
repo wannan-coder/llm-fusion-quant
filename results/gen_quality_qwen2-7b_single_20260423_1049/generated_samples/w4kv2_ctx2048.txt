@@ -1,0 +1,60 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ... and memorisation of the Confucian classics of philosophy , history and poetry . He later claimed to
+[Generated]:  have have a that " " " " " " , " great , , he he , , a , a , , he was , , , , , , as , , , , he was a , , asoul , , is is to , he . , which a , , is the is is a , is a the is The is is a , The is is is is is is is is there is a a the , are are there is a Aoulter : there is is there There is there there there there there there there there there Life , was is there there there is there there there there there there there there there
+
+--- 样本 2 ---
+[Context tail 100 chars]: ... , The Song of the Wagons ( from around 750 ) , gives voice to the sufferings of a conscript soldier
+[Generated]:  , to the , , , , , , , , , , , the , . , . 
+
+
+ , 
+
+
+onage , 
+
+
+ 
+
+
+ , 
+
+
+ , , 
+
+
+ , 
+
+
+ , 
+
+
+ s , , , , 
+
+
+ ,ssis , , one , , , in ,us s , , , , , , ,, one after , , below , after , , . 
+
+
+ , . 
+
+
+ hisphans his this this .s of after after , , his his son un be , be to blame this . his to be . .his to go . his of . 
+
+
+ This his . 
+
+
+ a in . . 
+
+
+ . . 
+
+
+ he went
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...michi , his masterpiece , he cites the first two lines of A Spring View ( 春望 ) before a haiku as its
+[Generated]:  epigraph . . the the . , the a the the . , and as as the his his ( the his poem which as its before as as as as as as as for as its as as for as as for as as for as as as as for as as for as as for as as as for as ass for as as as as for as as as for as as as as for as as for as as as for as as as as as as for asui as for as as as as as as as for as as as the for as as for as as for as as as for as as as as 
+
+
+ = for
+

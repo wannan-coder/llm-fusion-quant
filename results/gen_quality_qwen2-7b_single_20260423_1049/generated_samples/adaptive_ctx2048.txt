@@ -1,0 +1,14 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ... and memorisation of the Confucian classics of philosophy , history and poetry . He later claimed to
+[Generated]:  have have passed he to be to have to be to be " a , to to to to be him to be , " to be to be him to be to be him to to be to be him to be , to be him to to be to . to be him to to B him to . to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to to
+
+--- 样本 2 ---
+[Context tail 100 chars]: ... , The Song of the Wagons ( from around 750 ) , gives voice to the sufferings of a conscript soldier
+[Generated]:  , the , , , , , , , , , , , , , , ,, , , , , ,, , ,<, , , , , , , , , : , 
+d fu ofu 
+ of his in the a is is is sdu us on us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us us some us us us us us us us us us us us us us us us us us us us us us us us us us us us us
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...michi , his masterpiece , he cites the first two lines of A Spring View ( 春望 ) before a haiku as its
+[Generated]:  epigraph- . . . . . . . ha ha ( ha ha ha ha ha ha ha ha ha ha Spring ( ha ha ha ha ha ha ha ha ( ha ha ( ( ( ha ha ha ha ha ha ha ha ha ha as ha ha ha ha ha ha ha ha ha ha haha ha ha as ha ha the ha ha ha ha ha ha ha ha ha ha ha his ha ha ha ha ha ha sa , ha ha ha a a a , ha ha ha a ha ha ha ha ha a a a ha ha ha as as asha ha ha ha ha ha ha ha ha ha sa as sa sa as
+

@@ -39,6 +39,10 @@
 | **FP16 含 ctx=8192（Phase 3 对比用）** | `fp16_qwen2-7b_single_20260422_0947/` | `latency/` |
 | **KV2 完整评测（Phase 3）** | `kv2_qwen2-7b_single_20260422_0949/` | `kv2_summary.json` `comparison.json` |
 | **W4+KV2 朴素叠加（Phase 4）** | `w4kv2_naive_qwen2-7b_single_20260422_1052/` | `w4kv2_summary.json` `comparison.json` |
+| **Phase 5A 灵敏度分析** | `sensitivity_qwen2-7b_single_20260422_1433/` | `sensitivity.json` `precision_map_2p5bit.json` |
+| **W4+自适应 KV（Phase 5B）** | `adaptive_kv_qwen2-7b_single_20260422_1436/` | `adaptive_summary.json` `comparison.json` |
+| **扩展场景验证（Phase 5C）** | `extended_eval_qwen2-7b_single_20260422_2129/` | `extended_summary.json` `comparison_extended.json` |
+| **生成质量 Oracle PPL（Phase 5D）** | `gen_quality_qwen2-7b_single_20260423_1049/` | `oracle_ppl.json` `comparison_gen_quality.md` |
 | 多卡历史结果 | `awq/` `results/`（根目录散文件） | `awq_summary.json` |
 
 ### 每个结果目录内的文件结构
@@ -87,7 +91,21 @@ results/
 ├── kv2_qwen2-7b_single_20260421_1553/           ← KV2 smoke test 修正版（axis=0，profiling 验证）★
 ├── kv2_qwen2-7b_single_20260422_0949/          ← KV2 完整评测（PPL+zeroshot+profiling，最终结果）★
 │
-└── w4kv2_naive_qwen2-7b_single_20260422_1052/  ← W4+KV2 朴素叠加完整评测（Phase 4，最终结果）★
+├── w4kv2_naive_qwen2-7b_single_20260422_1052/  ← W4+KV2 朴素叠加完整评测（Phase 4，最终结果）★
+│
+├── sensitivity_qwen2-7b_single_20260422_1433/  ← Phase 5A 灵敏度分析（FP16 模型，128 样本）★
+│                                                   sensitivity.json / precision_map_2p5bit.json
+├── adaptive_kv_qwen2-7b_single_20260422_1436/  ← W4+自适应 KV 完整评测（Phase 5B，最终结果）★
+│                                                    adaptive_summary.json / comparison.json
+├── extended_eval_qwen2-7b_single_20260422_2037/ ← 扩展场景验证（Phase 5C v1，有缺陷）⚠️
+│                                                    EOS 提前 + CUDA 显存碎片，见 P5-003/P5-004
+├── extended_eval_qwen2-7b_single_20260422_2129/ ← 扩展场景验证（Phase 5C v2，修复后）★
+│                                                    extended_summary.json / comparison_extended.json
+│
+├── gen_quality_qwen2-7b_single_20260423_0946/  ← 生成质量评测（Phase 5D v1，自回归 PPL，有问题）⚠️
+│                                                    INT4 PPL=428（应≈7），P5D-001 导致无效
+└── gen_quality_qwen2-7b_single_20260423_1049/  ← 生成质量评测（Phase 5D v2，Oracle PPL，修复后）★
+                                                     oracle_ppl.json / comparison_gen_quality.md
 ```
 
 > ★ 标记的是每类测试的最终可信结果。
@@ -154,6 +172,49 @@ results/
 > 显存节省 **59–63%** 相对 FP16，绝大部分来自 AWQ 权重压缩；KV2 在 AWQ 基础上额外节省 0.6–3.3%。
 >
 > 精度：PPL 7.3433（与 AWQ-only 7.3432 仅差 0.0001），零样本全部在统计误差内。
+
+**W4+自适应 KV HF 各 context 下的性能**（Phase 5B，7×INT4 + 21×INT2 = 2.5 bit 均值）
+
+| ctx | TTFT (ms) | decode tps | 峰值显存 (MB) | vs FP16 显存 | vs W4+KV2 显存 |
+| --- | --- | --- | --- | --- | --- |
+| 512 | 136.7 | 29.9 | 5,439 | −62.8% | +0.9 MB |
+| 2048 | 230.5 | 21.5* | 5,720 | −61.7% | +3.5 MB |
+| 4096 | 466.2 | 28.6 | 5,964 | −61.1% | +7.0 MB |
+| **8192** | **973.8** | **25.3** | **6,565** | **−59.2%** | **+14.0 MB** |
+
+> \* ctx=2048 生成 27 token 后遇 EOS，decode tps 不可靠。
+>
+> 自适应 KV（2.5 bit）与均匀 INT2（2.0 bit，Phase 4）性能基本相同：
+> 显存多用仅 0.9–14 MB，速度差异 ±8%（在测量误差内）。
+> 敏感层（层 2, 13–16, 18, 22）使用 INT4，理论上自回归生成质量优于 Phase 4。
+>
+> **五阶段总结**：相比 FP16，W4+自适应 KV 实现 **−59–63% 显存**，PPL +0.22，零样本精度损失 < 0.3%。
+
+**Phase 5D 生成质量 Oracle PPL**（RTX 4090 单卡，n_samples=50，gen_len=128）
+
+| 方法 | ctx=512 Oracle PPL | ctx=2048 Oracle PPL |
+| --- | --- | --- |
+| FP16 | 1.82 | 1.84 |
+| W4+KV4（均匀 INT4）| 1.94 | 2.36 |
+| **W4+自适应 KV（本方案）** | **5.08** | **10.56** |
+| W4+KV2（均匀 INT2）| 8.73 | 15.18 |
+
+> 自适应 KV 比均匀 INT2 生成质量更好：ctx=512 低 **41.8%**，ctx=2048 低 **30.5%**。
+> 注：Oracle PPL = FP16 oracle 对各方法生成文本的困惑度（越低越好）。
+> 两方法在 group_size=64 下均有明显质量退化（Qwen2-7B KV 离群值问题），
+> 但自适应方案（敏感层 INT4）退化幅度显著更小。
+
+**Phase 5C 扩展场景 OOM 边界**（v2 修正数据，RTX 4090 单卡）
+
+| 方法 | batch=1 最大 ctx | batch=4 最大 ctx | batch=8 最大 ctx |
+| --- | --- | --- | --- |
+| FP16 | 16,384 | 4,096 | 2,048 |
+| W4+自适应 KV | 32,768† | 8,192 | 4,096 |
+| W4+KV2 | 32,768 | 8,192 | 4,096 |
+
+> 量化方法 OOM 边界是 FP16 的 **2×**（所有 batch size）。
+> † adaptive batch=1 ctx=32768 存在 EOS 提前问题（actual_tokens=2），显存有效但速度无效。
+> 关键场景：batch=8 ctx=4096 FP16 OOM，自适应以 **82.4 tps / 10,175 MB** 可运行。
 
 ---
 

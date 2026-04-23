@@ -1,6 +1,6 @@
 # quantization/kivi/
 
-本目录实现 **KIVI 风格的 KV Cache INT2 量化**，作为阶段三（KV-only baseline）的量化模块。
+本目录实现 **KIVI 风格的 KV Cache 量化**，支持均匀精度（INT2/INT4）和 Phase 5 的自适应 per-layer 精度选择。
 
 ---
 
@@ -47,9 +47,26 @@ cache = QuantizedCache(
 
 | 文件 | 作用 |
 |---|---|
-| `cache.py` | 构建 `QuantizedCache` 实例，封装参数验证和 fallback 逻辑 |
-| `patch.py` | 将 KV 量化 cache 注入 `model.generate()` 和 PPL 评测中 |
-| `__init__.py` | 导出公共接口 |
+| `cache.py` | 构建均匀精度 `QuantizedCache` 实例（Phase 3/4 使用）|
+| `patch.py` | 将 KV 量化 cache 注入 `model.generate()`，支持均匀和自适应两种 patch |
+| `sensitivity.py` | **Phase 5 新增**：per-layer KV 量化灵敏度分析，输出 `sensitivity_ratio` 排名 |
+| `adaptive_cache.py` | **Phase 5 新增**：`AdaptiveQuantizedCache`，per-layer 精度固定，工厂函数 `build_adaptive_kv_cache` |
+| `__init__.py` | 导出所有公共接口 |
+
+### Phase 5 典型流程
+
+```python
+# Step 5A：灵敏度分析（FP16 模型）
+from quantization.kivi import run_sensitivity_analysis, assign_precision
+sensitivity = run_sensitivity_analysis(fp16_model, tokenizer, calib_texts)
+layer_map   = assign_precision(sensitivity, target_bits=2.5)
+
+# Step 5B：自适应 KV 评测（AWQ 模型 + profiling）
+from quantization.kivi import patch_model_for_adaptive_kv_quant, unpatch_model
+patch_model_for_adaptive_kv_quant(awq_model, kv_cfg, layer_map)
+profile_result = profile_memory_and_latency(awq_model, tokenizer, ...)
+unpatch_model(awq_model)
+```
 
 ---
 

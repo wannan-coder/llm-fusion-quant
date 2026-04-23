@@ -1,0 +1,34 @@
+{
+  "512": {
+    "status": "ok",
+    "batch_size": 8,
+    "ttft_ms": 430.0,
+    "decode_tokens_per_sec": 319.33,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 15317.4
+  },
+  "2048": {
+    "status": "ok",
+    "batch_size": 8,
+    "ttft_ms": 2254.06,
+    "decode_tokens_per_sec": 147.96,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 17663.4
+  },
+  "4096": {
+    "status": "oom",
+    "batch_size": 8,
+    "error": "CUDA out of memory. Tried to allocate 9.28 GiB. GPU 0 has a total capacity of 23.55 GiB of which 4.94 GiB is free. Process 3779437 has 626.00 MiB memory in use. Including non-PyTorch memory, this proc"
+  },
+  "8192": {
+    "status": "oom_skipped"
+  },
+  "16384": {
+    "status": "oom_skipped"
+  },
+  "32768": {
+    "status": "oom_skipped"
+  }
+}

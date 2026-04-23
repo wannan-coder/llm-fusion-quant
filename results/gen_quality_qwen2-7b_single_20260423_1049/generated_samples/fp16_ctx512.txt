@@ -1,0 +1,17 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ...Parry " in the episode , " In Safe Hands " . Boulter starred as " Scott " in the play Herons written
+[Generated]:  by Simon Stephens , which was performed in 2001 at the Royal Court Theatre . He had a guest role in the television series Judge John Deed in 2002 . In 2004 Boulter landed a role as " Craig " in the episode " Teddy 's Story " of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek Jacobi . He was cast in the 2005 theatre productions of the Philip Ridley play Mercury Fur , which was performed at the Drum Theatre in Plymouth and the Menier Chocolate Factory in London . He was directed by John Tiffany and
+
+--- 样本 2 ---
+[Context tail 100 chars]: ...an " in Donkey Punch , who tags along with character " Josh " as the " quiet brother ... who hits it
+[Generated]:  off with the girls . " Boulter was cast in the 2009 film The Last Legion , directed by Hong Kong filmmaker Christopher Doyle . Boulter played the role of " Lucius " , a Roman soldier who is a member of the Praetorian Guard . The film was released in the United States on 20 March 2009 . Boulter starred in the 2010 film The Last Days of American Crime , directed by Robert Luketic . Boulter played the role of " Alex " , a young man who is a member of a group of hackers . The film was
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...hat we either misunderstand the poem or fail to understand it altogether " . Stephen Owen suggests a
+[Generated]:  third reason : " The poet 's life is a source of information about the poem 's meaning , but it is also a source of information about the poem 's reception " . 
+
+
+
+
+ Du Fu was born in 712 in the city of Rong Prefecture ( 陇州 , modern day Lintong County , Shaanxi ) , the son of Du You ( 杜邕 ) , a scholar and official . His family was of the Xianbei ethnic group , and his father was a descendant of the Xianbei leader Tuoba Xingzhi ( 拓跋星直 ) . His mother
+

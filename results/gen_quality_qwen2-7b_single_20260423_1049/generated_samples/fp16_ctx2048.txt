@@ -1,0 +1,34 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ... and memorisation of the Confucian classics of philosophy , history and poetry . He later claimed to
+[Generated]:  have studied for 15 years , but this is probably an exaggeration . He was a precocious child , and his father 's friend , the poet Wang Wei , wrote a poem praising him . He was also a good calligrapher , and his father 's friend , the poet Li Bai , wrote a poem praising his calligraphy . 
+
+
+ In 735 , Du Fu passed the civil service examinations , and was appointed as a minor official in the capital , Chang 'an . He was 23 years old . He was assigned to the office of the " Minister of Works " , which was responsible for the maintenance
+
+--- 样本 2 ---
+[Context tail 100 chars]: ... , The Song of the Wagons ( from around 750 ) , gives voice to the sufferings of a conscript soldier
+[Generated]:  , and is a direct attack on the emperor 's policy of conscription . The poem is written in the first person , and the speaker is a " common soldier " , a term which Du Fu uses to describe himself in his later poems . 
+
+
+ Du Fu 's moral engagement is not limited to the military . In 759 , he wrote a poem about the famine in Sichuan , which was the worst in the country . He wrote : 
+
+
+ The people are starving , and the government is not doing anything about it . 
+
+
+ He was not alone in his criticism : the poet Bai Juyi wrote a poem about the
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...michi , his masterpiece , he cites the first two lines of A Spring View ( 春望 ) before a haiku as its
+[Generated]:  epigraph . 
+
+
+
+
+ = = = Influence on Korean literature = = = 
+
+
+
+
+ Du Fu 's poetry has also had a profound impact on Korean literature . The first Korean poet to write about Du Fu was Kim Hyeong @-@ eon ( 1387 – 1465 ) , who wrote a poem praising Du Fu 's poetry in his collection of poems , " The Book of the Great Sage " ( 大聖集 , Daesangje ) . In the 16th century , Kim Jeong @-@ hui ( 1501 – 1560 )
+

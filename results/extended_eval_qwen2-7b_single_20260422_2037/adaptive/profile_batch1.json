@@ -1,0 +1,56 @@
+{
+  "512": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 133.82,
+    "decode_tokens_per_sec": 31.59,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 5449.1
+  },
+  "2048": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 227.6,
+    "decode_tokens_per_sec": 25.04,
+    "tokens_per_req": 27,
+    "actual_new_tokens": 27,
+    "peak_memory_mb": 5728.9
+  },
+  "4096": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 457.73,
+    "decode_tokens_per_sec": 27.56,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 5973.5
+  },
+  "8192": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 965.64,
+    "decode_tokens_per_sec": 22.61,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 6573.6
+  },
+  "16384": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 2122.83,
+    "decode_tokens_per_sec": 0.79,
+    "tokens_per_req": 2,
+    "actual_new_tokens": 2,
+    "peak_memory_mb": 7773.9
+  },
+  "32768": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 4960.8,
+    "decode_tokens_per_sec": 8.31,
+    "tokens_per_req": 64,
+    "actual_new_tokens": 64,
+    "peak_memory_mb": 10174.6
+  }
+}

@@ -1,0 +1,31 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ... and memorisation of the Confucian classics of philosophy , history and poetry . He later claimed to
+[Generated]:  have the " " " " ( ( ( . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .... . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+--- 样本 2 ---
+[Context tail 100 chars]: ... , The Song of the Wagons ( from around 750 ) , gives voice to the sufferings of a conscript soldier
+[Generated]:  , The poem is is a to the " "poet of the people" ( 
+
+
+ of to the the the of the the the the the of the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...michi , his masterpiece , he cites the first two lines of A Spring View ( 春望 ) before a haiku as its
+[Generated]:  epigraph . 
+
+
+
+
+ 
+
+
+ 
+
+
+
+
+ . 
+
+
+ the 1 1  he  he  he  he  he  he  he  he  he  he  he  he  E  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he  he 
+

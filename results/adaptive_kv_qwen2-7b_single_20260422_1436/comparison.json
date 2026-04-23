@@ -1,0 +1,155 @@
+{
+  "ppl": {
+    "fp16": "N/A",
+    "awq_only": 7.3432,
+    "kv2_only": 7.1405,
+    "w4kv2": 7.3433,
+    "adaptive_kv": 7.3433,
+    "delta_vs_awq": 0.0001,
+    "_note": "PPL 使用 teacher-forcing，不走 KV cache。自适应 KV PPL 应与 AWQ-only 基本相同（主要由 W4 权重量化决定）。"
+  },
+  "zeroshot": {
+    "piqa": {
+      "fp16": "N/A",
+      "awq_only": 0.81284,
+      "kv2_only": 0.810664,
+      "w4kv2": 0.811752,
+      "adaptive_kv": 0.810664,
+      "delta_vs_awq": -0.0022
+    },
+    "hellaswag": {
+      "fp16": "N/A",
+      "awq_only": 0.781318,
+      "kv2_only": 0.787692,
+      "w4kv2": 0.781318,
+      "adaptive_kv": 0.781219,
+      "delta_vs_awq": -0.0001
+    },
+    "lambada_openai": {
+      "fp16": "N/A",
+      "awq_only": 0.73006,
+      "kv2_only": 0.718416,
+      "w4kv2": 0.729672,
+      "adaptive_kv": 0.729672,
+      "delta_vs_awq": -0.0004
+    },
+    "winogrande": {
+      "fp16": "N/A",
+      "awq_only": 0.715075,
+      "kv2_only": 0.722178,
+      "w4kv2": 0.715075,
+      "adaptive_kv": 0.715864,
+      "delta_vs_awq": 0.0008
+    }
+  },
+  "profiling": {
+    "ctx_512": {
+      "ttft_ms": {
+        "fp16": 53.8,
+        "awq_only": 141.43,
+        "kv2_only": 54.4,
+        "w4kv2": 136.95,
+        "adaptive_kv": 136.74
+      },
+      "tokens_per_sec": {
+        "fp16": 55.07,
+        "awq_only": 38.5,
+        "kv2_only": 45.4,
+        "w4kv2": 32.69,
+        "adaptive_kv": 29.94,
+        "speedup_vs_fp16": 0.544,
+        "tps_ratio_vs_w4kv2": 0.916
+      },
+      "peak_mem_mb": {
+        "fp16": 14633.5,
+        "awq_only": 5471.8,
+        "kv2_only": 14609.9,
+        "w4kv2": 5438.5,
+        "adaptive_kv": 5439.4,
+        "reduction_vs_fp16_pct": 62.8,
+        "delta_vs_w4kv2_mb": 0.9
+      }
+    },
+    "ctx_2048": {
+      "ttft_ms": {
+        "fp16": 214.83,
+        "awq_only": 221.08,
+        "kv2_only": 217.86,
+        "w4kv2": 230.99,
+        "adaptive_kv": 230.54
+      },
+      "tokens_per_sec": {
+        "fp16": 51.2,
+        "awq_only": 37.9,
+        "kv2_only": 42.31,
+        "w4kv2": 30.25,
+        "adaptive_kv": 21.5,
+        "speedup_vs_fp16": 0.42,
+        "tps_ratio_vs_w4kv2": 0.711
+      },
+      "peak_mem_mb": {
+        "fp16": 14927.2,
+        "awq_only": 5819.9,
+        "kv2_only": 14831.3,
+        "w4kv2": 5716.9,
+        "adaptive_kv": 5720.4,
+        "reduction_vs_fp16_pct": 61.7,
+        "delta_vs_w4kv2_mb": 3.5
+      }
+    },
+    "ctx_4096": {
+      "ttft_ms": {
+        "fp16": 447.78,
+        "awq_only": 446.06,
+        "kv2_only": 449.66,
+        "w4kv2": 464.06,
+        "adaptive_kv": 466.2
+      },
+      "tokens_per_sec": {
+        "fp16": 46.37,
+        "awq_only": 11.09,
+        "kv2_only": 38.8,
+        "w4kv2": 28.71,
+        "adaptive_kv": 28.59,
+        "speedup_vs_fp16": 0.617,
+        "tps_ratio_vs_w4kv2": 0.996
+      },
+      "peak_mem_mb": {
+        "fp16": 15318.3,
+        "awq_only": 6155.5,
+        "kv2_only": 15127.9,
+        "w4kv2": 5957.5,
+        "adaptive_kv": 5964.5,
+        "reduction_vs_fp16_pct": 61.1,
+        "delta_vs_w4kv2_mb": 7.0
+      }
+    },
+    "ctx_8192": {
+      "ttft_ms": {
+        "fp16": 961.08,
+        "awq_only": "N/A",
+        "kv2_only": 960.44,
+        "w4kv2": 974.28,
+        "adaptive_kv": 973.82
+      },
+      "tokens_per_sec": {
+        "fp16": 38.78,
+        "awq_only": "N/A",
+        "kv2_only": 31.28,
+        "w4kv2": 24.04,
+        "adaptive_kv": 25.26,
+        "speedup_vs_fp16": 0.651,
+        "tps_ratio_vs_w4kv2": 1.051
+      },
+      "peak_mem_mb": {
+        "fp16": 16100.5,
+        "awq_only": "N/A",
+        "kv2_only": 15721.1,
+        "w4kv2": 6550.7,
+        "adaptive_kv": 6564.7,
+        "reduction_vs_fp16_pct": 59.2,
+        "delta_vs_w4kv2_mb": 14.0
+      }
+    }
+  }
+}

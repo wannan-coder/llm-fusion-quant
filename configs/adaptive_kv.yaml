@@ -1,0 +1,46 @@
+model:
+  name: qwen2-7b-awq
+  awq_path:  ./models/qwen2-7b-awq   # 评测阶段加载（W4A16）
+  fp16_path: ./models/qwen2-7b       # 灵敏度分析阶段加载（FP16，更干净的灵敏度信号）
+  dtype: float16
+
+kv_quant:
+  backend:          hqq    # transformers QuantizedCache 的 HQQ 后端
+  nbits_low:        2      # 鲁棒层用 INT2
+  nbits_high:       4      # 敏感层用 INT4
+  target_bits:      2.5    # 目标均值（7 个 INT4 + 21 个 INT2 = 2.5 bit，共 28 层）
+  axis_key:         0      # HQQ 合法轴（与 Phase 3/4 一致）
+  axis_value:       0
+  q_group_size:     64
+  residual_length:  128    # 最近 128 token 保持 FP16（KIVI 默认）
+
+sensitivity:
+  num_samples:  128    # 校准样本数
+  seq_len:      512    # 每样本 token 数
+  dataset:      wikitext
+  subset:       wikitext-2-raw-v1
+  split:        train   # 校准用训练集，不与 PPL test 集重叠
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset:  wikitext-2-raw-v1
+    split:   test
+    seq_len: 2048
+    stride:  2048
+
+  zeroshot:
+    tasks:
+      - piqa
+      - hellaswag
+      - lambada_openai
+      - winogrande
+    num_fewshot: 0
+    batch_size:  4
+
+  profiling:
+    context_lengths:   [512, 2048, 4096, 8192]
+    generation_length: 128
+    n_warmup:          3
+    n_runs:            10
+    batch_size:        1

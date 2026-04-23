@@ -63,7 +63,7 @@ def unpatch_model(model):
 
     参数
     ----
-    model : 已被 patch_model_for_kv_quant() 处理过的模型
+    model : 已被 patch_model_for_kv_quant() 或 patch_model_for_adaptive_kv_quant() 处理过的模型
 
     返回
     ----
@@ -75,4 +75,52 @@ def unpatch_model(model):
         logger.info("[KVQuant] model.generate() 已还原为原始实现")
     else:
         logger.warning("[KVQuant] unpatch_model：模型未被 patch，无需还原")
+    return model
+
+
+def patch_model_for_adaptive_kv_quant(model, kv_cfg: dict, layer_precision_map: dict):
+    """
+    Monkey-patch model.generate()，注入 AdaptiveQuantizedCache（per-layer 精度）。
+
+    与 patch_model_for_kv_quant 不同：每层使用 layer_precision_map 指定的独立 nbits。
+
+    参数
+    ----
+    model               : 已加载到 GPU 的模型（FP16 或 AWQ）
+    kv_cfg              : dict，来自 configs/adaptive_kv.yaml 的 kv_quant 字段
+    layer_precision_map : dict[int, int]，{layer_idx: nbits}，由 assign_precision() 生成
+
+    返回
+    ----
+    patch 后的 model（原地修改）
+    """
+    if hasattr(model, "_original_generate"):
+        logger.warning("[AdaptiveKV] 模型已被 patch，跳过重复操作")
+        return model
+
+    from .adaptive_cache import build_adaptive_kv_cache
+
+    original_generate = model.generate
+    model_config = model.config
+
+    @functools.wraps(original_generate)
+    def patched_generate(*args, **kwargs):
+        if kwargs.get("past_key_values") is None:
+            kwargs["past_key_values"] = build_adaptive_kv_cache(
+                model_config, kv_cfg, layer_precision_map
+            )
+            logger.debug("[AdaptiveKV] 注入新 AdaptiveQuantizedCache 到 generate()")
+        return original_generate(*args, **kwargs)
+
+    model._original_generate = original_generate
+    model.generate = patched_generate
+
+    counts = {}
+    for nb in layer_precision_map.values():
+        counts[nb] = counts.get(nb, 0) + 1
+    avg = sum(layer_precision_map.values()) / len(layer_precision_map) if layer_precision_map else 0
+    logger.info(
+        f"[AdaptiveKV] model.generate() 已 patch → AdaptiveQuantizedCache  "
+        f"精度分布: {counts}  平均 {avg:.2f} bit"
+    )
     return model

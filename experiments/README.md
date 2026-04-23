@@ -210,10 +210,142 @@ nohup python experiments/step4_w4kv2_naive.py --single_gpu \
 
 ---
 
-## 后续步骤（待实现）
+## step5a_kv_sensitivity.py — Per-layer KV 量化灵敏度分析
 
-| 文件 | 对应阶段 | 核心新增内容 |
+### 作用
+
+在 **FP16 模型**上，用 wikitext-2 训练集做校准，计算每个 transformer 层的 KV cache 量化灵敏度：
+对 `k_proj`/`v_proj` 输出做 INT2 与 INT4 量化，记录重建误差比 `sensitivity_ratio`（越大越敏感）。
+输出精度分配文件，供 Step 5B 使用。
+
+使用 FP16 模型而非 AWQ 模型的原因：避免 W4 权重量化误差污染灵敏度信号。
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `step5a_kv_sensitivity.py` | Phase 5 Step A | per-layer KV 量化误差 MSE 分析 |
-| `step5b_adaptive_eval.py`  | Phase 5 Step B | 自适应精度分配（2.5 bit 均值）|
-| `step5c_extended_eval.py`  | Phase 5 Step C | 扩展场景（batch=8 / ctx=32K）|
+| `--config` | `configs/adaptive_kv.yaml` | 灵敏度分析配置（含 FP16 模型路径）|
+| `--num_samples` | 128 | 校准样本数（更多样本=更稳定的灵敏度信号）|
+| `--seq_len` | 512 | 每样本 token 数 |
+| `--target_bits` | 2.5 | 精度分配目标（用于 `assign_precision`）|
+| `--single_gpu` | False | 单卡模式（FP16 ~14.2 GB，需 24GB GPU）|
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/sensitivity_qwen2-7b_single_YYYYMMDD_HHMM/sensitivity.json` | 每层 `{k/v_mse_int2/4, sensitivity_ratio}` |
+| `results/.../precision_map_2p5bit.json` | `{layer_idx: nbits}` 精度分配结果 |
+| `results/.../sensitivity_summary.json` | 实验摘要（top 敏感层、运行时长）|
+
+### 推荐运行
+
+```bash
+nohup python experiments/step5a_kv_sensitivity.py --single_gpu \
+    > logs/sensitivity_single.log 2>&1 & echo "PID: $!"
+
+# 快速验证（16 样本，约 3 分钟）
+python experiments/step5a_kv_sensitivity.py --single_gpu --num_samples 16
+```
+
+---
+
+## step5b_adaptive_eval.py — 自适应 Per-layer KV Cache 评测
+
+### 作用
+
+加载 Step 5A 输出的精度分配文件（`precision_map_*.json`），在 **AWQ 量化模型**上注入
+`AdaptiveQuantizedCache`（敏感层 INT4 + 鲁棒层 INT2），运行完整的 PPL / 零样本 / Profiling 评测。
+
+与 Phase 4（所有层 INT2）相比，同等平均比特宽度（2.5 bit）下精度更好。
+
+### 与 step4 的核心差异
+
+| 方面 | step4（W4+KV2 朴素）| step5b（W4+自适应 KV）|
+| --- | --- | --- |
+| KV 量化策略 | 所有层 INT2（2.0 bit）| 7×INT4 + 21×INT2（2.5 bit）|
+| 精度依据 | 无（均匀分配）| Step 5A 灵敏度排名 |
+| 预期 PPL | ≈7.34（teacher-forcing）| ≈7.34（teacher-forcing，同样不走 cache）|
+| 显存 | 最低 | 略高于 step4（部分层 INT4）|
+| 速度 | 约 24 tps | 与 step4 基本相同（≤5% 差异）|
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--config` | `configs/adaptive_kv.yaml` | 评测配置 |
+| `--sensitivity_dir` | 无（必填之一）| Step 5A 输出目录，自动推断精度分配文件 |
+| `--precision_map_file` | 无（必填之一）| 直接指定精度分配 JSON 文件（优先）|
+| `--fp16_results_dir` | `results/fp16_qwen2-7b_single_20260422_0947` | FP16 基线 |
+| `--awq_results_dir` | `results/awq_w4g128_single_20260418_1248` | AWQ 基线 |
+| `--kv2_results_dir` | `results/kv2_qwen2-7b_single_20260422_0949` | KV2 基线 |
+| `--w4kv2_results_dir` | `results/w4kv2_naive_qwen2-7b_single_20260422_1052` | W4+KV2 基线 |
+| `--only_profile` | False | 仅跑 profiling |
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/adaptive_kv_qwen2-7b_single_YYYYMMDD_HHMM/adaptive_summary.json` | 汇总 |
+| `results/.../ppl/` `zeroshot/` `latency/` | 详细结果 |
+| `results/.../comparison.json` | vs FP16 / AWQ / KV2 / W4+KV2 五路对比 |
+
+### 推荐运行
+
+```bash
+nohup python experiments/step5b_adaptive_eval.py --single_gpu \
+    --sensitivity_dir results/sensitivity_qwen2-7b_single_YYYYMMDD_HHMM \
+    > logs/adaptive_eval_single.log 2>&1 & echo "PID: $!"
+```
+
+---
+
+## step5c_extended_eval.py — 扩展场景 Profiling（batch > 1 / ctx > 8K）
+
+### 作用
+
+在 `(batch_size × context_length)` 网格上，比较 W4+自适应 KV / W4+KV2 / FP16 的
+OOM 边界、峰值显存和 decode 吞吐。
+
+核心论点：batch=1 ctx≤8K 是 KV 量化最不利的场景（KV cache 占 ~10%）；
+batch=8 或 ctx=32K 时 KV cache 占比升至 ~50%，FP16 OOM 而量化版可运行，
+这才是 KV 量化价值的集中体现。
+
+### 与 step5b 的差异
+
+| 方面 | step5b | step5c |
+| --- | --- | --- |
+| 目的 | 验证自适应精度分配的 PPL/精度 | 展示 KV 量化在高负载下的显存价值 |
+| batch | 固定 1 | [1, 2, 4, 8] |
+| ctx | ≤8192 | ≤32768 |
+| 评测内容 | PPL + 零样本 + profiling | 纯 profiling（显存/速度/OOM 边界）|
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--config` | `configs/adaptive_kv.yaml` | 配置文件 |
+| `--sensitivity_dir` | 无（必填）| Step 5A 输出目录（precision_map 文件）|
+| `--batch_sizes` | `1 2 4 8` | 测试批大小 |
+| `--context_lengths` | `512 2048 4096 8192 16384 32768` | 测试上下文长度 |
+| `--generation_length` | `64` | decode 生成 token 数（较短以节省时间）|
+| `--include_fp16` | False | 同时测 FP16（OOM 边界参考，需要 FP16 模型）|
+| `--skip_adaptive` / `--skip_w4kv2` | False | 跳过对应方法 |
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/extended_eval_qwen2-7b_single_YYYYMMDD_HHMM/adaptive/profile_batch{B}.json` | 每 batch 详细结果 |
+| `results/.../w4kv2/` `fp16/` | 同上，各方法独立目录 |
+| `results/.../extended_summary.json` | 聚合汇总 + OOM 边界图 |
+| `results/.../comparison_extended.json` | 跨方法对比（显存节省率、tps 比）|
+
+### 推荐运行
+
+```bash
+nohup python experiments/step5c_extended_eval.py --single_gpu \
+    --sensitivity_dir results/sensitivity_qwen2-7b_single_20260422_1433 \
+    --include_fp16 \
+    > logs/extended_eval_single.log 2>&1 & echo "PID: $!"
+```

@@ -1,0 +1,19 @@
+--- 样本 1 ---
+[Context tail 100 chars]: ...Parry " in the episode , " In Safe Hands " . Boulter starred as " Scott " in the play Herons written
+[Generated]:  by Simon Stephens , , at the at in 2 in  2     29      10         20 2 1 1 11 1 0 10 1 2 20 1 2  20    2 190   2 1  2 20   2 2  2 2  in 2 220   10    2 1  2 
+
+--- 样本 2 ---
+[Context tail 100 chars]: ...an " in Donkey Punch , who tags along with character " Josh " as the " quiet brother ... who hits it
+[Generated]:  off off the . " " " . " " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+--- 样本 3 ---
+[Context tail 100 chars]: ...hat we either misunderstand the poem or fail to understand it altogether " . Stephen Owen suggests a
+[Generated]:  third " " the is no " " " " " " " is there " " " there ' is " " " there there there there n there there there there there " . 
+
+
+
+
+ 
+
+ = " " there is there there there there " , " , and is is there is there there there , there is there there there there there ' there there there there is there there there there there there there = there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there there
+
