@@ -349,3 +349,64 @@ nohup python experiments/step5c_extended_eval.py --single_gpu \
     --include_fp16 \
     > logs/extended_eval_single.log 2>&1 & echo "PID: $!"
 ```
+
+---
+
+## step6a_fused_kernel.py — Triton Fused KV Kernel Benchmark（Phase 6A）
+
+### 作用
+
+对比 4 种配置在 HF 路径下的 decode 吞吐，验证 Triton kernel 是否消除了
+`QuantizedCache` Python 层的约 −17% decode 速度损失：
+
+| 配置 | KV 实现 | 说明 |
+| --- | --- | --- |
+| FP16 HF | 标准 DynamicCache | 基准线 |
+| AWQ + QuantizedCache | HQQ 后端（Python dispatch） | Phase 4/5 当前实现 |
+| AWQ + Fused INT2 | Triton SimpleQuantizedKVCache | 均匀 INT2，本实验核心对比 |
+| AWQ + Adaptive Fused | Triton AdaptiveSimpleQuantizedKVCache | 混合 2.5 bit，最终方案 |
+
+每种配置独立重新加载模型（避免 cache 污染），统一在 HF 路径（不用 vLLM）。
+
+### 输入
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `--fp16_model` | `Qwen/Qwen2-7B-Instruct` | FP16 模型路径（本地或 HF Hub） |
+| `--awq_model` | `models/qwen2-7b-awq` | AWQ 模型路径 |
+| `--precision_map_file` | None | Phase 5A 输出的精度分配 JSON（不提供则跳过 adaptive 测试） |
+| `--ctx_lengths` | `512,4096,8192` | 逗号分隔的 context length |
+| `--gen_length` | 128 | decode 阶段生成 token 数 |
+| `--n_warmup` | 3 | 预热次数 |
+| `--n_runs` | 10 | 正式测量次数 |
+| `--skip_fp16` | False | 跳过 FP16 基线（已有数据时节省时间） |
+| `--skip_hqq` | False | 跳过 QuantizedCache 基线 |
+| `--skip_fused` | False | 跳过 Fused INT2 |
+| `--skip_adaptive` | False | 跳过 Adaptive Fused |
+| `--quick` | False | 快速模式：n_warmup=1, n_runs=3, ctx=[512,4096] |
+
+### 输出
+
+| 文件 | 说明 |
+| --- | --- |
+| `results/fused_kernel_qwen2-7b_single_YYYYMMDD_HHMM/benchmark_fp16.json` | 配置 1 数据 |
+| `results/.../benchmark_awq_hqq.json` | 配置 2 数据（HQQ Python baseline） |
+| `results/.../benchmark_awq_fused_int2.json` | 配置 3 数据（Triton INT2） |
+| `results/.../benchmark_awq_adaptive.json` | 配置 4 数据（Triton 2.5 bit） |
+| `results/.../summary.json` | 4 路汇总 |
+| `results/.../comparison_phase6a.md` | 可读的 Markdown 对比表 |
+
+### 推荐运行
+
+```bash
+# 完整 4 路对比（推荐，约 40-60 分钟）
+nohup python experiments/step6a_fused_kernel.py \
+    --precision_map_file results/sensitivity_qwen2-7b_single_20260422_1433/precision_map_2p5bit.json \
+    > logs/fused_kernel.log 2>&1 & echo "PID: $!"
+
+# 仅测 Fused vs HQQ（跳过 FP16 和 adaptive，约 20 分钟）
+python experiments/step6a_fused_kernel.py --skip_fp16 --skip_adaptive
+
+# 快速冒烟（约 5 分钟）
+python experiments/step6a_fused_kernel.py --quick --skip_fp16 --skip_adaptive
+```

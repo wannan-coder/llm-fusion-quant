@@ -57,6 +57,190 @@ def patch_model_for_kv_quant(model, kv_cfg: dict):
     return model
 
 
+def patch_model_for_fused_kv(model, nbits: int = 2, group_size: int = 64,
+                              residual_length: int = 128):
+    """
+    Monkey-patch model.generate()，注入 SimpleQuantizedKVCache（Triton 实现）。
+
+    与 patch_model_for_kv_quant 的区别：使用自研 Triton pack/unpack kernel，
+    替代 HQQ 后端，减少 Python-level dispatch 开销。
+
+    参数
+    ----
+    model           : 已加载到 GPU 的模型（FP16 或 AWQ）
+    nbits           : 量化位数（2 或 4）
+    group_size      : head_dim 分组大小（默认 64）
+    residual_length : FP16 残差窗口大小（默认 128）
+
+    返回
+    ----
+    patch 后的 model（原地修改）
+    """
+    if hasattr(model, "_original_generate"):
+        logger.warning("[FusedKV] 模型已被 patch，跳过重复操作")
+        return model
+
+    from .fused_attention import SimpleQuantizedKVCache
+
+    original_generate = model.generate
+
+    @functools.wraps(original_generate)
+    def patched_generate(*args, **kwargs):
+        if kwargs.get("past_key_values") is None:
+            kwargs["past_key_values"] = SimpleQuantizedKVCache(
+                nbits=nbits,
+                group_size=group_size,
+                residual_length=residual_length,
+            )
+            logger.debug("[FusedKV] 注入新 SimpleQuantizedKVCache 到 generate()")
+        return original_generate(*args, **kwargs)
+
+    model._original_generate = original_generate
+    model.generate = patched_generate
+    logger.info(
+        f"[FusedKV] model.generate() 已 patch → SimpleQuantizedKVCache "
+        f"(nbits={nbits}, group_size={group_size}, residual={residual_length})"
+    )
+    return model
+
+
+def patch_model_for_adaptive_fused_kv(model, precision_map: dict,
+                                       group_size: int = 64,
+                                       residual_length: int = 128,
+                                       default_nbits: int = 2):
+    """
+    Monkey-patch model.generate()，注入 AdaptiveSimpleQuantizedKVCache（per-layer 精度）。
+
+    参数
+    ----
+    model         : 已加载到 GPU 的模型
+    precision_map : dict[int, int]，{layer_idx: nbits}
+    group_size    : head_dim 分组大小
+    residual_length: FP16 残差窗口大小
+    default_nbits : 未在 precision_map 中的层的默认位数
+
+    返回
+    ----
+    patch 后的 model（原地修改）
+    """
+    if hasattr(model, "_original_generate"):
+        logger.warning("[AdaptiveFusedKV] 模型已被 patch，跳过重复操作")
+        return model
+
+    from .fused_attention import AdaptiveSimpleQuantizedKVCache
+
+    original_generate = model.generate
+
+    @functools.wraps(original_generate)
+    def patched_generate(*args, **kwargs):
+        if kwargs.get("past_key_values") is None:
+            kwargs["past_key_values"] = AdaptiveSimpleQuantizedKVCache(
+                precision_map=precision_map,
+                default_nbits=default_nbits,
+                group_size=group_size,
+                residual_length=residual_length,
+            )
+            logger.debug("[AdaptiveFusedKV] 注入新 AdaptiveSimpleQuantizedKVCache")
+        return original_generate(*args, **kwargs)
+
+    model._original_generate = original_generate
+    model.generate = patched_generate
+
+    counts = {}
+    for nb in precision_map.values():
+        counts[nb] = counts.get(nb, 0) + 1
+    avg = sum(precision_map.values()) / len(precision_map) if precision_map else 0
+    logger.info(
+        f"[AdaptiveFusedKV] model.generate() 已 patch → AdaptiveSimpleQuantizedKVCache "
+        f"精度分布: {counts}  平均 {avg:.2f} bit"
+    )
+    return model
+
+
+def patch_model_for_fused_kv_v2(model, nbits: int = 2, group_size: int = 64,
+                                  residual_length: int = 128):
+    """
+    Monkey-patch model.generate()，注入 KIVIStyleQuantizedKVCache（v2，K-per-channel）。
+
+    与 patch_model_for_fused_kv (v1) 的区别
+    ----------------------------------------
+    v1 对 K 和 V 都用 V-style（沿 head_dim 分组），导致 K 离群通道污染同组正常通道，
+    Qwen2-7B 上生成乱码（详见 docs/phase6a6_quality_collapse.md）。
+    v2 K 走 per-channel（沿 seq_len 分组），V 保持 per-token，符合 KIVI 论文。
+
+    参数同 v1。
+    """
+    if hasattr(model, "_original_generate"):
+        logger.warning("[FusedKVv2] 模型已被 patch，跳过重复操作")
+        return model
+
+    import functools
+    from .fused_attention_v2 import KIVIStyleQuantizedKVCache
+
+    original_generate = model.generate
+
+    @functools.wraps(original_generate)
+    def patched_generate(*args, **kwargs):
+        if kwargs.get("past_key_values") is None:
+            kwargs["past_key_values"] = KIVIStyleQuantizedKVCache(
+                nbits=nbits,
+                group_size=group_size,
+                residual_length=residual_length,
+            )
+        return original_generate(*args, **kwargs)
+
+    model._original_generate = original_generate
+    model.generate = patched_generate
+    logger.info(
+        f"[FusedKVv2] model.generate() 已 patch → KIVIStyleQuantizedKVCache "
+        f"(nbits={nbits}, group_size={group_size}, residual={residual_length})"
+    )
+    return model
+
+
+def patch_model_for_adaptive_fused_kv_v2(model, precision_map: dict,
+                                           group_size: int = 64,
+                                           residual_length: int = 128,
+                                           default_nbits: int = 2):
+    """
+    Monkey-patch model.generate()，注入 AdaptiveKIVIStyleQuantizedKVCache（v2，per-layer 精度）。
+
+    v1 → v2 修复点同 patch_model_for_fused_kv_v2。
+    """
+    if hasattr(model, "_original_generate"):
+        logger.warning("[AdaptiveFusedKVv2] 模型已被 patch，跳过重复操作")
+        return model
+
+    import functools
+    from .fused_attention_v2 import AdaptiveKIVIStyleQuantizedKVCache
+
+    original_generate = model.generate
+
+    @functools.wraps(original_generate)
+    def patched_generate(*args, **kwargs):
+        if kwargs.get("past_key_values") is None:
+            kwargs["past_key_values"] = AdaptiveKIVIStyleQuantizedKVCache(
+                precision_map=precision_map,
+                default_nbits=default_nbits,
+                group_size=group_size,
+                residual_length=residual_length,
+            )
+        return original_generate(*args, **kwargs)
+
+    model._original_generate = original_generate
+    model.generate = patched_generate
+
+    counts = {}
+    for nb in precision_map.values():
+        counts[nb] = counts.get(nb, 0) + 1
+    avg = sum(precision_map.values()) / len(precision_map) if precision_map else 0
+    logger.info(
+        f"[AdaptiveFusedKVv2] model.generate() 已 patch → AdaptiveKIVIStyleQuantizedKVCache "
+        f"精度分布: {counts}  平均 {avg:.2f} bit"
+    )
+    return model
+
+
 def unpatch_model(model):
     """
     还原 model.generate() 到原始实现。

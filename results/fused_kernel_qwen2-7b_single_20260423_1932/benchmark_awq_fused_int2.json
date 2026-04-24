@@ -1,0 +1,29 @@
+{
+  "512": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 139.45,
+    "decode_tokens_per_sec": 28.38,
+    "tokens_per_req": 93,
+    "actual_new_tokens": 93,
+    "peak_memory_mb": 12903.4
+  },
+  "4096": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 513.85,
+    "decode_tokens_per_sec": 27.35,
+    "tokens_per_req": 128,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 12903.4
+  },
+  "8192": {
+    "status": "ok",
+    "batch_size": 1,
+    "ttft_ms": 1075.12,
+    "decode_tokens_per_sec": 24.83,
+    "tokens_per_req": 128,
+    "actual_new_tokens": 128,
+    "peak_memory_mb": 12903.4
+  }
+}

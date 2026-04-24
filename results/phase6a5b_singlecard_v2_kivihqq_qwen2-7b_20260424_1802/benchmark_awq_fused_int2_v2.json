@@ -1,0 +1,142 @@
+{
+  "512": {
+    "status": "ok",
+    "batch_size": 1,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 136.1873,
+      "std": 1.7487,
+      "p50": 135.451,
+      "p95": 139.3131,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 38.6645,
+      "std": 0.5587,
+      "p50": 38.8493,
+      "p95": 39.1565,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 25.8679,
+      "std": 0.3796,
+      "p50": 25.7405,
+      "p95": 26.5179,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 5452.5103,
+      "std": 0.0022,
+      "p50": 5452.5112,
+      "p95": 5452.5112,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  },
+  "2048": {
+    "status": "ok",
+    "batch_size": 1,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 229.6498,
+      "std": 3.3694,
+      "p50": 228.8916,
+      "p95": 233.0908,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 37.0927,
+      "std": 1.5419,
+      "p50": 37.6622,
+      "p95": 38.199,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 26.9989,
+      "std": 1.1841,
+      "p50": 26.5518,
+      "p95": 29.0929,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 5772.9542,
+      "std": 0.0052,
+      "p50": 5772.9565,
+      "p95": 5772.9565,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  },
+  "4096": {
+    "status": "ok",
+    "batch_size": 1,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 464.4129,
+      "std": 4.7455,
+      "p50": 466.7674,
+      "p95": 468.3936,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 34.7602,
+      "std": 1.4652,
+      "p50": 35.3237,
+      "p95": 35.6907,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 28.8118,
+      "std": 1.2829,
+      "p50": 28.3096,
+      "p95": 31.0825,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 6070.0472,
+      "std": 0.007,
+      "p50": 6070.0503,
+      "p95": 6070.0503,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  },
+  "8192": {
+    "status": "ok",
+    "batch_size": 1,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 974.2264,
+      "std": 1.0994,
+      "p50": 974.2967,
+      "p95": 975.6548,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 31.1447,
+      "std": 0.5547,
+      "p50": 31.3887,
+      "p95": 31.6187,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 32.1165,
+      "std": 0.5818,
+      "p50": 31.8586,
+      "p95": 33.0877,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 6774.7315,
+      "std": 0.014,
+      "p50": 6774.7378,
+      "p95": 6774.7378,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  }
+}

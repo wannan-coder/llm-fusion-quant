@@ -1,0 +1,62 @@
+{
+  "awq_fp16kv": {
+    "2048": {
+      "oracle_ppl": 2.6441,
+      "n_samples": 3,
+      "total_tokens": 384,
+      "per_sample_ppls": [
+        2.7135,
+        3.405,
+        2.0006
+      ],
+      "elapsed_sec": 0.8,
+      "config": "awq_fp16kv",
+      "context_len": 2048
+    }
+  },
+  "awq_hqq_kv2": {
+    "2048": {
+      "oracle_ppl": 22.1995,
+      "n_samples": 3,
+      "total_tokens": 384,
+      "per_sample_ppls": [
+        53.0016,
+        27.5778,
+        7.4848
+      ],
+      "elapsed_sec": 0.8,
+      "config": "awq_hqq_kv2",
+      "context_len": 2048
+    }
+  },
+  "awq_fused_int2": {
+    "2048": {
+      "oracle_ppl": 1.7357,
+      "n_samples": 3,
+      "total_tokens": 384,
+      "per_sample_ppls": [
+        2.2179,
+        2.0826,
+        1.1321
+      ],
+      "elapsed_sec": 0.8,
+      "config": "awq_fused_int2",
+      "context_len": 2048
+    }
+  },
+  "awq_fused_adaptive": {
+    "2048": {
+      "oracle_ppl": 2.2864,
+      "n_samples": 3,
+      "total_tokens": 384,
+      "per_sample_ppls": [
+        2.768,
+        1.9212,
+        2.2476
+      ],
+      "elapsed_sec": 0.8,
+      "config": "awq_fused_adaptive",
+      "context_len": 2048
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "awq_hqq": {
+    "512": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 140.0,
+      "decode_tokens_per_sec": 25.43,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 7513.4
+    },
+    "4096": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 510.41,
+      "decode_tokens_per_sec": 23.13,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 8338.7
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 1070.48,
+      "decode_tokens_per_sec": 20.77,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 11287.8
+    }
+  },
+  "awq_fused_int2": {
+    "512": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 139.45,
+      "decode_tokens_per_sec": 28.38,
+      "tokens_per_req": 93,
+      "actual_new_tokens": 93,
+      "peak_memory_mb": 12903.4
+    },
+    "4096": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 513.85,
+      "decode_tokens_per_sec": 27.35,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 12903.4
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 1075.12,
+      "decode_tokens_per_sec": 24.83,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 12903.4
+    }
+  },
+  "awq_adaptive": {
+    "512": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 141.17,
+      "decode_tokens_per_sec": 27.86,
+      "tokens_per_req": 111,
+      "actual_new_tokens": 111,
+      "peak_memory_mb": 12903.4
+    },
+    "4096": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 513.29,
+      "decode_tokens_per_sec": 27.53,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 12903.4
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 1,
+      "ttft_ms": 1075.98,
+      "decode_tokens_per_sec": 24.74,
+      "tokens_per_req": 128,
+      "actual_new_tokens": 128,
+      "peak_memory_mb": 12903.4
+    }
+  }
+}

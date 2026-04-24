@@ -51,7 +51,27 @@ cache = QuantizedCache(
 | `patch.py` | 将 KV 量化 cache 注入 `model.generate()`，支持均匀和自适应两种 patch |
 | `sensitivity.py` | **Phase 5 新增**：per-layer KV 量化灵敏度分析，输出 `sensitivity_ratio` 排名 |
 | `adaptive_cache.py` | **Phase 5 新增**：`AdaptiveQuantizedCache`，per-layer 精度固定，工厂函数 `build_adaptive_kv_cache` |
+| `fused_attention.py` | **Phase 6A 新增**：Triton pack/unpack kernel + `SimpleQuantizedKVCache` / `AdaptiveSimpleQuantizedKVCache` |
 | `__init__.py` | 导出所有公共接口 |
+
+### fused_attention.py 详细说明（Phase 6A）
+
+**目的**：用自研 Triton kernel 替代 HQQ `QuantizedCache` 的 Python 层量化/反量化开销（约 −17% decode 吞吐），无需 vLLM。
+
+**量化格式**：MinMax 仿射量化（per-group，group_size=64 沿 head_dim），支持 INT2 / INT4。
+
+| 函数/类 | 输入 | 输出 | 说明 |
+|---|---|---|---|
+| `quantize_kv(x, nbits, group_size)` | `x [B,H,S,D]` fp16 | `(packed, scales, zeros)` | PyTorch 算 min/max，Triton 做 bit-packing |
+| `dequantize_kv(packed, scales, zeros, head_dim, nbits, group_size)` | packed uint8 + scales/zeros | `x [B,H,S,D]` fp16 | Triton unpack + scale，单次 kernel launch |
+| `SimpleQuantizedKVCache` | — | `update()` 返回 `(K, V)` fp16 | 均匀精度 cache，替代 `QuantizedCache`；内置 FP16 残差窗口（默认 128 token） |
+| `AdaptiveSimpleQuantizedKVCache` | `precision_map={layer_idx: nbits}` | 同上 | 自适应精度：每层独立一个 `SimpleQuantizedKVCache` |
+
+**pack/unpack kernel 约定**：
+- INT2：4 个 uint2 → 1 uint8（`v0 | v1<<2 | v2<<4 | v3<<6`）
+- INT4：2 个 uint4 → 1 uint8（`v0 | v1<<4`）
+- 每个 Triton program 处理一行（对应 batch×heads×seq 中的一个 token-head 对）
+- 使用 `tl.constexpr` 算术表达式传 `head_dim // pack_ratio` 给 `tl.arange`（Triton 3.x 要求）
 
 ### Phase 5 典型流程
 
@@ -96,5 +116,6 @@ transformers>=5.5.0   # QuantizedCache 内置支持
 1. `QuantizedCache` 目前在 `model.generate()` 路径下工作正常，但 PPL 计算
    （逐 chunk 的 teacher-forcing forward）需要额外适配，见 `patch.py`。
 2. HQQ INT2 + Qwen2 GQA（4 KV heads）的兼容性需实测，若有问题见 `docs/kv_quant_troubleshooting.md`。
-3. 没有自定义 CUDA kernel，反量化开销在 decode 阶段会带来一定速度损失（理论上 INT2 带宽节省
-   被 Python 层调度开销抵消）。阶段五才会做 kernel 融合。
+3. `fused_attention.py` 的 Triton kernel 是 Phase 6A 新增的，用于消除 `QuantizedCache` 的
+   Python 层调度开销（v1 版本：Triton 负责 pack/unpack，attention 仍用 PyTorch SDPA）。
+   v2（未来）：将 unpack 融入 FlashAttention inner-loop，彻底消除中间 FP16 KV 张量的写回。
