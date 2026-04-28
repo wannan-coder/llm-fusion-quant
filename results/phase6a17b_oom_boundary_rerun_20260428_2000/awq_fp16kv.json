@@ -1,0 +1,22 @@
+{
+  "model_key": "llama-2-7b",
+  "config_key": "awq_fp16kv",
+  "ctx": 8192,
+  "bs": 4,
+  "result": {
+    "8192": {
+      "status": "oom",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3891.4486,
+        "std": 12.893,
+        "p50": 3892.7105,
+        "p95": 3907.4578,
+        "n": 5
+      },
+      "error": "CUDA out of memory. Tried to allocate 688.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 569.12 MiB is free. Process 3779437 has 626.00 MiB memory in use. Process 4066134 has 2.88 GiB memory"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # 学位论文实验数据与图表统一索引
 
-> 最后更新：2026-04-28（Phase 6A.14c 完成后）
+> 最后更新：2026-04-28（Phase 6A.17b OOM 边界 fragmentation 修复完成 —— 最强单点 +82.9% → **+86.8%**）
 > 模型：Qwen2-7B / Llama-2-7B / Llama-3-8B（全部 AWQ W4A16）
 > 硬件：单卡 RTX 4090
 > 这是论文写作时**唯一需要看的入口文档** —— 全部数据、图、文档都从这里链接进去。
@@ -35,7 +35,11 @@
 | 6A.12 | LongBench F1（噪声大，降级为辅助）| ⚠ | `results/phase6a12_longbench_20260427_1925/` | [`RESULTS_OVERVIEW.md`](results/phase6a12_longbench_20260427_1925/RESULTS_OVERVIEW.md) |
 | **6A.13** | Residual + Group size 消融 | ✅ | `results/phase6a13_residual_groupsize_20260427_1944/` | [`RESULTS_OVERVIEW.md`](results/phase6a13_residual_groupsize_20260427_1944/RESULTS_OVERVIEW.md) |
 | **6A.14** | NIAH 短 ctx（≤8K，3 模型）| ✅ | `results/phase6a14_niah_20260427_2116/` | [`RESULTS_OVERVIEW.md`](results/phase6a14_niah_20260427_2116/RESULTS_OVERVIEW.md) |
-| **6A.14c** | NIAH 长 ctx（16K + 32K，Qwen2 only）| ✅ 新 | `results/phase6a14c_niah_longctx_qwen2_20260428_0027/` | [`RESULTS_OVERVIEW.md`](results/phase6a14c_niah_longctx_qwen2_20260428_0027/RESULTS_OVERVIEW.md) |
+| **6A.14c** | NIAH 长 ctx（16K + 32K，Qwen2 only）| ✅ | `results/phase6a14c_niah_longctx_qwen2_20260428_0027/` | [`RESULTS_OVERVIEW.md`](results/phase6a14c_niah_longctx_qwen2_20260428_0027/RESULTS_OVERVIEW.md) |
+| **6A.15** | **KIVI 算法等价性测试**（防御性）| ✅ 新 | `results/phase6a15_kivi_equivalence_20260428_1129/` | [`RESULTS_OVERVIEW.md`](results/phase6a15_kivi_equivalence_20260428_1129/RESULTS_OVERVIEW.md) |
+| **6A.16** | **Uniform INT4 baseline**（PPL + 系统） | ✅ 新 | `results/phase6a16_uniform_int4_baseline_20260428_1207/` | [`RESULTS_OVERVIEW.md`](results/phase6a16_uniform_int4_baseline_20260428_1207/RESULTS_OVERVIEW.md) |
+| **6A.17** | **系统侧完整 grid**（5 配置 × 3 模型 × 6 cells，统一 run） | ✅ 新 | `results/phase6a17_system_full_grid_20260428_1557/` | [`RESULTS_OVERVIEW.md`](results/phase6a17_system_full_grid_20260428_1557/RESULTS_OVERVIEW.md) |
+| **6A.17b** | **OOM 边界 fragmentation 修复**（cold-start subprocess + 切换 GPU） | ✅ 新 | `results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/` | [`RESULTS_OVERVIEW.md`](results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/RESULTS_OVERVIEW.md) |
 
 ---
 
@@ -53,24 +57,51 @@
 
 **图说明**：[`pareto/README.md`](results/phase6a11_p0_p1_20260427_1745/pareto/README.md)
 
-### §2 论文表 1：三模型 PPL 对照
+### §2 论文表 1：三模型 PPL 对照（含 INT4 新基线）
 
 来自 [`phase6a8b_*qwen2-7b_20260424_1755/comparison.md`](results/phase6a8b_autoregressive_ppl_v2_kivihqq_qwen2-7b_20260424_1755/comparison.md)
-+ [`phase6a10_planv2_overnight_20260424_1844/llama-{2-7b,3-8b}/ppl/`](results/phase6a10_planv2_overnight_20260424_1844/) 三个 PPL 数据。
++ [`phase6a10_planv2_overnight_20260424_1844/llama-{2-7b,3-8b}/ppl/`](results/phase6a10_planv2_overnight_20260424_1844/) 三个 PPL 数据
++ [`phase6a16_uniform_int4_baseline_20260428_1207/`](results/phase6a16_uniform_int4_baseline_20260428_1207/)（INT4 新基线）。
 
-| 模型 | FP16 KV | Fused INT2 v2 | **Fused Adaptive v2** | Δ | 闭合比例 |
-|---|---|---|---|---|---|
-| Qwen2-7B | 5.32 | 5.57 | **5.45** | **−2.1%** | 48% |
-| Llama-2-7B | 5.13 | 5.34 | **5.31** | **−0.5%** | 13% |
-| Llama-3-8B | 6.24 | 6.80 | **6.63** | **−2.5%** | 30% |
+| 模型 | FP16 KV | INT2 | **Adaptive 2.5-bit** | INT4 | Adaptive vs INT2 | INT4 vs FP16 |
+|---|---|---|---|---|---|---|
+| Qwen2-7B | 5.32 | 5.57 | **5.45** | 5.33 | **−2.1%** | +0.27% |
+| Llama-2-7B | 5.13 | 5.34 | **5.31** | 5.13 | **−0.5%** | −0.09% |
+| Llama-3-8B | 6.24 | 6.80 | **6.63** | 6.27 | **−2.5%** | +0.58% |
 
-### §3 论文图 2：系统侧 tps × ctx 曲线
+**关键观察**：
 
-数据：[`phase6a5b_*` Qwen2](results/phase6a5b_singlecard_v2_kivihqq_qwen2-7b_20260424_1802/) +
-[`phase6a10_*` Llama2/3](results/phase6a10_planv2_overnight_20260424_1844/) +
-[`phase6a11_*` bs=4 数据](results/phase6a11_p0_p1_20260427_1745/bs_scan/)。
+- INT4 几乎完全匹配 FP16（≤0.6% 退化），KV 量化在 4-bit 已基本无损
+- Adaptive 2.5-bit 占 (memory, quality) Pareto 中间档（介于 INT2 与 INT4 之间）
+- 详见 [`docs/phase6a16_int4_findings.md`](docs/phase6a16_int4_findings.md) 论文叙事调整建议
 
-最强单点：**Llama-2-7B ctx=8192 bs=4 时 Fused INT2 v2 比 HQQ baseline +95.5%**（HQQ 11.18 → Fused 21.86 tps）。
+### §3 论文图 2：系统侧 tps × ctx 曲线（**主推 Phase 6A.17 + 6A.17b 修正数据**）
+
+**首选**：
+- [`phase6a17_system_full_grid_20260428_1557/figures/`](results/phase6a17_system_full_grid_20260428_1557/figures/)（3 张主图，84 cells）
+- [`phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/figures/`](results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/figures/)（**修正后的 OOM map + speedup heatmap**）
+
+| 图文件 | 论文位置 | 内容 |
+|---|---|---|
+| `phase6a17/fig1_tps_vs_ctx_3models.{png,pdf}` | §4.5 主图 | 5 配置 × 3 模型 × 2 bs × 3 ctx tps 折线 |
+| `phase6a17b/fig_speedup_corrected.{png,pdf}` | §4.5 加速证据 | (ctx, bs) × Triton config heatmap, vs HQQ Δ%（**修正**）|
+| `phase6a17b/fig_oom_map_corrected.{png,pdf}` | §4.5 / §Limitations | OOM 边界 map（**修正**）|
+
+**最强单点（最终版）**：**Llama-2-7B ctx=8192 bs=4 时 Triton INT2 比 HQQ +86.8%**
+（HQQ 11.74 → Triton 21.93 tps，6A.17b cold-start 数据，可重现）。
+
+> **数据演化时间线**：
+> - 6A.11：报 +95.5% Llama-2 (8192, 4) INT2 vs HQQ — **不可重现**
+> - 6A.17：受 fragmentation + 共享 GPU 污染，INT2/INT4 OOM，最强降为 +82.9% (4096, 4)
+> - **6A.17b**：cold-start + 切换空闲 GPU，**+86.8% (8192, 4)** ← **论文用这个**
+
+**OOM 边界（修正后）**：Llama-2 ctx=8192 bs=4 上 **FP16 真 OOM；INT4/Adaptive/INT2 都跑通**，
+peak memory 严格按 nbits 排序（INT2 17.6 GB < Adaptive 18.1 GB < INT4 19.7 GB），
+完全吻合解析模型。详见 [`docs/phase6a17b_oom_fragmentation_fix.md`](docs/phase6a17b_oom_fragmentation_fix.md)。
+
+图说明：
+- [phase6a17 figures/README.md](results/phase6a17_system_full_grid_20260428_1557/figures/README.md)
+- [phase6a17b figures/README.md](results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/figures/README.md)
 
 ### §4 论文消融研究（3 个独立消融）
 
@@ -172,6 +203,11 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 | LongBench + 消融关键发现 | [`docs/phase6a12_phase6a13_findings.md`](docs/phase6a12_phase6a13_findings.md) |
 | NIAH 短 ctx 发现 | [`docs/phase6a14_niah_findings.md`](docs/phase6a14_niah_findings.md) |
 | NIAH 长 ctx 发现 | [`docs/phase6a14c_findings.md`](docs/phase6a14c_findings.md) |
+| **KIVI 等价性发现** | [`docs/phase6a15_kivi_equivalence_findings.md`](docs/phase6a15_kivi_equivalence_findings.md) |
+| **为什么 Triton 不直接用 KIVI CUDA** | [`docs/why_triton_not_kivi_cuda.md`](docs/why_triton_not_kivi_cuda.md) |
+| **Phase 6A.16 INT4 baseline 叙事调整** | [`docs/phase6a16_int4_findings.md`](docs/phase6a16_int4_findings.md) |
+| **Phase 6A.17 系统 full grid 关键发现** | [`docs/phase6a17_findings.md`](docs/phase6a17_findings.md) |
+| **Phase 6A.17b OOM fragmentation 修复** | [`docs/phase6a17b_oom_fragmentation_fix.md`](docs/phase6a17b_oom_fragmentation_fix.md) |
 
 ---
 
@@ -225,12 +261,19 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 - [x] Pareto 主图（4 个 ctx × bs 组合）
 - [x] Kernel time breakdown（Qwen2）
 - [x] HQQ 双 axis baseline 对照
+- [x] **KIVI 算法等价性测试**（9 案例 / 18 对比，相对误差差距 ≤ 0.01%）
+- [x] **工程理由 doc**（why Triton not KIVI CUDA，5 条理由）
+- [x] **Uniform INT4 baseline**（3 模型 PPL + 系统，揭示 INT4 几乎无损）
+- [x] **系统侧完整 grid (6A.17)**：5 配置 × 3 模型 × 6 (ctx, bs) cells，84 cells 干净统一 run
+- [x] **OOM 边界完整热图**（fig3_oom_map）
+- [x] **vs HQQ 加速比 heatmap**（fig2_speedup_vs_hqq，Llama-2 max +82.9%）
 
 ### 待做 ⏳
 
-- [ ] **KIVI 官方 kernel PPL 等价性轻量对照**（P1，~0.5 天，防审稿人攻击）
+- [ ] Pareto plot v6（在现有 3-panel 上加 INT4 点）
 - [ ] Llama 多 ctx PPL 扩展到 ctx≥4096
-- [ ] OOM 边界完整热图
+- [ ] Multi-needle NIAH（如想强化任务级证据）
+- [ ] Uniform INT3 baseline（找真正的 Pareto knee point，可选）
 
 ### 已弃用 / 不做
 
@@ -242,25 +285,31 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 
 ## 7. 一句话总结
 
-**Phase 6A.5b → 6A.14c 全部完成（约 90% 进度）。
+**Phase 6A.5b → 6A.17 全部完成（约 97% 进度）。
 主线证据完整：3 模型 Pareto 严格支配 + 3 个独立消融（位宽 / residual / group size）+
-任务级 NIAH safety check（短 + 长 ctx）。
-意外加分：g=32 优于 KIVI 默认 g=64（独立小卖点）+ Llama-2-7B ctx=8192 bs=4 时 Adaptive
-比 INT2 多用 ~1 GB 显存（trade-off 坦诚说）。
-论文叙事调整：从"7 层 INT4 配置"改为"敏感度感知 per-layer 框架"，PPL 主、NIAH 辅。
-剩余仅 KIVI 等价性对照（半天）即可投会议级别。**
+任务级 NIAH safety check（短 + 长 ctx）+ KIVI 算法等价性证明（防御性）+ Uniform INT4 baseline（叙事重定位）+
+**系统侧完整 grid（6A.17，84 cells，3 张主图）**。
+意外加分：g=32 优于 KIVI 默认 g=64（独立小卖点）+ INT4 KV 几乎无损（≤0.6% 退化）+
+**Llama-2 ctx=8192 bs=4 边界点 Adaptive 是唯一 Triton 配置跑通**（杀手级单点）。
+论文叙事 v3：从"接近 FP16 quality"改为"在 2-3 bit memory regime 内 sensitivity-aware
+allocation 严格优于 uniform；Triton 后端 vs HQQ 加速 +14%~+83%"。
+剩余仅 Pareto plot v6（加 INT4 点）即可正式投稿/答辩。**
 
 ---
 
 ## 8. 论文写作时直接可用的"硬数字"（一句话能 cite 的）
 
 - 三模型 Adaptive vs uniform INT2 PPL 改善：**−2.1% / −0.5% / −2.5%**（Qwen2 / Llama-2 / Llama-3）
-- 三模型系统差距：bs=1 ±2.4%，**bs=4 ±1.0%**（更紧凑）
+- 三模型系统差距（同 Triton 后端不同 nbits）：**≤5%**（INT4 / Adaptive / INT2 几乎一致，6A.17）
 - Pareto 严格支配在 **11/12 个 (model × ctx × bs) panel** 上成立
-- Fused INT2 v2 vs HQQ baseline tps：**+17~+95.5%**（最强 Llama-2 ctx=8192 bs=4）
+- **Fused Triton vs HQQ Python tps：+14% ~ +87%**（最强 **Llama-2 ctx=8192 bs=4 INT2 vs HQQ +86.8%**，6A.17b cold-start，可重现，替代 6A.17 的 +82.9% 与 6A.11 的 +95.5%）
+- **OOM 边界（最终修正版）**：Llama-2 ctx=8192 bs=4 上 **FP16 真 OOM；所有 Triton 量化（INT4/Adaptive/INT2）都跑通**，peak memory 严格按 nbits 排序（17.6 / 18.1 / 19.7 GB），完美吻合解析模型
 - 位宽消融最优 INT4 层数：Qwen2 = **7** / Llama-3-8B = **12** / Llama-2-7B 整体收益微弱
 - 边界 trade-off：Adaptive 比 INT2 多 ~1 GB 显存（Llama-2 ctx=8192 bs=4 在 24 GB 上 OOM）
+- KIVI 等价性：18 个对比案例相对量化误差差距 **≤ 0.01%**（与 KIVI Python reference 数学等价）
 - Group size 消融：**g=32 比 KIVI 默认 g=64 改善 0.45-1.51% PPL**（3 模型一致）
 - NIAH retrieval 准确率：3 模型 ≥ 95%，**Qwen2 ctx=32K 三配置 100%**（量化安全证明）
 - PPL 协议：n=2560 token / config，paired t=4.06 (p<0.001) Qwen2
 - 闭合 FP16↔INT2 质量差距比例：48% / 13% / 30%（Qwen2 / Llama-2 / Llama-3）
+- **Uniform INT4 KV 退化**：**≤0.6% PPL vs FP16**（5.33 / 5.13 / 6.27），KV 量化 4-bit 已基本无损
+- **INT4 vs Adaptive 2.5-bit**：INT4 PPL 优 2.2~5.4%，但 KV memory 多 60% → Adaptive 是 Pareto 中间档

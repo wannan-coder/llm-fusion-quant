@@ -1,0 +1,196 @@
+{
+  "awq_fp16kv": {
+    "model_key": "llama-2-7b",
+    "config_key": "awq_fp16kv",
+    "ctx": 8192,
+    "bs": 4,
+    "result": {
+      "8192": {
+        "status": "oom",
+        "batch_size": 4,
+        "generation_length": 128,
+        "force_min_new_tokens": true,
+        "ttft_ms": {
+          "mean": 3886.0002,
+          "std": 17.4538,
+          "p50": 3884.7179,
+          "p95": 3912.1104,
+          "n": 5
+        },
+        "error": "CUDA out of memory. Tried to allocate 688.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 86.44 MiB is free. Process 3779437 has 626.00 MiB memory in use. Including non-PyTorch memory, this p"
+      }
+    }
+  },
+  "awq_hqq_int2": {
+    "model_key": "llama-2-7b",
+    "config_key": "awq_hqq_int2",
+    "ctx": 8192,
+    "bs": 4,
+    "result": {
+      "8192": {
+        "status": "ok",
+        "batch_size": 4,
+        "generation_length": 128,
+        "force_min_new_tokens": true,
+        "ttft_ms": {
+          "mean": 3940.1493,
+          "std": 20.0987,
+          "p50": 3943.5278,
+          "p95": 3961.951,
+          "n": 5
+        },
+        "decode_tps": {
+          "mean": 11.7394,
+          "std": 0.0081,
+          "p50": 11.7414,
+          "p95": 11.7489,
+          "n": 5
+        },
+        "decode_ms_per_token": {
+          "mean": 340.7335,
+          "std": 0.2353,
+          "p50": 340.6738,
+          "p95": 340.9804,
+          "n": 5
+        },
+        "peak_memory_mb": {
+          "mean": 10958.7183,
+          "std": 0.1136,
+          "p50": 10958.769,
+          "p95": 10958.769,
+          "n": 5
+        },
+        "actual_new_tokens": 128.0
+      }
+    }
+  },
+  "awq_fused_int4_v2": {
+    "model_key": "llama-2-7b",
+    "config_key": "awq_fused_int4_v2",
+    "ctx": 8192,
+    "bs": 4,
+    "result": {
+      "8192": {
+        "status": "ok",
+        "batch_size": 4,
+        "generation_length": 128,
+        "force_min_new_tokens": true,
+        "ttft_ms": {
+          "mean": 3959.9152,
+          "std": 15.8877,
+          "p50": 3962.1961,
+          "p95": 3977.2138,
+          "n": 5
+        },
+        "decode_tps": {
+          "mean": 20.7685,
+          "std": 0.0088,
+          "p50": 20.7715,
+          "p95": 20.7745,
+          "n": 5
+        },
+        "decode_ms_per_token": {
+          "mean": 192.5992,
+          "std": 0.0813,
+          "p50": 192.572,
+          "p95": 192.7413,
+          "n": 5
+        },
+        "peak_memory_mb": {
+          "mean": 19670.7178,
+          "std": 0.1136,
+          "p50": 19670.7686,
+          "p95": 19670.7686,
+          "n": 5
+        },
+        "actual_new_tokens": 128.0
+      }
+    }
+  },
+  "awq_fused_adaptive_v2": {
+    "model_key": "llama-2-7b",
+    "config_key": "awq_fused_adaptive_v2",
+    "ctx": 8192,
+    "bs": 4,
+    "result": {
+      "8192": {
+        "status": "ok",
+        "batch_size": 4,
+        "generation_length": 128,
+        "force_min_new_tokens": true,
+        "ttft_ms": {
+          "mean": 3953.2817,
+          "std": 18.6785,
+          "p50": 3955.9205,
+          "p95": 3973.0677,
+          "n": 5
+        },
+        "decode_tps": {
+          "mean": 21.6294,
+          "std": 0.0074,
+          "p50": 21.6329,
+          "p95": 21.6348,
+          "n": 5
+        },
+        "decode_ms_per_token": {
+          "mean": 184.9334,
+          "std": 0.0633,
+          "p50": 184.9038,
+          "p95": 185.0383,
+          "n": 5
+        },
+        "peak_memory_mb": {
+          "mean": 18134.7178,
+          "std": 0.1136,
+          "p50": 18134.7686,
+          "p95": 18134.7686,
+          "n": 5
+        },
+        "actual_new_tokens": 128.0
+      }
+    }
+  },
+  "awq_fused_int2_v2": {
+    "model_key": "llama-2-7b",
+    "config_key": "awq_fused_int2_v2",
+    "ctx": 8192,
+    "bs": 4,
+    "result": {
+      "8192": {
+        "status": "ok",
+        "batch_size": 4,
+        "generation_length": 128,
+        "force_min_new_tokens": true,
+        "ttft_ms": {
+          "mean": 3964.0885,
+          "std": 18.3632,
+          "p50": 3968.615,
+          "p95": 3982.8524,
+          "n": 5
+        },
+        "decode_tps": {
+          "mean": 21.9286,
+          "std": 0.0019,
+          "p50": 21.9283,
+          "p95": 21.9306,
+          "n": 5
+        },
+        "decode_ms_per_token": {
+          "mean": 182.4102,
+          "std": 0.0157,
+          "p50": 182.413,
+          "p95": 182.4326,
+          "n": 5
+        },
+        "peak_memory_mb": {
+          "mean": 17622.7178,
+          "std": 0.1136,
+          "p50": 17622.7686,
+          "p95": 17622.7686,
+          "n": 5
+        },
+        "actual_new_tokens": 128.0
+      }
+    }
+  }
+}

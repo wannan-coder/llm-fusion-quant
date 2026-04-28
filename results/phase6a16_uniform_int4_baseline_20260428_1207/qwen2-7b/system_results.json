@@ -1,0 +1,37 @@
+{
+  "2048": {
+    "status": "ok",
+    "batch_size": 1,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 229.4402,
+      "std": 3.3676,
+      "p50": 228.6117,
+      "p95": 232.9237,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 36.9554,
+      "std": 1.6691,
+      "p50": 37.6151,
+      "p95": 37.9256,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 27.1067,
+      "std": 1.3007,
+      "p50": 26.585,
+      "p95": 29.4205,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 5795.9142,
+      "std": 0.0074,
+      "p50": 5795.9175,
+      "p95": 5795.9175,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  }
+}

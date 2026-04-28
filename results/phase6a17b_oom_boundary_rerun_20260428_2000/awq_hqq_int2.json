@@ -1,0 +1,43 @@
+{
+  "model_key": "llama-2-7b",
+  "config_key": "awq_hqq_int2",
+  "ctx": 8192,
+  "bs": 4,
+  "result": {
+    "8192": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3945.2146,
+        "std": 20.6711,
+        "p50": 3949.0849,
+        "p95": 3965.6701,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 11.7275,
+        "std": 0.0137,
+        "p50": 11.7296,
+        "p95": 11.7417,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 341.0791,
+        "std": 0.3981,
+        "p50": 341.0189,
+        "p95": 341.6828,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 10958.7183,
+        "std": 0.1136,
+        "p50": 10958.769,
+        "p95": 10958.769,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    }
+  }
+}
