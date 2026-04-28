@@ -1,0 +1,252 @@
+{
+  "task": "multifieldqa_en",
+  "n_samples": 20,
+  "f1": 0.3989,
+  "em": 0.15,
+  "elapsed_sec": 39.7,
+  "examples": [
+    {
+      "idx": 0,
+      "input_token_count": 1719,
+      "context_length": 819,
+      "question": "What is the name of the most active fan club?",
+      "gold_answers": [
+        "South West Ultras fan club."
+      ],
+      "prediction": "South West Ultras",
+      "f1": 0.75,
+      "em": 0.0
+    },
+    {
+      "idx": 1,
+      "input_token_count": 6047,
+      "context_length": 6900,
+      "question": "Is the ISR necessary for transgene reactivation?",
+      "gold_answers": [
+        "No, it is not necessary."
+      ],
+      "prediction": "No, the ISR is neither sufficient nor necessary to induce transgene reactivation.",
+      "f1": 0.375,
+      "em": 0.0
+    },
+    {
+      "idx": 2,
+      "input_token_count": 6052,
+      "context_length": 4297,
+      "question": "What experimental techniques were used to study the quantum dot structures in this research?",
+      "gold_answers": [
+        "Low temperature scanning tunneling microscopy and spectroscopy (STM/STS)."
+      ],
+      "prediction": "Low-temperature scanning tunneling microscopy and spectroscopy (STM/STS) measurements were used to study the quantum dot structures in this research.",
+      "f1": 0.4615,
+      "em": 0.0
+    },
+    {
+      "idx": 3,
+      "input_token_count": 6046,
+      "context_length": 8925,
+      "question": "What is the purpose of an ICD?",
+      "gold_answers": [
+        "Implantable Cardioverter Defibrillator (ICD) is a surgically implanted electronic device to treat life-threatening heartbeat irregularities."
+      ],
+      "prediction": "An ICD is a device that can be used to deliver a shock to the heart to restore normal heart rhythm.",
+      "f1": 0.2581,
+      "em": 0.0
+    },
+    {
+      "idx": 4,
+      "input_token_count": 6057,
+      "context_length": 6250,
+      "question": "Why is it important for the sides of the fuselage to be sloped (tumbled home)?",
+      "gold_answers": [
+        "The sides of the fuselage are sloped to create a conical section when the fuselage is formed."
+      ],
+      "prediction": "The sides are sloped (tumbled home) to form the fuselage box section, which is cylindrical when built flat, bent to form a conical section, and sloped to form a conical section. This creates an elliptical shape for the top longeron, which is not what is called for in the",
+      "f1": 0.3273,
+      "em": 0.0
+    },
+    {
+      "idx": 5,
+      "input_token_count": 6056,
+      "context_length": 5009,
+      "question": "What is the effect of the proximity of superconductivity on the Kondo effect?",
+      "gold_answers": [
+        "It tends to suppress the Kondo effect."
+      ],
+      "prediction": "The proximity of superconductivity tends to suppress the Kondo effect if the superconducting energy gap $2\\Delta$ is larger than the relevant Kondo temperature $T_K$.",
+      "f1": 0.3846,
+      "em": 0.0
+    },
+    {
+      "idx": 6,
+      "input_token_count": 6045,
+      "context_length": 6202,
+      "question": "How is electricity used in everyday life?",
+      "gold_answers": [
+        "Electricity is used for transport, heating, lighting, communications, and computation."
+      ],
+      "prediction": "Electricity is used within telecommunications, and indeed the electrical telegraph, demonstrated commercially in 1837 by Cooke and Wheatstone, was one of its earliest applications. With the construction of first intercontinental, and then transatlantic, telegraph systems in the 1860s, electricity ha",
+      "f1": 0.2041,
+      "em": 0.0
+    },
+    {
+      "idx": 7,
+      "input_token_count": 3165,
+      "context_length": 2292,
+      "question": "What was Hugh H. Goodwin's rank in the United States Navy?",
+      "gold_answers": [
+        "Vice Admiral."
+      ],
+      "prediction": "Vice Admiral",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 8,
+      "input_token_count": 2006,
+      "context_length": 972,
+      "question": "What was the Buckeyes' record in their first game of the season?",
+      "gold_answers": [
+        "They won their first game with a score of 15-3."
+      ],
+      "prediction": "14\u20136",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 9,
+      "input_token_count": 6047,
+      "context_length": 7133,
+      "question": "What are the three synthetic types of vitamin K?",
+      "gold_answers": [
+        "Vitamins K3, K4, and K5."
+      ],
+      "prediction": "The three synthetic types of vitamin K are vitamins K3, K4, and K5.",
+      "f1": 0.5882,
+      "em": 0.0
+    },
+    {
+      "idx": 10,
+      "input_token_count": 6061,
+      "context_length": 5523,
+      "question": "Can individual molecules of indeno[1,2-a]fluorene switch between open-shell and closed-shell states?",
+      "gold_answers": [
+        "Yes, individual molecules of indeno[1,2-a]fluorene can switch between open-shell and closed-shell states by changing their adsorption site on the surface."
+      ],
+      "prediction": "Yes",
+      "f1": 0.1,
+      "em": 0.0
+    },
+    {
+      "idx": 11,
+      "input_token_count": 6046,
+      "context_length": 8501,
+      "question": "What field does Danny work in in Tennessee?",
+      "gold_answers": [
+        "3-D printing and software development."
+      ],
+      "prediction": "3-D printing and software development",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 12,
+      "input_token_count": 6052,
+      "context_length": 7142,
+      "question": "What is the recommended daily intake of vitamin K for adult women and men?",
+      "gold_answers": [
+        "90 \u03bcg for women and 120 \u03bcg for men."
+      ],
+      "prediction": "90 \u03bcg and 120 \u03bcg respectively",
+      "f1": 0.6667,
+      "em": 0.0
+    },
+    {
+      "idx": 13,
+      "input_token_count": 6045,
+      "context_length": 6197,
+      "question": "What is the SI unit of power?",
+      "gold_answers": [
+        "Watt, one joule per second."
+      ],
+      "prediction": "watt",
+      "f1": 0.3333,
+      "em": 0.0
+    },
+    {
+      "idx": 14,
+      "input_token_count": 6051,
+      "context_length": 7565,
+      "question": "What is the main advantage of a horizontal business model for mobile devices?",
+      "gold_answers": [
+        "Flexibility."
+      ],
+      "prediction": "The main advantage of a horizontal business model for mobile devices is one of flexibility; as costs drop and the market expands, it will be increasingly necessary for vendors like HTC to offer a wide range of phones based on radically different SoCs.",
+      "f1": 0.05,
+      "em": 0.0
+    },
+    {
+      "idx": 15,
+      "input_token_count": 2883,
+      "context_length": 2085,
+      "question": "Who was Brooksley Elizabeth's first husband?",
+      "gold_answers": [
+        "Jacob C. Landau."
+      ],
+      "prediction": "Jacob C. Landau",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 16,
+      "input_token_count": 6047,
+      "context_length": 6235,
+      "question": "What is the main methodology used in the research?",
+      "gold_answers": [
+        "An unsupervised method based on the information bottleneck and contrastive learning."
+      ],
+      "prediction": "The main methodology used in the research is the information bottleneck, which aims to optimize the tradeoff between complexity and utility in communication.",
+      "f1": 0.2143,
+      "em": 0.0
+    },
+    {
+      "idx": 17,
+      "input_token_count": 6048,
+      "context_length": 4982,
+      "question": "How is the function beta(r) determined in the derivation?",
+      "gold_answers": [
+        "Using the vacuum Einstein equation and the Baez-Bunn form."
+      ],
+      "prediction": "The function beta(r) is determined by the simplified form of Einstein's equations, applied to a test ball in free fall alongside one of the family of infalling observers, and by the initial condition for the infalling observers and the Newtonian limit at large distances from the center of symmetry.",
+      "f1": 0.0833,
+      "em": 0.0
+    },
+    {
+      "idx": 18,
+      "input_token_count": 6050,
+      "context_length": 6625,
+      "question": "What is the water depth in the Greater Ekofisk Area?",
+      "gold_answers": [
+        "The water depth in the Greater Ekofisk Area is 70-75 meters."
+      ],
+      "prediction": "70-75 metres",
+      "f1": 0.1818,
+      "em": 0.0
+    },
+    {
+      "idx": 19,
+      "input_token_count": 3858,
+      "context_length": 3141,
+      "question": "What were the vaccines trialed against?",
+      "gold_answers": [
+        "Other toxic products."
+      ],
+      "prediction": "genuine placebo",
+      "f1": 0.0,
+      "em": 0.0
+    }
+  ],
+  "config": "awq_fused_int2_v2",
+  "config_label": "Fused INT2 v2",
+  "model": "Qwen2-7B"
+}

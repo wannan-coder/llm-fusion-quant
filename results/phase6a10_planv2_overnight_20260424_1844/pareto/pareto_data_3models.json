@@ -1,0 +1,98 @@
+{
+  "Qwen2-7B": [
+    {
+      "config": "awq_fp16kv",
+      "label": "FP16 KV",
+      "tps": 42.1164,
+      "ppl": 5.316
+    },
+    {
+      "config": "awq_hqq_kv2_axis0",
+      "label": "HQQ axis=0",
+      "tps": 31.657,
+      "ppl": 2076.3245
+    },
+    {
+      "config": "awq_hqq_kv2_axis1",
+      "label": "HQQ axis=1",
+      "tps": 31.5351,
+      "ppl": 50883.362
+    },
+    {
+      "config": "awq_fused_int2_v2",
+      "label": "Fused INT2 v2",
+      "tps": 37.0927,
+      "ppl": 5.5667
+    },
+    {
+      "config": "awq_fused_adaptive_v2",
+      "label": "Fused Adaptive v2",
+      "tps": 36.8766,
+      "ppl": 5.4498
+    }
+  ],
+  "Llama-2-7B": [
+    {
+      "config": "awq_fp16kv",
+      "label": "FP16 KV",
+      "tps": 37.6745,
+      "ppl": 5.1308
+    },
+    {
+      "config": "awq_hqq_kv2_axis0",
+      "label": "HQQ axis=0",
+      "tps": 25.1473,
+      "ppl": 69.0585
+    },
+    {
+      "config": "awq_hqq_kv2_axis1",
+      "label": "HQQ axis=1",
+      "tps": 25.0542,
+      "ppl": 5.4302
+    },
+    {
+      "config": "awq_fused_int2_v2",
+      "label": "Fused INT2 v2",
+      "tps": 32.7363,
+      "ppl": 5.3377
+    },
+    {
+      "config": "awq_fused_adaptive_v2",
+      "label": "Fused Adaptive v2",
+      "tps": 32.3992,
+      "ppl": 5.3109
+    }
+  ],
+  "Llama-3-8B": [
+    {
+      "config": "awq_fp16kv",
+      "label": "FP16 KV",
+      "tps": 39.407,
+      "ppl": 6.2352
+    },
+    {
+      "config": "awq_hqq_kv2_axis0",
+      "label": "HQQ axis=0",
+      "tps": 27.4958,
+      "ppl": 102.1559
+    },
+    {
+      "config": "awq_hqq_kv2_axis1",
+      "label": "HQQ axis=1",
+      "tps": 27.3886,
+      "ppl": 7.2031
+    },
+    {
+      "config": "awq_fused_int2_v2",
+      "label": "Fused INT2 v2",
+      "tps": 33.0162,
+      "ppl": 6.7998
+    },
+    {
+      "config": "awq_fused_adaptive_v2",
+      "label": "Fused Adaptive v2",
+      "tps": 32.9484,
+      "ppl": 6.6327
+    }
+  ]
+}

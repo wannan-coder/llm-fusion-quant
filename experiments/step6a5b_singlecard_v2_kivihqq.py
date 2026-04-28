@@ -101,7 +101,7 @@ def free_model(model):
     torch.cuda.synchronize()
 
 
-def build_comparison_md(summary: dict, out_path: str):
+def build_comparison_md(summary: dict, out_path: str, model_label: str = "Qwen2-7B"):
     """生成对比 markdown：每个 ctx 一个表格，包含 tps mean±std / ms/tok / peak_mem。"""
     cfg_order = [
         ("awq_fp16kv",            "AWQ + FP16 KV"),
@@ -116,7 +116,7 @@ def build_comparison_md(summary: dict, out_path: str):
         "# Phase 6A.5b 单卡 v2 + KIVI HQQ 系统对照",
         "",
         f"> 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
-        f"> 模型：Qwen2-7B (AWQ W4A16) | 硬件：单卡 RTX 4090",
+        f"> 模型：{model_label} (AWQ W4A16) | 硬件：单卡 RTX 4090",
         f"> Fused 配置：v2 KIVI K-per-channel | HQQ：axis=0（旧）vs axis_key=-2（KIVI 标准）双对照",
         f"> 测量协议：min_new_tokens 强制等长 / n_runs=5 mean±std / 每次 generate 前 reset peak",
         "",
@@ -203,6 +203,10 @@ def main():
                         help="dump 首轮生成 token id 供事后 oracle PPL")
     parser.add_argument("--quick", action="store_true",
                         help="冒烟：n_runs=3, ctx=[512,2048]")
+    parser.add_argument("--model_label", default="Qwen2-7B",
+                        help="结果 markdown 中显示的模型名（如 Llama-2-7B / Llama-3-8B）")
+    parser.add_argument("--out_dir", default=None,
+                        help="覆盖默认输出目录路径（默认自动按时间戳命名）")
     args = parser.parse_args()
 
     if args.quick:
@@ -213,7 +217,11 @@ def main():
     ctx_lengths = [int(c) for c in args.ctx_lengths.split(",")]
 
     ts = datetime.now().strftime("%Y%m%d_%H%M")
-    out_dir = f"results/phase6a5b_singlecard_v2_kivihqq_qwen2-7b_{ts}"
+    if args.out_dir:
+        out_dir = args.out_dir
+    else:
+        slug = args.model_label.lower().replace(" ", "-").replace("/", "-")
+        out_dir = f"results/phase6a5b_singlecard_v2_kivihqq_{slug}_{ts}"
     os.makedirs(out_dir, exist_ok=True)
     logger.info(f"输出目录: {out_dir}")
     logger.info(f"GPU: {torch.cuda.get_device_name(0)}  (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES','<unset>')})")
@@ -314,7 +322,7 @@ def main():
     save_json(summary, f"{out_dir}/summary.json")
     if sample_gens:
         save_json(sample_gens, f"{out_dir}/sample_generations.json")
-    build_comparison_md(summary, f"{out_dir}/comparison.md")
+    build_comparison_md(summary, f"{out_dir}/comparison.md", model_label=args.model_label)
 
     logger.info(f"\n✓ 完成：{out_dir}/")
 

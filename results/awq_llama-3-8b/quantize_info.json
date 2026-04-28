@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "awq_path": "/home/wangqizhu/research/adaptive_kv_quant/models/llama-3-8b-awq",
+  "model_load_sec": 4.3,
+  "fp16_weight_mem_mb": 15316.5,
+  "calib_load_sec": 7.5,
+  "quantize_sec": 424.9,
+  "save_sec": 7.2,
+  "disk_size_mb": 5479.1,
+  "total_sec": 443.9,
+  "quant_config": {
+    "zero_point": true,
+    "q_group_size": 128,
+    "w_bit": 4,
+    "version": "GEMM"
+  }
+}

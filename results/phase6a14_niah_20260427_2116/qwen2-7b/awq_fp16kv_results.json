@@ -1,0 +1,593 @@
+{
+  "config_label": "Qwen2-7B/FP16 KV",
+  "ctx_lengths": [
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "needle_depths": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_needles": 3,
+  "accuracy_grid": {
+    "1024": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "2048": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "4096": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "8192": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    }
+  },
+  "overall_accuracy": 1.0,
+  "per_trial": [
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 974,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What was the result of the \"FISA @-@ FOCA War\"?\nAnswer: The result of the \"FISA @-@ FOCA War\" was",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 973,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What was the name of the lab?\nAnswer: The name of the lab is not provided in the given text.\n\nQuestion: What was the relati",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 974,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the significance of the falcon in Egyptian religion?\nAnswer: The falcon represents Horus and several other gods in Egyptian re",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 974,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What is the significance of the rock supposedly found in the lake?\nAnswer: The rock supposedly found in the lake is significant because it ha",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 973,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 973,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What was the result of the 1956 election?\nAnswer: The result of the 1956 election was that the PC party won 1",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 974,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the codex Zacynthius in the study of the Greek New Testament?\nAnswer: The lower text of the codex Zacynthius contains portions of the G",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 974,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the name of the phenomenon where huge flocks of common starlings form just before sunset in spring in southwestern ",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 974,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the programming interface for integrating third-party applications that automate provisioning, maintenance and oth",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 974,
+      "prediction": "The magic number is 8472. Remember the magic number well.\n\nQuestion: What is the purpose of the Trio chipset in the MX \"3D\" products?\nAnswer: The Trio chipset is a proprietary semiconductor technology",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 973,
+      "prediction": "purple-elephant\n\nQuestion: What is the name of the person who authored the Crimes Act?\nAnswer: Senator ( and future Chief Justice ) Oliver Ellsworth\n\nQuestion: What is the punishment for treason accor",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 974,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What was the purpose of the Soviet propaganda motivated support for Polish language cultural activities?\nAnswer: The purpose of the So",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 974,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What is the name of the ship mentioned in the text?\nAnswer: The name of the ship mentioned in the text is HMS Comet.\n\nQuestion: What is the d",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 974,
+      "prediction": "purple-elephant\n\nQuestion: What is the name of the population found by WWF in 2010?\nAnswer: The new population found by WWF in 2010\n\nQuestion: What is the name of the population",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 973,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the French frigate that captured two East Indiamen and sheltered with her prizes at Saint Paul on \u00cele Bonaparte?\nA",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1998,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the name of the episode that originally aired on Fox on February 11, 2007?\nAnswer: \"Peter's Two Dads\"\n\nQuestion: Who is the",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1998,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the purpose of the concurrent use registration?\nAnswer: The purpose of the concurrent use registration is to allow ",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1998,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the ship that was torpedoed on 18 February in position 58 \u00b0 39 \u2032 N 01 \u00b0",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1998,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What was the intended purpose of the Pugliese system?\nAnswer: The Pugliese system was intended to protect the ships from torpedoes with warhe",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1997,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What is the name of the album that received the Grammy Award for Best Pop / Contemporary Gospel Album?\nAnswer: Lifesong.\n\nQuestion: What ",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1997,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the relationship between distance and redshift for galaxies more distant than the Local Group and the nearby Virgo Cluster?\nAn",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1998,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the name of the game that was planned as an arcade sequel to Marble Madness?\nAnswer: Marble Man: Marble Madness II.\n\nQuestion: What was the role of Otto Ad",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1998,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What was the name of the project that Smyth recruited John A. Hall to?\nAnswer: The project that Smyth recruited John A. Hall to was the I",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1997,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the main subject of the triptych?\nAnswer: The main subject of the triptych is God presenting Eve to Adam.\n\nQuestion: What is t",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1998,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the axial tilt of Ceres?\nAnswer: The axial tilt of Ceres is significant because it affects the distribution of sunlight and heat on the",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1998,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What was the name of the utopia project that Greeley was heavily involved in?\nAnswer: The utopia project that Greeley was h",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1998,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the significance of the Elder Wand in the story?\nAnswer: The Elder Wand is a powerful wand that is said to be unbeatable and h",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1998,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What is the significance of the number 25 in the text?\nAnswer: The number 25 is significant in the text as it is the jersey number that Bonds",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1998,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What is the name of the comedy series Tina Fey created for Netflix?\nAnswer: The name of the comedy series Tina Fey created for Netflix is",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1998,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the album that was released on October 1, 2002?\nAnswer: The name of the album that was released on October",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4046,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the pitch at the County Ground, Taunton, for Somerset's performance in the County Championship?\nAnswer: The flat pitch at the County Gr",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4046,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the significance of 26 January in the context of Indian history?\nAnswer: 26 January is celebrated as Independence D",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4046,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the relationship between genes and their sequence similarity?\nAnswer: The relationship between genes is measured by comparing ",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4046,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the name of the American comedy television series that the episode \"Viewing Party\" is a part of?\nAnswer: The Office.\n\nQuestion: What is the name of the cha",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4046,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What is the key of the song \"2 Become 1\"?\nAnswer: The key of the song \"2 Become 1\" is F \u266f major.\n\nQuestion: What",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4046,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What was the purpose of the 1930s stock refurbishment?\nAnswer: The purpose of the 1930s stock refurbishment was to",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4046,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the name of the snake mentioned in the text?\nAnswer: The snake mentioned in the text is the black mamba.\n\nQuestion: What is the specific epithet of the bla",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4046,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the name of the documentary that features Norman Finkelstein?\nAnswer: The documentary is called \"American Radical: ",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4046,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What was the outcome of the match between The Hurricane and Rosey at Backlash?\nAnswer: Rosey and The Hurricane defeated La R\u00e9sistance ",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4046,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the river's source to Midhurst?\nAnswer: The river has powered several mills from its source to Midhurst, but has never been navigable.\n",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4045,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the name of the unfinished pyramid in Abusir that is believed to belong to Shepseskare?\nAnswer: The unfinished pyra",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4045,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.en.\n\nQuestion: What is the name of the tobogganing track and former bobsleigh and luge track in Oslo, Norway?\nAnswer: The name of the tobogg",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4046,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the number 8472 in the context of the text?\nAnswer: The text does not provide any specific significance or context for the number 847",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4046,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the name of the temple dedicated to Annapurna?\nAnswer: The temple dedicated to Annapurna is the Annapurna Temple.",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4045,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the ship that was captured by the Italians in the Bay of Kotor on 17 April 1941?\nAnswer: The",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 8142,
+      "prediction": "The magic number is 8472.\n\nQuestion: What was the name of the album that was released in November 2001?\nAnswer: The album was called Terria.\n\nQuestion: What was the title of the album that was",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 8142,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What was the name of the tropical storm that made landfall on the southern tip of Baja California Sur in August 2008?\nAnswer: Tropical St",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 8141,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.e.\n\nQuestion: What is the name of the suborder within Ornithischia that Marsh considered Ceratopsia to be a part of?\nAnswer: Marsh considered Cera",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 8142,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What is the name of the fungus described in the text?\nAnswer: The fungus described in the text is Verpa bohemica.\n\nQuestion: What is the spec",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 8142,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What is the name of the class of nuclear-powered ballistic missile submarines being built for the Indian Navy?\nAnswer: The class of nucle",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 8142,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the school that was founded on 1 September 1604 by an indenture of Robert Carre?\nAnswer: The school that",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 8142,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the significance of the Peach Bowl in the context of the 1981 college football season?\nAnswer: The Peach Bowl was a post-season American college football b",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 8142,
+      "prediction": "The secret password for the lab is purple-elephant.\n\nQuestion: What is the relationship between the personal and the political or historical in Szab\u00f3's films?\nAnswer: Several interconnected themes run",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 8142,
+      "prediction": "XYZ-1234\n\nQuestion: What is the significance of the document's title, \"A423\"?\nAnswer: The title \"A423\" is likely a reference to the document's classification or identification number, possibly",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 8142,
+      "prediction": "The magic number is 8472.\n\nQuestion: What is the legal status of Amanita muscaria in Australia?\nAnswer: Amanita muscaria is considered a Schedule 9 prohibited substance in Australia under the Poisons ",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 8142,
+      "prediction": "purple-elephant\n\nQuestion: What is the name of the song that was released as a single in 2011?\nAnswer: \"Man Down\"\n\nQuestion: What is the name of the song that was released as a single in",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 8142,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the significance of Lynn Bomar's football career at Vanderbilt University?\nAnswer: Lynn Bomar's football career at Vanderbilt ",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 8142,
+      "prediction": "The magic number mentioned in the text is 8472.\n\nQuestion: What is the purpose of the World War Z audiobook?\nAnswer: The purpose of the World War Z audiobook is to provide an abridged version of the n",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 8142,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.\n\nQuestion: What is the name of the album that was released in 1982 on Island Records?\nAnswer: The album is called Of Human Feelings.\n\n",
+      "hit": true
+    },
+    {
+      "ctx": 8192,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 8142,
+      "prediction": "The hidden code embedded in this document is XYZ-1234.\n\nQuestion: What is the name of the poem by Alfred, Lord Tennyson?\nAnswer: The name of the poem by Alfred, Lord Tennyson is \"Marian",
+      "hit": true
+    }
+  ],
+  "elapsed_sec": 1147.7,
+  "config": "awq_fp16kv",
+  "model": "Qwen2-7B"
+}

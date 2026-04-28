@@ -1,0 +1,264 @@
+{
+  "task": "qasper",
+  "n_samples": 20,
+  "f1": 0.3989,
+  "em": 0.15,
+  "elapsed_sec": 54.1,
+  "examples": [
+    {
+      "idx": 0,
+      "input_token_count": 3993,
+      "context_length": 3141,
+      "question": "How is the ground truth for fake news established?",
+      "gold_answers": [
+        "Ground truth is not established in the paper"
+      ],
+      "prediction": "The ground truth for fake news is established by manually annotating the tweets in the dataset",
+      "f1": 0.5,
+      "em": 0.0
+    },
+    {
+      "idx": 1,
+      "input_token_count": 3330,
+      "context_length": 2454,
+      "question": "What is the GhostVLAD approach?",
+      "gold_answers": [
+        "extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters",
+        "An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content."
+      ],
+      "prediction": "The GhostVLAD approach is an extension of the NetVLAD approach, which was originally proposed for face recognition. It works similar to NetVLAD except it adds Ghost clusters along with the NetVLAD clusters. The Ghost clusters are added to map any noisy or irrelevant content into ghost clusters and a",
+      "f1": 0.2353,
+      "em": 0.0
+    },
+    {
+      "idx": 2,
+      "input_token_count": 4380,
+      "context_length": 3207,
+      "question": "By how much does their model outperform the state of the art results?",
+      "gold_answers": [
+        "the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)"
+      ],
+      "prediction": "68.8% to 71.8%",
+      "f1": 0.125,
+      "em": 0.0
+    },
+    {
+      "idx": 3,
+      "input_token_count": 2981,
+      "context_length": 2060,
+      "question": "What additional features and context are proposed?",
+      "gold_answers": [
+        "using tweets that one has replied or quoted to as contextual information",
+        "text sequences of context tweets"
+      ],
+      "prediction": "Context tweets are proposed as additional features, and the use of context tweets generally have little effect on baseline models, however they noticeably improve the scores of several metrics.",
+      "f1": 0.1875,
+      "em": 0.0
+    },
+    {
+      "idx": 4,
+      "input_token_count": 4435,
+      "context_length": 3411,
+      "question": "Which Facebook pages did they look at?",
+      "gold_answers": [
+        "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+        "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney."
+      ],
+      "prediction": "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 5,
+      "input_token_count": 5480,
+      "context_length": 3735,
+      "question": "Do the hashtag and SemEval datasets contain only English data?",
+      "gold_answers": [
+        "Yes",
+        "Yes"
+      ],
+      "prediction": "yes",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 6,
+      "input_token_count": 5738,
+      "context_length": 4263,
+      "question": "What type of evaluation is proposed for this task?",
+      "gold_answers": [
+        "Answer with content missing: (Evaluation Metrics section) Precision, Recall, F1-scores, Strict match, METEOR, ROUGE-2"
+      ],
+      "prediction": "The evaluation protocol is proposed to evaluate the proposed task.",
+      "f1": 0.0909,
+      "em": 0.0
+    },
+    {
+      "idx": 7,
+      "input_token_count": 6086,
+      "context_length": 4369,
+      "question": "What are the datasets used for evaluation?",
+      "gold_answers": [
+        "CNN/DailyMail news highlights, New York Times Annotated Corpus, XSum",
+        "the CNN/DailyMail news highlights dataset BIBREF24, the New York Times Annotated Corpus (NYT; BIBREF25), XSum BIBREF22"
+      ],
+      "prediction": "The datasets used for evaluation are CNN/DailyMail, NYT, and XSum.",
+      "f1": 0.2609,
+      "em": 0.0
+    },
+    {
+      "idx": 8,
+      "input_token_count": 3473,
+      "context_length": 2189,
+      "question": "How does this approach compare to other WSD approaches employing word embeddings?",
+      "gold_answers": [
+        "GM$\\_$KL achieves better correlation than existing approaches for various metrics on SCWS dataset."
+      ],
+      "prediction": "GMKL performs better than existing approaches on the SCWS dataset and on the benchmark word similarity datasets.",
+      "f1": 0.5714,
+      "em": 0.0
+    },
+    {
+      "idx": 9,
+      "input_token_count": 5332,
+      "context_length": 4212,
+      "question": "How does their ensemble method work?",
+      "gold_answers": [
+        "simply averaging the predictions from the constituent single models"
+      ],
+      "prediction": "The ensemble method works by selecting the best performing model that has not been previously tried and adding it to the ensemble if it improves its validation performance. This way, each model is tried once and the ensemble is formed by averaging the predictions from the constituent single models.",
+      "f1": 0.24,
+      "em": 0.0
+    },
+    {
+      "idx": 10,
+      "input_token_count": 4574,
+      "context_length": 3185,
+      "question": "What are the sources of the datasets?",
+      "gold_answers": [
+        "Friends TV sitcom, Facebook messenger chats"
+      ],
+      "prediction": "Friends is speech-based dialogues and EmotionPush is chat-based dialogues.",
+      "f1": 0.1333,
+      "em": 0.0
+    },
+    {
+      "idx": 11,
+      "input_token_count": 3248,
+      "context_length": 2243,
+      "question": "what language does this paper focus on?",
+      "gold_answers": [
+        "English",
+        "Simple English"
+      ],
+      "prediction": "English",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 12,
+      "input_token_count": 3406,
+      "context_length": 2327,
+      "question": "What sentiment analysis dataset is used?",
+      "gold_answers": [
+        "IMDb dataset of movie reviews",
+        "IMDb"
+      ],
+      "prediction": "IMDb dataset",
+      "f1": 0.6667,
+      "em": 0.0
+    },
+    {
+      "idx": 13,
+      "input_token_count": 6086,
+      "context_length": 5310,
+      "question": "What accuracy does the proposed system achieve?",
+      "gold_answers": [
+        "F1 scores of 85.99 on the DL-PS data,  75.15 on the EC-MT data and 71.53 on the EC-UQ data ",
+        "F1 of 85.99 on the DL-PS dataset (dialog domain); 75.15 on EC-MT and 71.53 on EC-UQ (e-commerce domain)"
+      ],
+      "prediction": "+1.08 F1 improvements on DL-PS, +1.24 on EC-MT, and +2.38 on EC-UQ",
+      "f1": 0.5714,
+      "em": 0.0
+    },
+    {
+      "idx": 14,
+      "input_token_count": 4773,
+      "context_length": 3445,
+      "question": "Did they experiment with this new dataset?",
+      "gold_answers": [
+        "No"
+      ],
+      "prediction": "Yes",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 15,
+      "input_token_count": 6083,
+      "context_length": 13401,
+      "question": "What datasets are used?",
+      "gold_answers": [
+        "Custom dataset with user questions; set of documents, twitter posts and news articles, all related to finance.",
+        "a self-collected financial intents dataset in Portuguese"
+      ],
+      "prediction": "The dataset used is the one created by the authors of the article.",
+      "f1": 0.1538,
+      "em": 0.0
+    },
+    {
+      "idx": 16,
+      "input_token_count": 6087,
+      "context_length": 10349,
+      "question": "Which stock market sector achieved the best performance?",
+      "gold_answers": [
+        "Energy with accuracy of 0.538",
+        "Energy"
+      ],
+      "prediction": "The results are not provided in the article.",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 17,
+      "input_token_count": 5176,
+      "context_length": 3708,
+      "question": "what NMT models did they compare with?",
+      "gold_answers": [
+        "RNN-based NMT model, Transformer-NMT"
+      ],
+      "prediction": "RNN-based NMT and Transformer based NMT models",
+      "f1": 0.3636,
+      "em": 0.0
+    },
+    {
+      "idx": 18,
+      "input_token_count": 5060,
+      "context_length": 3604,
+      "question": "What are the three regularization terms?",
+      "gold_answers": [
+        "a regularization term associated with neutral features, the maximum entropy of class distribution regularization term, the KL divergence between reference and predicted class distribution",
+        "a regularization term associated with neutral features,  the maximum entropy of class distribution, KL divergence between reference and predicted class distribution"
+      ],
+      "prediction": "Neutral features, maximum entropy, and KL divergence",
+      "f1": 0.5385,
+      "em": 0.0
+    },
+    {
+      "idx": 19,
+      "input_token_count": 5957,
+      "context_length": 4512,
+      "question": "What are the baselines?",
+      "gold_answers": [
+        "SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, ecurrent Convolutional Neural Networks, SVM and deep learning models with comment information",
+        "SVM with unigram, bigram, trigram features, with average word embedding, with average transformed word embeddings, CNN and RCNN, SVM, CNN, RCNN with comment information"
+      ],
+      "prediction": "SVM with unigram, bigram, and trigram features, which is a standard yet rather strong classifier for text features; SVM with average word embedding, where a document is represented as a continuous representation by averaging the embeddings of the composite words; SVM with average transformed word em",
+      "f1": 0.339,
+      "em": 0.0
+    }
+  ],
+  "config": "awq_fused_adaptive_v2",
+  "config_label": "Fused Adaptive v2",
+  "model": "Qwen2-7B"
+}

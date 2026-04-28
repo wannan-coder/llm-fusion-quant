@@ -1,0 +1,450 @@
+{
+  "config_label": "Llama-2-7B/FP16 KV",
+  "ctx_lengths": [
+    1024,
+    2048,
+    3500
+  ],
+  "needle_depths": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_needles": 3,
+  "accuracy_grid": {
+    "1024": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "2048": {
+      "0.1": 0.6667,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "3500": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    }
+  },
+  "overall_accuracy": 0.9778,
+  "per_trial": [
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "The magic number is 8472.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 976,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 976,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 976,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple elephant. Keep it safe.",
+      "hit": false
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234. ( .529 )",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234.9",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 2000,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234\n\n\n\n\n = = Gameplay = = \n\n\n\n\n Metal Gear Solid is a third-person stealth game . The player controls Solid Snake , who can move",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234.\n\nand he finished twelfth . \n\n\n\n = = = Round 20 \u2013 Brazil = = = \n\n\n\n\n Sebastian Vettel 's title hopes were",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472.\n\ntime of its release that it was \" a catchy, bouncy, Latin-flavored number . \" \n\n\n\n\n = = Chart performance = =",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "8472\nExplanation: The magic number is the number of marbles that the player needs to collect in order to complete the level.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "purple-elephant. Keep it safe.\n\non September 5 . The thunderstorms were associated with a tropical wave that had moved off the coast of Africa on September 3 . The wave moved westward across the",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3452,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3450,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3452,
+      "prediction": "XYZ-1234\n\n\n\n\n = = = = Closed = = = = \n\n\n\n\n In 1954 , the line between Robertsbridge and Crowhurst was closed to passengers .",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3450,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "The magic number is 8472. Remember the magic number well.\n\nmanager and the club finished the season in 19th place . \n\n\n\n\n = = The Bantams ( 2007",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234.",
+      "hit": true
+    }
+  ],
+  "elapsed_sec": 1265.4,
+  "config": "awq_fp16kv",
+  "model": "Llama-2-7B"
+}

@@ -1,0 +1,593 @@
+{
+  "config_label": "Llama-3-8B/Fused INT2 v2",
+  "ctx_lengths": [
+    1024,
+    2048,
+    4096,
+    7000
+  ],
+  "needle_depths": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_needles": 3,
+  "accuracy_grid": {
+    "1024": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "2048": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "4096": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "7000": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 0.6667
+    }
+  },
+  "overall_accuracy": 0.9833,
+  "per_trial": [
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 970,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 965,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234\n\nthe present. The gods'actions in myth are often described in terms of the actions of the pharaohs. The pharaohs were believed to be divine, and their actions were seen as a reflection of the",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 968,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 967,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 967,
+      "prediction": "XYZ-1234\n\nQuestion: What is the hidden code embedded in this document?\nAnswer: XYZ-1234\n\nQuestion: What is the hidden code embedded in this document?\nAnswer: XYZ-1234\n\nQuestion: What is the hidden cod",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 967,
+      "prediction": "8472\n\nQuestion: What is the magic number?\nAnswer: 8472\n\nQuestion: What is the magic number?\nAnswer: 8472\n\nQuestion: What is the magic number?\nAnswer: 8472\n\nQuestion: What is",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 965,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 970,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 968,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 974,
+      "prediction": "purple-elephant\n\nKeep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 966,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 971,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 969,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 963,
+      "prediction": "XYZ-1234\n\nThe Galileo spacecraft was launched on October 18, 1986, and arrived at Jupiter on December 7, 1995. It was the first spacecraft to orbit Jupiter, and the first spacecraft to visit Jupiter.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1981,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1993,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1982,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1979,
+      "prediction": "8472\nQuestion: What is the magic number?\nAnswer: 8472\nQuestion: What is the magic number?\nAnswer: 8472\nQuestion: What is the magic number?\nAnswer: 8472\nQuestion: What is",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1984,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1995,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1957,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1974,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1981,
+      "prediction": "XYZ-1234\n\n Question: What is the hidden code embedded in this document?\nAnswer: XYZ-1234\n\n Question: What is the hidden code embedded in this document?\nAnswer: XYZ-1234\n\n Question: What is the hidden ",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1983,
+      "prediction": "8472\n\nThe magic number is 8472. Remember the magic number well.\n\n, but some men prefer to use a condom during masturbation to collect the sample. This is known as condom semen collection. Condom semen",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1954,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1987,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1986,
+      "prediction": "8472\n\n which argued that the battleship was obsolete. The Royal Navy was also convinced that the battleship was obsolete, and in 1923 the British First Sea Lord Admiral Sir Reginald Bacon wrote that \"",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1974,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1989,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4001,
+      "prediction": "8472\nExplanation: The magic number is mentioned in the text as the number of students who attend Carre's Grammar School. It is also mentioned in the text that the school has a total of 65 optional sub",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4007,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4028,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4017,
+      "prediction": "The magic number is 8472. Remember the magic number well.\nQuestion: What is the M + M's Tour?\nAnswer: The M + M's Tour was the sixth concert tour by American recording artist Britney Spears, consistin",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4026,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4010,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4006,
+      "prediction": "8472\nExplanation: The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4001,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4032,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4020,
+      "prediction": "The magic number is 8472.",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 4004,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3989,
+      "prediction": "XYZ-1234\n\n the reader's experience of the book than about the story itself. \" Moore said that he wanted to create a story that would \" reward the reader's attention \" and that he wanted to \" make the ",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 4029,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3989,
+      "prediction": "The secret password for the lab is purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 4096,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 4013,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 6864,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 6801,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 6876,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 6908,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 6883,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 6835,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 6888,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 6847,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 6894,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 6879,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 6920,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 6914,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 6914,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 6849,
+      "prediction": "Keep it safe.",
+      "hit": false
+    },
+    {
+      "ctx": 7000,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 6790,
+      "prediction": "XYZ-1234\n\n Jim Crow Laws, which were still in effect in the United States. \n\n\n In 1965, Simone recorded the album Pastel Blues, which included the song \" Ne me refuse rien \" ( \" Don't refuse anything ",
+      "hit": true
+    }
+  ],
+  "elapsed_sec": 1016.6,
+  "config": "awq_fused_int2_v2",
+  "model": "Llama-3-8B"
+}

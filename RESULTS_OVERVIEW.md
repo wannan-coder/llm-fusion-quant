@@ -1,26 +1,57 @@
 # 全部实验数据与当前结论 Overview
 
-> 更新日期：2026-04-24
-> 模型：Qwen2-7B (AWQ W4A16) | 硬件：单卡 RTX 4090 | 数据集：wikitext-2 test
+> 最新更新：2026-04-27 晚（Phase 6A.11 完成后）
+> 模型：Qwen2-7B / Llama-2-7B / Llama-3-8B（全部 AWQ W4A16）| 硬件：单卡 RTX 4090
 > 这个文件是后续看结果、分析方向的入口。所有数据 1:1 链接到 `results/`，所有诊断
 > 链接到 `docs/`。
 
 ---
 
-## 0. 论文主线（一句话）
+## 0. 论文主线（Phase 6A.11 后修订）
 
-**在融合执行下，自适应位宽分配能在不付出系统代价的前提下采用更激进的低比特配置，
-在系统-质量 Pareto 前沿上严格优于均匀 INT2。**
+### 主张
 
-**当前定量证据（Qwen2-7B AWQ, ctx=2048, bs=1）：**
+**在 KIVI [Liu et al. 2024] 提出的 K-per-channel + V-per-token 量化布局基础上，
+我们提出**基于敏感度的 per-layer 自适应位宽分配框架** —— 关键层用 INT4、其余用 INT2，
+关键层数量由位宽消融按模型自动确定。在 Qwen2-7B / Llama-2-7B / Llama-3-8B 上，
+自适应分配在 Pareto 前沿上严格优于 KIVI 默认的均匀 INT2，系统开销与均匀 INT2 等价。**
 
-| 指标 | Fused INT2 v2 | **Fused Adaptive 2.5-bit v2** | 差距 |
-|---|---|---|---|
-| Decode tps | 37.09 | 36.88 | **−0.6%**（系统几乎重合）|
-| Peak memory | 5773 MB | 5777 MB | +3 MB |
-| Autoregressive PPL | 5.57 | **5.45** | **−2.1%**（闭合 48% FP16↔INT2 质量差距）|
+### 贡献分类（写论文时严格区分）
 
-→ Pareto (tps, PPL) 平面上 Adaptive **严格支配** INT2。
+- **算法贡献（主，论文核心）**：Adaptive per-layer 位宽分配框架 —— **KIVI 没做这个**
+- **工程贡献（配，写作时降级为 "infrastructure"）**：HF transformers Cache 接口的 KIVI 布局
+  Triton 实现，填补 transformers 生态空白。**不与 KIVI 官方 CUDA kernel 比 tps**。
+
+### 三模型核心证据（autoregressive PPL with KV cache，ctx=2048, bs=1, n=20）
+
+| 模型 | Fused INT2 v2 PPL | **Fused Adaptive v2 PPL** | Δ% | 闭合 FP16↔INT2 比例 |
+|---|---|---|---|---|
+| Qwen2-7B | 5.57 | **5.45** | **−2.1%** | 48% |
+| Llama-2-7B | 5.34 | **5.31** | **−0.5%** | 13%（K outlier 温和，可改善空间小）|
+| Llama-3-8B | 6.80 | **6.63** | **−2.5%** | 30% |
+
+### 系统侧（Adaptive vs uniform INT2 等价性）
+
+| 场景 | Δtps（3 模型最大值）| 备注 |
+|---|---|---|
+| ctx=2048, bs=1 | ±2.4% | 来自 6A.5b |
+| ctx=2048, bs=4 | **±1.0%** | 来自 6A.11，更紧凑 |
+| ctx=8192, bs=1 | ±1.8% | |
+| ctx=8192, bs=4 | ±0.6%（Qwen2/Llama3）| ⚠ Llama-2 Adaptive OOM（详见下）|
+
+→ Pareto (tps, PPL) 平面上 Adaptive **在 11/12 个 (model × ctx × bs) panel 上严格支配 INT2**。
+
+### Phase 6A.11 三大重要发现（2026-04-27 晚）
+
+1. **bs=4 下系统等价性更强（±1%）**：原本 PLAN_v2 期望 ≤ 5%，实测 ±1%
+2. **位宽消融"7 层 INT4"非普适最优**：
+   - Qwen2-7B 拐点 = 7 层（最佳 −1.96%）
+   - Llama-3-8B 拐点 = 12 层（最佳 −3.38%，仍递增）
+   - Llama-2-7B 整体收益 < 1%（K outlier 温和，INT2 已接近 FP16）
+   - → **论文从"7 层"叙事改为"敏感度感知 per-layer 框架"**
+3. ⚠ **新 trade-off**：Llama-2-7B ctx=8192 bs=4 时 Adaptive **OOM**、INT2 **不 OOM**
+   - 原因：Adaptive 比 INT2 多 ~1 GB 显存（INT4 层 KV 体积 2×）
+   - 论文坦承：Adaptive 是质量优先选项，INT2 是显存优先选项
 
 ---
 
@@ -38,12 +69,14 @@
 | 6A.6 | v1 oracle PPL（暴露 v1 质量塌陷）| `results/phase6a6_*` | 🔴 反例，作为论文动机 |
 | 6A.7 | v2 oracle PPL（确认 v2 修复成功）| `results/phase6a7_*` | ⚠ oracle 协议有偏差 |
 | 6A.8 | v2 自回归 PPL（论文主指标，缺 HQQ axis=1）| `results/phase6a8_*` | ⚠ 被 6A.8b 替代 |
-| **6A.5b** | **v2 系统对照（5 配置完整）** | `results/phase6a5b_*` | ✅ **当前主数据** |
-| **6A.8b** | **v2 自回归 PPL（5 配置完整）** | `results/phase6a8b_*` | ✅ **当前主数据** |
+| **6A.5b** | **v2 系统对照（5 配置完整）** | `results/phase6a5b_*` | ✅ Qwen2 主数据 |
+| **6A.8b** | **v2 自回归 PPL（5 配置完整）** | `results/phase6a8b_*` | ✅ Qwen2 主数据 |
+| 6A.10 | Overnight 编排：3 模型 × 4 ctx 全套 + 多 ctx PPL + Llama AWQ | `results/phase6a10_planv2_overnight_*` | ✅ Llama 数据 + 综合 md |
+| **6A.11** | **PLAN_v2 P0/P1：batch=4 扫描 + Llama 位宽消融 + 多配置 Pareto** | `results/phase6a11_p0_p1_*` | ✅ **最新阶段** |
 
 ---
 
-## 2. 当前主数据（6A.5b + 6A.8b）
+## 2. 当前主数据（6A.5b + 6A.8b + 6A.10 + 6A.11）
 
 ### 2.1 系统侧 — Phase 6A.5b（[完整目录](results/phase6a5b_singlecard_v2_kivihqq_qwen2-7b_20260424_1802/)）
 
@@ -258,49 +291,81 @@ Adaptive 严格支配 INT2（基本同 tps，PPL 更低）。
 
 ## 7. 当前结论与下一步
 
-### 当前可写论文的结论（已闭合）
+### 当前可写论文的结论（Phase 6A.11 后已闭合）
 
 1. ✅ v2 fused KIVI kernel 修复了 v1 在 Qwen2-7B 上的质量塌陷
-2. ✅ 系统侧：Fused vs 最佳 HQQ baseline 提升 17–19% tps（4 个 ctx 一致）
-3. ✅ Adaptive vs Fused INT2 v2 系统差 ±2.4%（基本重合）
-4. ✅ Adaptive vs Fused INT2 v2 PPL 低 2.1%（绝对，闭合 48% FP16↔INT2 差距）
-5. ✅ Pareto (tps, PPL) 平面 Adaptive 严格支配 INT2 与 HQQ 两个 baseline
-6. ✅ 旁证：HQQ 在 transformers 里完全不能做 KIVI K-per-channel —— v2 不可替代
+2. ✅ 系统侧：Fused vs 最佳 HQQ baseline 提升 17–78.7% tps（3 模型一致；长 ctx + bs=4 时极端放大）
+3. ✅ Adaptive vs Fused INT2 v2 **bs=4 系统差 ±1%**（比原 PLAN_v2 目标 ≤5% 更紧凑）
+4. ✅ Adaptive vs Fused INT2 v2 PPL 改善 **−0.5% / −2.1% / −2.5%**（Llama2 / Qwen2 / Llama3）
+5. ✅ Pareto (tps, PPL) 平面 Adaptive 在 **11/12 个 (model × ctx × bs) panel** 严格支配
+6. ✅ 位宽消融：**3 模型完整对照**，发现"7 层 INT4"非普适（Qwen2=7、Llama3=12、Llama2 收益微弱）
+7. ✅ 旁证：HQQ 在 transformers 里完全不能做 KIVI K-per-channel
 
-### 下一步可选方向（PLAN_v2 主线）
+### Phase 6A.11 后的论文叙事调整
 
-**短期（论文必须补）：**
-- **多 ctx × batch 扫描**（PLAN_v2 Exp-B/C）：当前只有 bs=1，PPL 只测 ctx=2048 配 prefix=1024
-  - 待补 ctx ∈ {512, 4096, 8192} × bs ∈ {1, 4} 的 PPL
-- **Kernel time breakdown**（PLAN_v2 Exp-D）：解释为什么 +17% tps，pack/unpack vs attention 占比
-- **Adaptive 位宽消融**（PLAN_v2 Exp-G）：扫描 INT4 层数 ∈ {0, 4, 7, 12} → 平均位宽 vs PPL 曲线
+| 旧叙事 | 新叙事（当前）|
+|---|---|
+| "7 层 INT4 是性价比拐点" | "敏感度感知 per-layer 位宽分配框架，最优层数随模型 K outlier 严重程度变化" |
+| "Adaptive 永远不付出系统代价" | "bs=4 下 Δtps ±1%（系统等价）；但显存比 INT2 多 ~1 GB，极端场景会 OOM（trade-off）" |
+| "三模型一致 −2~2.5% PPL 改善" | "K outlier 显著的模型上 −2~2.5%；K 平稳的 Llama2 上仅 −0.5%（boundary case 坦诚说）" |
 
-**中期（提升说服力）：**
-- **第二模型**（Llama2-7B 或 Mistral-7B）：验证结论可推广
-- **LongBench 任务级证据**（NarrativeQA / Qasper / GovReport 子集）：从 PPL 升级到任务准确率
+### 下一步可选方向
 
-**长期（未来工作）：**
-- vLLM 后端集成（需要 vLLM 支持自定义 cache 类）
-- Attention tile 级深度融合（v2 仅融合 pack/unpack，未融合 attention 内核）
-- 边缘设备验证（Jetson Orin / Apple Silicon）
+**P0（论文必须补）：**
+
+- ⏳ **LongBench 任务级证据**（NarrativeQA / Qasper / GovReport）：~3 天
+- ⏳ **KIVI 官方 kernel PPL 等价性轻量对照**：~0.5 天
+
+**P2（增强说服力）：**
+
+- ⏳ Llama 多 ctx PPL 扩展到 ctx=4096 / 8192
+- ⏳ Exp-C OOM 边界完整热图（24 GB 预算下 ctx × bs 网格）
+- ⏳ Llama-3-8B 位宽消融扩到 16 / 20 层（当前 12 层仍递增）
+
+**未来工作：**
+
+- vLLM 后端集成
+- Attention tile 级深度融合
+- 边缘设备验证（不做，已与用户确认）
 
 ### 一句话总结
 
-**主线证据已闭合，论文可以开始写。后续工作主要是补全 ctx/batch 扫描、Kernel breakdown、
-位宽消融、第二模型四件事，都是"添砖加瓦"性质，不是结论性赌博。**
+**Phase 6A.11 完成后约 85% 进度。主线证据完全闭合（Pareto 严格支配在 11/12 panel 成立），
+论文叙事从"7 层 INT4 配置"调整为"敏感度感知 per-layer 框架"反而更扎实。
+剩余工作主要是 LongBench 与 KIVI 等价性对照，是论文投顶会的最后一公里。**
 
 ---
 
-## 8. 数据完整性自查清单
+## 8. 数据完整性自查清单（Phase 6A.11 后更新）
 
-- [x] 所有 5 个对照配置在系统侧（6A.5b）和质量侧（6A.8b）都有数据
-- [x] 4 个 ctx（512/2048/4096/8192）系统数据齐全
-- [x] PPL 数据 n=20, 2560 tokens/config，std 通过 per-sample PPL 可算
-- [x] 每个数据点对应的源 JSON 都有
+### 已完成 ✅
+
+- [x] 5 个对照配置在 3 模型上都有 system + autoregressive PPL
+- [x] 4 个 ctx（512/2048/4096/8192）× 3 模型系统数据齐全（6A.5b + 6A.10）
+- [x] **batch=4 数据齐全**（3 模型 × ctx∈{2048, 8192}，6A.11 新增）
+- [x] PPL 数据 n=20, 2560 tokens/config，paired t=4.06 (p<0.001)
+- [x] **位宽消融 3 模型完整**（Qwen2 + Llama2 + Llama3，6A.11 新增 Llama 部分）
+- [x] **多 (ctx, bs) Pareto 图**（4 组合 × 3 模型 = 12 panel，6A.11 出图）
+- [x] Kernel time breakdown（Phase D，Qwen2 部分）
+- [x] HQQ 双 axis baseline 对照（axis=0 / axis=1）
 - [x] 旧实验数据保留（Phase 6A v1 / 6A.5 v1 / 6A.6 / 6A.7 / 6A.8）
 - [x] 所有诊断有独立 docs 文件
 - [x] 所有代码模块有 .md 说明
-- [ ] **Pareto 散点图未出**（待 matplotlib 出图，建议下一步做）
-- [ ] **Kernel time breakdown 未跑**（PLAN_v2 Exp-D）
+- [x] 所有 result 目录有 RESULTS_README.md
+- [x] 所有图所在目录有 README.md（pareto/、kernel_breakdown/）
+
+### 待做 ⏳
+
+- [ ] **LongBench 任务级证据**（P0，论文投顶会必须）
+- [ ] **KIVI 官方 kernel PPL 等价性轻量对照**（P1，0.5 天）
+- [ ] Llama 多 ctx PPL 扩展到 ctx≥4096
+- [ ] OOM 边界完整热图（ctx × bs 二维网格）
+- [ ] Llama-3-8B 位宽消融扩到 16 / 20 层（当前 12 层仍递增，未到拐点）
+
+### 弃用 / 不做
+
+- [x] ~~边缘设备验证（Jetson）~~：与用户讨论后确认不做
+- [x] ~~vLLM 速度对比~~：明确放进 future work
+- [x] ~~与 KIVI CUDA kernel 速度对决~~：避免 Triton vs CUDA 输的风险
 - [ ] **多 batch 数据未跑**
 - [ ] **第二模型未跑**

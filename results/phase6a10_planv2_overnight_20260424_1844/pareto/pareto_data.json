@@ -1,0 +1,37 @@
+[
+  {
+    "config": "awq_fp16kv",
+    "label": "FP16 KV",
+    "tps": 42.1164,
+    "ppl": 5.316,
+    "peak_mb": 5819.9151
+  },
+  {
+    "config": "awq_hqq_kv2_axis0",
+    "label": "HQQ axis=0",
+    "tps": 31.657,
+    "ppl": 2076.3245,
+    "peak_mb": 5716.9542
+  },
+  {
+    "config": "awq_hqq_kv2_axis1",
+    "label": "HQQ axis=1",
+    "tps": 31.5351,
+    "ppl": 50883.362,
+    "peak_mb": 5716.9542
+  },
+  {
+    "config": "awq_fused_int2_v2",
+    "label": "Fused INT2 v2",
+    "tps": 37.0927,
+    "ppl": 5.5667,
+    "peak_mb": 5772.9542
+  },
+  {
+    "config": "awq_fused_adaptive_v2",
+    "label": "Fused Adaptive v2",
+    "tps": 36.8766,
+    "ppl": 5.4498,
+    "peak_mb": 5776.4542
+  }
+]

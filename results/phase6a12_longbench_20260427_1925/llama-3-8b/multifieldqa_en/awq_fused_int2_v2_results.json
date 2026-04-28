@@ -1,0 +1,252 @@
+{
+  "task": "multifieldqa_en",
+  "n_samples": 20,
+  "f1": 0.2938,
+  "em": 0.1,
+  "elapsed_sec": 40.8,
+  "examples": [
+    {
+      "idx": 0,
+      "input_token_count": 1530,
+      "context_length": 819,
+      "question": "What is the name of the most active fan club?",
+      "gold_answers": [
+        "South West Ultras fan club."
+      ],
+      "prediction": "South West Ultras",
+      "f1": 0.75,
+      "em": 0.0
+    },
+    {
+      "idx": 1,
+      "input_token_count": 6047,
+      "context_length": 6900,
+      "question": "Is the ISR necessary for transgene reactivation?",
+      "gold_answers": [
+        "No, it is not necessary."
+      ],
+      "prediction": "No, the ISR is neither sufficient nor necessary to induce transgene reactivation.\n\n## References\n\n1. 1. a. De Vito, V., et al. (2018). Transgene reactivation in response to essential amino acid deprivation is mediated by a novel nutrient-sensing pathway. PLoS ONE",
+      "f1": 0.1429,
+      "em": 0.0
+    },
+    {
+      "idx": 2,
+      "input_token_count": 6052,
+      "context_length": 4297,
+      "question": "What experimental techniques were used to study the quantum dot structures in this research?",
+      "gold_answers": [
+        "Low temperature scanning tunneling microscopy and spectroscopy (STM/STS)."
+      ],
+      "prediction": "\\begin{enumerate}\n\\item STM\n\\item STS\n\\item Both of the above\n\\end{enumerate}\n\n\\end{document}",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 3,
+      "input_token_count": 6047,
+      "context_length": 8925,
+      "question": "What is the purpose of an ICD?",
+      "gold_answers": [
+        "Implantable Cardioverter Defibrillator (ICD) is a surgically implanted electronic device to treat life-threatening heartbeat irregularities."
+      ],
+      "prediction": "The ICD is a small device that is implanted under the skin in the chest or abdomen. It is connected to the heart muscle by wires. The ICD monitors the heart\u2019s electrical activity. If the ICD detects an irregular heartbeat or rhythm, it delivers an electrical shock to the heart muscle to restore a no",
+      "f1": 0.2069,
+      "em": 0.0
+    },
+    {
+      "idx": 4,
+      "input_token_count": 6058,
+      "context_length": 6250,
+      "question": "Why is it important for the sides of the fuselage to be sloped (tumbled home)?",
+      "gold_answers": [
+        "The sides of the fuselage are sloped to create a conical section when the fuselage is formed."
+      ],
+      "prediction": "",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 5,
+      "input_token_count": 6055,
+      "context_length": 5009,
+      "question": "What is the effect of the proximity of superconductivity on the Kondo effect?",
+      "gold_answers": [
+        "It tends to suppress the Kondo effect."
+      ],
+      "prediction": "The proximity of superconductivity can lead to the suppression of the Kondo effect, and the strength of the superconducting pairing can greatly affect the Kondo physics in the sub-gap transport regime.",
+      "f1": 0.2,
+      "em": 0.0
+    },
+    {
+      "idx": 6,
+      "input_token_count": 6046,
+      "context_length": 6202,
+      "question": "How is electricity used in everyday life?",
+      "gold_answers": [
+        "Electricity is used for transport, heating, lighting, communications, and computation."
+      ],
+      "prediction": "Electricity is used in everyday life in many ways, such as lighting, heating, refrigeration, communication, and computation.",
+      "f1": 0.5185,
+      "em": 0.0
+    },
+    {
+      "idx": 7,
+      "input_token_count": 3038,
+      "context_length": 2292,
+      "question": "What was Hugh H. Goodwin's rank in the United States Navy?",
+      "gold_answers": [
+        "Vice Admiral."
+      ],
+      "prediction": "Vice admiral",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 8,
+      "input_token_count": 1899,
+      "context_length": 972,
+      "question": "What was the Buckeyes' record in their first game of the season?",
+      "gold_answers": [
+        "They won their first game with a score of 15-3."
+      ],
+      "prediction": "1\u20130\n\nQuestion: What was the Buckeyes' record in their first game of the season?\nAnswer: 1\u20130\n\nQuestion: What was the Buckeyes' record in their first game of the season?\nAnswer: 1\u20130\n\nQuestion: What was the Buckeyes' record in their",
+      "f1": 0.186,
+      "em": 0.0
+    },
+    {
+      "idx": 9,
+      "input_token_count": 6048,
+      "context_length": 7133,
+      "question": "What are the three synthetic types of vitamin K?",
+      "gold_answers": [
+        "Vitamins K3, K4, and K5."
+      ],
+      "prediction": "Three synthetic types of vitamin K are known: vitamins K3, K4, and K5.",
+      "f1": 0.5556,
+      "em": 0.0
+    },
+    {
+      "idx": 10,
+      "input_token_count": 6055,
+      "context_length": 5523,
+      "question": "Can individual molecules of indeno[1,2-a]fluorene switch between open-shell and closed-shell states?",
+      "gold_answers": [
+        "Yes, individual molecules of indeno[1,2-a]fluorene can switch between open-shell and closed-shell states by changing their adsorption site on the surface."
+      ],
+      "prediction": "Yes\n\nQuestion: What is the ground state of 5?\nAnswer: Open-shell\n\nQuestion: What is the ground state of 5para?\nAnswer: Closed-shell\n\nQuestion: What is the ground state of 5ortho?\nAnswer: Closed-shell\n\nQuestion: What is the ground state of 5OS?",
+      "f1": 0.1481,
+      "em": 0.0
+    },
+    {
+      "idx": 11,
+      "input_token_count": 6045,
+      "context_length": 8501,
+      "question": "What field does Danny work in in Tennessee?",
+      "gold_answers": [
+        "3-D printing and software development."
+      ],
+      "prediction": "3-D printing and software development\n\nQuestion: What is the name of the book that Jackie wrote?\nAnswer: Become a Game Designer\n\nQuestion: What is the name of the book that Carli read?\nAnswer: Living with an Aspergers Partner\n\nQuestion: What is the name of the book that Carli",
+      "f1": 0.2222,
+      "em": 0.0
+    },
+    {
+      "idx": 12,
+      "input_token_count": 6053,
+      "context_length": 7142,
+      "question": "What is the recommended daily intake of vitamin K for adult women and men?",
+      "gold_answers": [
+        "90 \u03bcg for women and 120 \u03bcg for men."
+      ],
+      "prediction": "90 \u03bcg\n\n## Related Questions\n\n\u2022 What is the recommended daily intake of vitamin K for adult women and men?\n\u2022 What is the recommended daily intake of vitamin K for adult women and men?\n\u2022 What is the recommended daily intake of vitamin K for adult women and men?\n\u2022 What is the recommended daily intake",
+      "f1": 0.2295,
+      "em": 0.0
+    },
+    {
+      "idx": 13,
+      "input_token_count": 6046,
+      "context_length": 6197,
+      "question": "What is the SI unit of power?",
+      "gold_answers": [
+        "Watt, one joule per second."
+      ],
+      "prediction": "Watt",
+      "f1": 0.3333,
+      "em": 0.0
+    },
+    {
+      "idx": 14,
+      "input_token_count": 6052,
+      "context_length": 7565,
+      "question": "What is the main advantage of a horizontal business model for mobile devices?",
+      "gold_answers": [
+        "Flexibility."
+      ],
+      "prediction": "",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 15,
+      "input_token_count": 2802,
+      "context_length": 2085,
+      "question": "Who was Brooksley Elizabeth's first husband?",
+      "gold_answers": [
+        "Jacob C. Landau."
+      ],
+      "prediction": "Jacob C. Landau",
+      "f1": 1.0,
+      "em": 1.0
+    },
+    {
+      "idx": 16,
+      "input_token_count": 6037,
+      "context_length": 6235,
+      "question": "What is the main methodology used in the research?",
+      "gold_answers": [
+        "An unsupervised method based on the information bottleneck and contrastive learning."
+      ],
+      "prediction": "Contrastive learning\n\nQuestion: What is the main contribution of the research?\nAnswer: The main contribution of the research is to use the information bottleneck to optimize the Q-function for messages.\n\nQuestion: What is the main limitation of the research?\nAnswer: The main limitation of the resear",
+      "f1": 0.1509,
+      "em": 0.0
+    },
+    {
+      "idx": 17,
+      "input_token_count": 6050,
+      "context_length": 4982,
+      "question": "How is the function beta(r) determined in the derivation?",
+      "gold_answers": [
+        "Using the vacuum Einstein equation and the Baez-Bunn form."
+      ],
+      "prediction": "The function beta(r) is determined by the requirement that the volume of the test ball is constant.",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 18,
+      "input_token_count": 6051,
+      "context_length": 6625,
+      "question": "What is the water depth in the Greater Ekofisk Area?",
+      "gold_answers": [
+        "The water depth in the Greater Ekofisk Area is 70-75 meters."
+      ],
+      "prediction": "70-75 meters\n\nQuestion: What is the recovery factor on Ekofisk?\nAnswer: 50%\n\nQuestion: What is the name of the new wellhead platform?\nAnswer: Ekofisk 2/4 Z\n\nQuestion: What is the name of the new gas terminal in Emden?\nAnswer",
+      "f1": 0.2326,
+      "em": 0.0
+    },
+    {
+      "idx": 19,
+      "input_token_count": 3838,
+      "context_length": 3141,
+      "question": "What were the vaccines trialed against?",
+      "gold_answers": [
+        "Other toxic products."
+      ],
+      "prediction": "None of them were trialed against genuine placebo.\n\nQuestion: What were the vaccines trialed against?\nAnswer: None of them were trialed against genuine placebo.\n\nQuestion: What were the vaccines trialed against?\nAnswer: None of them were trialed against genuine placebo.\n\nQuestion: What were the vacc",
+      "f1": 0.0,
+      "em": 0.0
+    }
+  ],
+  "config": "awq_fused_int2_v2",
+  "config_label": "Fused INT2 v2",
+  "model": "Llama-3-8B"
+}

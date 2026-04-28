@@ -85,12 +85,12 @@ def load_eval_samples(tokenizer, n_samples: int, prefix_len: int, eval_len: int)
 
 
 def build_report(ppl_table: dict, configs: list, prefix_len: int, eval_len: int,
-                 n_samples: int) -> str:
+                 n_samples: int, model_label: str = "Qwen2-7B") -> str:
     lines = [
         "# Phase 6A.8b 结果：自回归 PPL with KV cache（v2 + KIVI-axis HQQ）",
         "",
         f"> 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
-        f"> 模型：Qwen2-7B AWQ | 单卡 RTX 4090 | 数据：wikitext-2 test",
+        f"> 模型：{model_label} AWQ | 单卡 RTX 4090 | 数据：wikitext-2 test",
         f"> n_samples={n_samples}, prefix_len={prefix_len}, eval_len={eval_len}",
         "> baseline: HQQ axis=1 (V-style for both) — HQQ 后端在 transformers 里能跑的最佳配置",
         "> 注：HQQ 不支持真正的 KIVI K-per-channel（详见 docs/phase6a9_pre_planv2_fixes.md）",
@@ -187,6 +187,10 @@ def main():
     parser.add_argument("--prefix_len", type=int, default=1024)
     parser.add_argument("--eval_len",   type=int, default=128)
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument("--model_label", default="Qwen2-7B",
+                        help="结果 markdown 中显示的模型名（如 Llama-2-7B / Llama-3-8B）")
+    parser.add_argument("--out_dir", default=None,
+                        help="覆盖默认输出目录路径（默认自动按时间戳命名）")
     args = parser.parse_args()
 
     if args.quick:
@@ -196,7 +200,11 @@ def main():
     assert_single_gpu()
 
     ts = datetime.now().strftime("%Y%m%d_%H%M")
-    out_dir = f"results/phase6a8b_autoregressive_ppl_v2_kivihqq_qwen2-7b_{ts}"
+    if args.out_dir:
+        out_dir = args.out_dir
+    else:
+        slug = args.model_label.lower().replace(" ", "-").replace("/", "-")
+        out_dir = f"results/phase6a8b_autoregressive_ppl_v2_kivihqq_{slug}_{ts}"
     os.makedirs(out_dir, exist_ok=True)
     logger.info(f"输出目录: {out_dir}")
     logger.info(f"GPU: {torch.cuda.get_device_name(0)}")
@@ -265,7 +273,8 @@ def main():
     # 保存
     with open(os.path.join(out_dir, "ppl_results.json"), "w") as f:
         json.dump(ppl_table, f, indent=2)
-    report = build_report(ppl_table, configs, args.prefix_len, args.eval_len, args.n_samples)
+    report = build_report(ppl_table, configs, args.prefix_len, args.eval_len, args.n_samples,
+                          model_label=args.model_label)
     with open(os.path.join(out_dir, "comparison.md"), "w") as f:
         f.write(report)
     write_results_readme(out_dir, args.n_samples, args.prefix_len, args.eval_len)

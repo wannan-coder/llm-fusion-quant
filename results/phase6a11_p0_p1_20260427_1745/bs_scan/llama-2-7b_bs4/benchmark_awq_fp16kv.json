@@ -1,0 +1,51 @@
+{
+  "2048": {
+    "status": "ok",
+    "batch_size": 4,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 900.9533,
+      "std": 1.2399,
+      "p50": 901.0417,
+      "p95": 902.8412,
+      "n": 5
+    },
+    "decode_tps": {
+      "mean": 125.9216,
+      "std": 5.2107,
+      "p50": 128.1845,
+      "p95": 128.6342,
+      "n": 5
+    },
+    "decode_ms_per_token": {
+      "mean": 31.8119,
+      "std": 1.3932,
+      "p50": 31.205,
+      "p95": 34.3012,
+      "n": 5
+    },
+    "peak_memory_mb": {
+      "mean": 8637.6303,
+      "std": 0.0297,
+      "p50": 8637.6436,
+      "p95": 8637.6436,
+      "n": 5
+    },
+    "actual_new_tokens": 128.0
+  },
+  "8192": {
+    "status": "oom",
+    "batch_size": 4,
+    "generation_length": 128,
+    "force_min_new_tokens": true,
+    "ttft_ms": {
+      "mean": 3981.6065,
+      "std": 7.454,
+      "p50": 3984.0407,
+      "p95": 3989.5246,
+      "n": 5
+    },
+    "error": "CUDA out of memory. Tried to allocate 688.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 569.12 MiB is free. Process 3779437 has 626.00 MiB memory in use. Process 4066134 has 2.88 GiB memory"
+  }
+}

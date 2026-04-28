@@ -1,0 +1,450 @@
+{
+  "config_label": "Llama-2-7B/Fused INT2 v2",
+  "ctx_lengths": [
+    1024,
+    2048,
+    3500
+  ],
+  "needle_depths": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "n_needles": 3,
+  "accuracy_grid": {
+    "1024": {
+      "0.1": 0.6667,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "2048": {
+      "0.1": 1.0,
+      "0.25": 0.6667,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    },
+    "3500": {
+      "0.1": 1.0,
+      "0.25": 1.0,
+      "0.5": 1.0,
+      "0.75": 1.0,
+      "0.9": 1.0
+    }
+  },
+  "overall_accuracy": 0.9556,
+  "per_trial": [
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple elephant.\n\n of the recovery of Aristotle 's works , the unmoved movers were interpreted as the angels , who moved the spheres by their own power . \n\n\n\n\n The tw",
+      "hit": false
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "The magic number is 8472.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 975,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 976,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 976,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 975,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 976,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 1024,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 975,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple elephant. Keep it safe.",
+      "hit": false
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234.9",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 2000,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472.\n\n\n\n\n\n = = = Kitsune in popular culture = = = \n\n\n\n\n\n Kitsune are a common subject of Japanese folklore , and have",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234.\n\nand he finished twelfth . \n\n\n\n\n\n = = = Round 20 \u2013 Brazil = = =",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 1999,
+      "prediction": "The magic number is 8472.\n\ntime , \" The Kinks have come up with a real winner . \" \n\n\n\n\n\n = = Chart performance = = \n\n\n\n\n \" Lola \"",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 1999,
+      "prediction": "Purple-elephant. Keep it safe.\n\n\n\n\n = = Membership = =",
+      "hit": true
+    },
+    {
+      "ctx": 2048,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 1999,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "8472\nExplanation: The magic number is the number of marbles that Danny needs to collect in order to complete the game.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.1,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3452,
+      "prediction": "8472",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3450,
+      "prediction": "purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.25,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234\n\n\n\n\n\n = = Chart performance = = \n\n\n\n\n \" Hand in Glove \" \u2013 UK Indie Chart \n\n\n\n\n\n = = Reception = =",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "8472\n\n\n\n\n\n\n\n = = Construction = = \n\n\n\n\n The PDR has been constructed in 4 phases , with the first phase being the Southern Way Link Road , the second phase",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "purple-elephant",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.5,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3452,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "The magic number is 8472. Remember the magic number well.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "Purple-elephant.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.75,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3450,
+      "prediction": "XYZ-1234",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 0,
+      "needle_answer": "8472",
+      "input_token_count": 3451,
+      "prediction": "The magic number is 8472. Remember the magic number well.\n\nmanager and the club finished the season in 18th place . \n\n\n Todd was replaced by Stuart McCall , who had been City '",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 1,
+      "needle_answer": "purple-elephant",
+      "input_token_count": 3451,
+      "prediction": "Purple-elephant. Keep it safe.",
+      "hit": true
+    },
+    {
+      "ctx": 3500,
+      "depth": 0.9,
+      "needle_idx": 2,
+      "needle_answer": "XYZ-1234",
+      "input_token_count": 3451,
+      "prediction": "XYZ-1234",
+      "hit": true
+    }
+  ],
+  "elapsed_sec": 1267.7,
+  "config": "awq_fused_int2_v2",
+  "model": "Llama-2-7B"
+}

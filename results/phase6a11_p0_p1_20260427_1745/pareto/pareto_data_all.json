@@ -1,0 +1,382 @@
+{
+  "ctx2048_bs1": {
+    "Qwen2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 42.1164,
+        "ppl": 5.316
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 31.657,
+        "ppl": 2076.3245
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 31.5351,
+        "ppl": 50883.362
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 37.0927,
+        "ppl": 5.5667
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 36.8766,
+        "ppl": 5.4498
+      }
+    ],
+    "Llama-2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 37.6745,
+        "ppl": 5.1308
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 25.1473,
+        "ppl": 69.0585
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 25.0542,
+        "ppl": 5.4302
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 32.7363,
+        "ppl": 5.3377
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 32.3992,
+        "ppl": 5.3109
+      }
+    ],
+    "Llama-3-8B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 39.407,
+        "ppl": 6.2352
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 27.4958,
+        "ppl": 102.1559
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 27.3886,
+        "ppl": 7.2031
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 33.0162,
+        "ppl": 6.7998
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 32.9484,
+        "ppl": 6.6327
+      }
+    ]
+  },
+  "ctx2048_bs4": {
+    "Qwen2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 131.2955,
+        "ppl": 5.316
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 99.769,
+        "ppl": 2076.3245
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 99.0933,
+        "ppl": 50883.362
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 118.9593,
+        "ppl": 5.5667
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 119.0267,
+        "ppl": 5.4498
+      }
+    ],
+    "Llama-2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 125.9216,
+        "ppl": 5.1308
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 43.6446,
+        "ppl": 69.0585
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 41.8216,
+        "ppl": 5.4302
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 76.5635,
+        "ppl": 5.3377
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 75.9744,
+        "ppl": 5.3109
+      }
+    ],
+    "Llama-3-8B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 121.9294,
+        "ppl": 6.2352
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 89.1108,
+        "ppl": 102.1559
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 87.0392,
+        "ppl": 7.2031
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 107.9344,
+        "ppl": 6.7998
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 108.8534,
+        "ppl": 6.6327
+      }
+    ]
+  },
+  "ctx8192_bs1": {
+    "Qwen2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 34.8916,
+        "ppl": 5.316
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 26.2893,
+        "ppl": 2076.3245
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 26.6123,
+        "ppl": 50883.362
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 31.1447,
+        "ppl": 5.5667
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 30.887,
+        "ppl": 5.4498
+      }
+    ],
+    "Llama-2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 30.9279,
+        "ppl": 5.1308
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 10.5067,
+        "ppl": 69.0585
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 10.4674,
+        "ppl": 5.4302
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 18.7088,
+        "ppl": 5.3377
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 18.539,
+        "ppl": 5.3109
+      }
+    ],
+    "Llama-3-8B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 30.5838,
+        "ppl": 6.2352
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 22.0305,
+        "ppl": 102.1559
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 21.2566,
+        "ppl": 7.2031
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 27.2513,
+        "ppl": 6.7998
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 26.7639,
+        "ppl": 6.6327
+      }
+    ]
+  },
+  "ctx8192_bs4": {
+    "Qwen2-7B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 75.5795,
+        "ppl": 5.316
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 57.6961,
+        "ppl": 2076.3245
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 57.4132,
+        "ppl": 50883.362
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 71.3518,
+        "ppl": 5.5667
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 70.856,
+        "ppl": 5.4498
+      }
+    ],
+    "Llama-2-7B": [
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 11.7485,
+        "ppl": 69.0585
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 11.1815,
+        "ppl": 5.4302
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 21.8586,
+        "ppl": 5.3377
+      }
+    ],
+    "Llama-3-8B": [
+      {
+        "config": "awq_fp16kv",
+        "label": "FP16 KV",
+        "tps": 67.2052,
+        "ppl": 6.2352
+      },
+      {
+        "config": "awq_hqq_kv2_axis0",
+        "label": "HQQ axis=0",
+        "tps": 35.323,
+        "ppl": 102.1559
+      },
+      {
+        "config": "awq_hqq_kv2_axis1",
+        "label": "HQQ axis=1",
+        "tps": 33.5944,
+        "ppl": 7.2031
+      },
+      {
+        "config": "awq_fused_int2_v2",
+        "label": "Fused INT2 v2",
+        "tps": 49.0866,
+        "ppl": 6.7998
+      },
+      {
+        "config": "awq_fused_adaptive_v2",
+        "label": "Fused Adaptive v2",
+        "tps": 48.8036,
+        "ppl": 6.6327
+      }
+    ]
+  }
+}

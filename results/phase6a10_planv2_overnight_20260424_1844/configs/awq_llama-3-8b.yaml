@@ -1,0 +1,40 @@
+model:
+  name: llama-3-8b-awq
+  fp16_path: /home/wangqizhu/research/adaptive_kv_quant/models/llama-3-8b
+  awq_path:  /home/wangqizhu/research/adaptive_kv_quant/models/llama-3-8b-awq
+  dtype: float16
+  device_map: auto
+
+quantization:
+  bits: 4
+  group_size: 128
+  zero_point: true
+  version: "GEMM"
+  calib_dataset: "wikitext"
+  calib_subset: "wikitext-2-raw-v1"
+  calib_split: "train"
+  calib_n_samples: 128
+  calib_seq_len: 512
+
+evaluation:
+  ppl:
+    dataset: wikitext
+    subset: wikitext-2-raw-v1
+    split: test
+    seq_len: 2048
+    stride: 2048
+
+  zeroshot:
+    tasks: [piqa, hellaswag]
+    num_fewshot: 0
+    batch_size: 4
+
+  profiling:
+    context_lengths: [512, 2048, 4096]
+    generation_length: 128
+    n_warmup: 3
+    n_runs: 5
+    batch_size: 1
+    fuse_layers: false
+
+output_dir: ./results/awq_llama-3-8b

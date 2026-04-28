@@ -1,0 +1,264 @@
+{
+  "task": "qasper",
+  "n_samples": 20,
+  "f1": 0.1438,
+  "em": 0.0,
+  "elapsed_sec": 84.9,
+  "examples": [
+    {
+      "idx": 0,
+      "input_token_count": 3597,
+      "context_length": 3141,
+      "question": "How is the ground truth for fake news established?",
+      "gold_answers": [
+        "Ground truth is not established in the paper"
+      ],
+      "prediction": "The ground truth is established by a team of experts.\n\nQuestion: What is the size of the dataset?\n\nAnswer: The dataset contains 1.5M tweets.\n\nQuestion: What is the time frame of the dataset?\n\nAnswer: The dataset contains tweets from November 8th 2016.\n\nQuestion: What is the time frame of the dataset",
+      "f1": 0.1194,
+      "em": 0.0
+    },
+    {
+      "idx": 1,
+      "input_token_count": 3596,
+      "context_length": 2454,
+      "question": "What is the GhostVLAD approach?",
+      "gold_answers": [
+        "extension of the NetVLAD, adds Ghost clusters along with the NetVLAD clusters",
+        "An extension of NetVLAD which replaces hard assignment-based clustering with soft assignment-based clustering with the additon o fusing Ghost clusters to deal with noisy content."
+      ],
+      "prediction": "GhostVLAD is an extension of VLAD pooling approach which was originally proposed for face recognition. In GhostVLAD, we add Ghost clusters along with the normal VLAD clusters to map any noisy or irrelevant content into ghost clusters.\n\nQuestion: What is the GhostVLAD pooling approach?\n\nAnswer: Ghost",
+      "f1": 0.198,
+      "em": 0.0
+    },
+    {
+      "idx": 2,
+      "input_token_count": 3602,
+      "context_length": 3207,
+      "question": "By how much does their model outperform the state of the art results?",
+      "gold_answers": [
+        "the attention model, MDREA, also outperforms the best existing research results (WAP 0.690 to 0.688)"
+      ],
+      "prediction": "By 68.8% to 71.8%\n\nQuestion: What is the best performing model?\n\nAnswer: MDRE\n\nQuestion: What is the best performing model in terms of accuracy?\n\nAnswer: MDRE\n\nQuestion: What is the best performing model in terms of WAP?\n\nAnswer: MDRE\n\nQuestion: What is the best performing model in terms of WAP?\n\nAn",
+      "f1": 0.1026,
+      "em": 0.0
+    },
+    {
+      "idx": 3,
+      "input_token_count": 3411,
+      "context_length": 2060,
+      "question": "What additional features and context are proposed?",
+      "gold_answers": [
+        "using tweets that one has replied or quoted to as contextual information",
+        "text sequences of context tweets"
+      ],
+      "prediction": "We propose the use of context tweets, which are the tweets that are replying to or are quoted in the tweet that is being classified.\n\nQuestion: What is the dataset used?\n\nAnswer: The dataset used is Hate and Abusive Speech on Twitter, which is a dataset of 100K tweets.\n\nQuestion: What is the baselin",
+      "f1": 0.1266,
+      "em": 0.0
+    },
+    {
+      "idx": 4,
+      "input_token_count": 3595,
+      "context_length": 3411,
+      "question": "Which Facebook pages did they look at?",
+      "gold_answers": [
+        "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney",
+        "FoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney."
+      ],
+      "prediction": "They looked at the following pages:\n\nFoxNews, CNN, ESPN, New York Times, Time magazine, Huffington Post Weird News, The Guardian, Cartoon Network, Cooking Light, Home Cooking Adventure, Justin Bieber, Nickelodeon, Spongebob, Disney.\n\nQuestion: What is the difference between the Facebook pages and th",
+      "f1": 0.5435,
+      "em": 0.0
+    },
+    {
+      "idx": 5,
+      "input_token_count": 3602,
+      "context_length": 3735,
+      "question": "Do the hashtag and SemEval datasets contain only English data?",
+      "gold_answers": [
+        "Yes",
+        "Yes"
+      ],
+      "prediction": "No, the SemEval 2017 dataset contains tweets in English, Spanish, French, and German.\n\nQuestion: What is the size of the SemEval 2017 dataset?\n\nAnswer: The SemEval 2017 dataset contains 12,594 unique hashtags and 1,108 tweets.\n\nQuestion: What is the size of the hashtag segmentation dataset?\n\nAnswer:",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 6,
+      "input_token_count": 3597,
+      "context_length": 4263,
+      "question": "What type of evaluation is proposed for this task?",
+      "gold_answers": [
+        "Answer with content missing: (Evaluation Metrics section) Precision, Recall, F1-scores, Strict match, METEOR, ROUGE-2"
+      ],
+      "prediction": "We propose a new task, concept-map-based MDS, the summarization of a document cluster in the form of a concept map.\n\nQuestion: What is the size of the corpus?\n\nAnswer: The corpus consists of 30 topics, each with around 40 documents.\n\nQuestion: What is the size of the concept map?\n\nAnswer: The concep",
+      "f1": 0.0488,
+      "em": 0.0
+    },
+    {
+      "idx": 7,
+      "input_token_count": 3595,
+      "context_length": 4369,
+      "question": "What are the datasets used for evaluation?",
+      "gold_answers": [
+        "CNN/DailyMail news highlights, New York Times Annotated Corpus, XSum",
+        "the CNN/DailyMail news highlights dataset BIBREF24, the New York Times Annotated Corpus (NYT; BIBREF25), XSum BIBREF22"
+      ],
+      "prediction": "CNN/DailyMail:\n\nXSum:\n\nNYT:\n\nSupplementary:\n\n\\end{document}",
+      "f1": 0.3158,
+      "em": 0.0
+    },
+    {
+      "idx": 8,
+      "input_token_count": 3604,
+      "context_length": 2189,
+      "question": "How does this approach compare to other WSD approaches employing word embeddings?",
+      "gold_answers": [
+        "GM$\\_$KL achieves better correlation than existing approaches for various metrics on SCWS dataset."
+      ],
+      "prediction": "The proposed approach is compared with the existing approaches on the benchmark word similarity and entailment datasets. The proposed approach performs better than the existing approaches on the benchmark datasets.\n\nQuestion: How does this approach compare to other approaches that use KL divergence ",
+      "f1": 0.099,
+      "em": 0.0
+    },
+    {
+      "idx": 9,
+      "input_token_count": 3594,
+      "context_length": 4212,
+      "question": "How does their ensemble method work?",
+      "gold_answers": [
+        "simply averaging the predictions from the constituent single models"
+      ],
+      "prediction": "Their ensemble method is a greedy algorithm. They start with the best performing model and add the best performing model that has not been added yet. They keep the model if it improves the validation performance and discard it otherwise.\n\nQuestion: What is the best performing model?\n\nAnswer:\n\nThe be",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 10,
+      "input_token_count": 3595,
+      "context_length": 3185,
+      "question": "What are the sources of the datasets?",
+      "gold_answers": [
+        "Friends TV sitcom, Facebook messenger chats"
+      ],
+      "prediction": "The datasets are collected from the Internet.\n\nQuestion: What is the size of the dataset?\n\nAnswer: The dataset contains 1,000 dialogues, which are composed of 1,000 utterances.\n\nQuestion: What is the size of the dataset?\n\nAnswer: The dataset contains 1,000 dialogues, which are composed of 1,000 utte",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 11,
+      "input_token_count": 3590,
+      "context_length": 2243,
+      "question": "what language does this paper focus on?",
+      "gold_answers": [
+        "English",
+        "Simple English"
+      ],
+      "prediction": "English.\n\nReferences\n\n(1) BIBREF0 : Woodsend, J. and Lapata, M. (2017) A data-driven model for text simplification. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (ACL 2017), pages 1115\u20131125.\n\n(2) BIBREF1 : Lapata, M. and Woodsend, J. (2018) A data-driven ",
+      "f1": 0.0435,
+      "em": 0.0
+    },
+    {
+      "idx": 12,
+      "input_token_count": 3594,
+      "context_length": 2327,
+      "question": "What sentiment analysis dataset is used?",
+      "gold_answers": [
+        "IMDb dataset of movie reviews",
+        "IMDb"
+      ],
+      "prediction": "IMDb dataset\n\nQuestion: What is the name of the NER dataset used?\n\nAnswer: Groningen Meaning Bank (GMB)\n\nQuestion: What is the name of the NER dataset used?\n\nAnswer: Groningen Meaning Bank (GMB)\n\nQuestion: What is the name of the NER dataset used?\n\nAnswer: Groningen Meaning Bank (GMB)\n\nQuestion: Wha",
+      "f1": 0.0938,
+      "em": 0.0
+    },
+    {
+      "idx": 13,
+      "input_token_count": 3595,
+      "context_length": 5310,
+      "question": "What accuracy does the proposed system achieve?",
+      "gold_answers": [
+        "F1 scores of 85.99 on the DL-PS data,  75.15 on the EC-MT data and 71.53 on the EC-UQ data ",
+        "F1 of 85.99 on the DL-PS dataset (dialog domain); 75.15 on EC-MT and 71.53 on EC-UQ (e-commerce domain)"
+      ],
+      "prediction": "The proposed system achieves 93.1% F1 on the DL-PS dataset, 94.1% F1 on the EC-MT dataset, and 95.1% F1 on the EC-UQ dataset.\n\nQuestion: What is the difference between the proposed system and the baseline system?\n\nAnswer: The proposed system achieves better performance than the baseline system.\n\nQue",
+      "f1": 0.2368,
+      "em": 0.0
+    },
+    {
+      "idx": 14,
+      "input_token_count": 3595,
+      "context_length": 3445,
+      "question": "Did they experiment with this new dataset?",
+      "gold_answers": [
+        "No"
+      ],
+      "prediction": "Yes\n\nQuestion: What is the question?\n\nAnswer: The question is: \"What is the question?\"\n\nQuestion: What is the answer?\n\nAnswer: The answer is: \"The answer is: 'What is the question?'\"\n\nQuestion: What is the question?\n\nAnswer: The question is: \"What is the question?\"\n\nQuestion: What is the answer?\n\nAn",
+      "f1": 0.0,
+      "em": 0.0
+    },
+    {
+      "idx": 15,
+      "input_token_count": 3592,
+      "context_length": 13401,
+      "question": "What datasets are used?",
+      "gold_answers": [
+        "Custom dataset with user questions; set of documents, twitter posts and news articles, all related to finance.",
+        "a self-collected financial intents dataset in Portuguese"
+      ],
+      "prediction": "We use the following datasets:\n\n1. The 2015-2016 CognIA dataset, which is a dataset of 10000 utterances, 10000 responses, and 10000 dialogues.\n2. The 2016-2017 CognIA dataset, which is a dataset of 10000 utterances, 10000 responses, and 10000 dialogues.\n3. The 2017-2018 CognIA dataset,",
+      "f1": 0.1091,
+      "em": 0.0
+    },
+    {
+      "idx": 16,
+      "input_token_count": 3596,
+      "context_length": 10349,
+      "question": "Which stock market sector achieved the best performance?",
+      "gold_answers": [
+        "Energy with accuracy of 0.538",
+        "Energy"
+      ],
+      "prediction": "The best performance was achieved by the HealthCare sector.\n\nQuestion: Which stock market sector achieved the worst performance?\n\nAnswer: The worst performance was achieved by the Energy sector.\n\nQuestion: Which stock market sector achieved the best performance?\n\nAnswer: The best performance was ach",
+      "f1": 0.0274,
+      "em": 0.0
+    },
+    {
+      "idx": 17,
+      "input_token_count": 3596,
+      "context_length": 3708,
+      "question": "what NMT models did they compare with?",
+      "gold_answers": [
+        "RNN-based NMT model, Transformer-NMT"
+      ],
+      "prediction": "\\begin{itemize}\n\\item RNN-based NMT\n\\item Transformer-based NMT\n\\item SMT\n\\end{itemize}\n\n\\section{Bibliography}\n\\label{sec:bib}\n\n\\end{document}",
+      "f1": 0.2353,
+      "em": 0.0
+    },
+    {
+      "idx": 18,
+      "input_token_count": 3595,
+      "context_length": 3604,
+      "question": "What are the three regularization terms?",
+      "gold_answers": [
+        "a regularization term associated with neutral features, the maximum entropy of class distribution regularization term, the KL divergence between reference and predicted class distribution",
+        "a regularization term associated with neutral features,  the maximum entropy of class distribution, KL divergence between reference and predicted class distribution"
+      ],
+      "prediction": "The three regularization terms are neutral features, maximum entropy, and KL divergence.\n\nQuestion: What is the difference between neutral features and maximum entropy?\n\nAnswer: Neutral features are features that are not informative indicator of any class, for instance, player in the baseball-hockey",
+      "f1": 0.2887,
+      "em": 0.0
+    },
+    {
+      "idx": 19,
+      "input_token_count": 3593,
+      "context_length": 4512,
+      "question": "What are the baselines?",
+      "gold_answers": [
+        "SVM with unigram, bigram, and trigram features, SVM with average word embedding, SVM with average transformed word embeddings, CNN, ecurrent Convolutional Neural Networks, SVM and deep learning models with comment information",
+        "SVM with unigram, bigram, trigram features, with average word embedding, with average transformed word embeddings, CNN and RCNN, SVM, CNN, RCNN with comment information"
+      ],
+      "prediction": "1. SVM with n-gram or average word embedding feature\n2. SVM with n-gram or average word embedding feature and CNN\n3. SVM with n-gram or average word embedding feature and RCNN\n4. SVM with n-gram or average word embedding feature and LDA\n5. SVM with n-gram or average word embedding feature and CRF\n6.",
+      "f1": 0.2883,
+      "em": 0.0
+    }
+  ],
+  "config": "awq_fused_int2_v2",
+  "config_label": "Fused INT2 v2",
+  "model": "Llama-2-7B"
+}

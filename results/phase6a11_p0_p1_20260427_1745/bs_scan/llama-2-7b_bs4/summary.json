@@ -1,0 +1,320 @@
+{
+  "awq_fp16kv": {
+    "2048": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 900.9533,
+        "std": 1.2399,
+        "p50": 901.0417,
+        "p95": 902.8412,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 125.9216,
+        "std": 5.2107,
+        "p50": 128.1845,
+        "p95": 128.6342,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 31.8119,
+        "std": 1.3932,
+        "p50": 31.205,
+        "p95": 34.3012,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 8637.6303,
+        "std": 0.0297,
+        "p50": 8637.6436,
+        "p95": 8637.6436,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    },
+    "8192": {
+      "status": "oom",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3981.6065,
+        "std": 7.454,
+        "p50": 3984.0407,
+        "p95": 3989.5246,
+        "n": 5
+      },
+      "error": "CUDA out of memory. Tried to allocate 688.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 569.12 MiB is free. Process 3779437 has 626.00 MiB memory in use. Process 4066134 has 2.88 GiB memory"
+    }
+  },
+  "awq_hqq_kv2_axis0": {
+    "2048": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 909.8193,
+        "std": 0.8228,
+        "p50": 909.9879,
+        "p95": 910.9377,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 43.6446,
+        "std": 0.0834,
+        "p50": 43.6224,
+        "p95": 43.7568,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 91.6496,
+        "std": 0.175,
+        "p50": 91.6959,
+        "p95": 91.8099,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 5563.6308,
+        "std": 0.0297,
+        "p50": 5563.644,
+        "p95": 5563.644,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3980.4237,
+        "std": 9.6111,
+        "p50": 3983.0487,
+        "p95": 3992.1389,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 11.7485,
+        "std": 0.0132,
+        "p50": 11.7541,
+        "p95": 11.7627,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 340.4681,
+        "std": 0.3833,
+        "p50": 340.3062,
+        "p95": 340.9506,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 10958.7315,
+        "std": 0.0839,
+        "p50": 10958.769,
+        "p95": 10958.769,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    }
+  },
+  "awq_hqq_kv2_axis1": {
+    "2048": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 908.5794,
+        "std": 0.2864,
+        "p50": 908.5132,
+        "p95": 909.0596,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 41.8216,
+        "std": 0.0912,
+        "p50": 41.7832,
+        "p95": 41.9762,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 95.6448,
+        "std": 0.2082,
+        "p50": 95.7322,
+        "p95": 95.8268,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 5563.6308,
+        "std": 0.0297,
+        "p50": 5563.644,
+        "p95": 5563.644,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3980.8813,
+        "std": 8.0306,
+        "p50": 3982.1098,
+        "p95": 3989.1379,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 11.1815,
+        "std": 0.0067,
+        "p50": 11.1798,
+        "p95": 11.1889,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 357.7325,
+        "std": 0.2148,
+        "p50": 357.787,
+        "p95": 357.9828,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 10958.7315,
+        "std": 0.0839,
+        "p50": 10958.769,
+        "p95": 10958.769,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    }
+  },
+  "awq_fused_int2_v2": {
+    "2048": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 907.8975,
+        "std": 0.2998,
+        "p50": 908.0394,
+        "p95": 908.1414,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 76.5635,
+        "std": 0.0744,
+        "p50": 76.5587,
+        "p95": 76.6734,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 52.2443,
+        "std": 0.0508,
+        "p50": 52.2475,
+        "p95": 52.2997,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 7229.6303,
+        "std": 0.0297,
+        "p50": 7229.6436,
+        "p95": 7229.6436,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    },
+    "8192": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3985.2547,
+        "std": 4.4966,
+        "p50": 3986.0906,
+        "p95": 3989.7539,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 21.8586,
+        "std": 0.0059,
+        "p50": 21.8602,
+        "p95": 21.863,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 182.9943,
+        "std": 0.0491,
+        "p50": 182.9812,
+        "p95": 183.0796,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 17622.7311,
+        "std": 0.0839,
+        "p50": 17622.7686,
+        "p95": 17622.7686,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    }
+  },
+  "awq_fused_adaptive_v2": {
+    "2048": {
+      "status": "ok",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 907.5444,
+        "std": 0.3873,
+        "p50": 907.3743,
+        "p95": 908.0426,
+        "n": 5
+      },
+      "decode_tps": {
+        "mean": 75.9744,
+        "std": 0.0646,
+        "p50": 75.9933,
+        "p95": 76.0319,
+        "n": 5
+      },
+      "decode_ms_per_token": {
+        "mean": 52.6494,
+        "std": 0.0448,
+        "p50": 52.6362,
+        "p95": 52.726,
+        "n": 5
+      },
+      "peak_memory_mb": {
+        "mean": 7357.6303,
+        "std": 0.0297,
+        "p50": 7357.6436,
+        "p95": 7357.6436,
+        "n": 5
+      },
+      "actual_new_tokens": 128.0
+    },
+    "8192": {
+      "status": "oom",
+      "batch_size": 4,
+      "generation_length": 128,
+      "force_min_new_tokens": true,
+      "ttft_ms": {
+        "mean": 3989.0017,
+        "std": 3.4824,
+        "p50": 3988.154,
+        "p95": 3994.3943,
+        "n": 5
+      },
+      "error": "CUDA out of memory. Tried to allocate 688.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 613.12 MiB is free. Process 3779437 has 626.00 MiB memory in use. Process 4066134 has 2.88 GiB memory"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "512": {
+    "awq_fp16kv": {
+      "ppl": 5.7026,
+      "mean_nll": 1.740919,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        2.8482,
+        4.0199,
+        4.8839,
+        7.0691,
+        6.7981,
+        6.3684,
+        10.2678,
+        6.3646
+      ],
+      "elapsed_sec": 28.5,
+      "config": "awq_fp16kv",
+      "prefix_len": 512
+    },
+    "awq_hqq_kv2_axis1": {
+      "ppl": 6.1297,
+      "mean_nll": 1.813143,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        3.2714,
+        4.3114,
+        5.0825,
+        7.1829,
+        7.5645,
+        7.2298,
+        10.393,
+        6.8095
+      ],
+      "elapsed_sec": 37.8,
+      "config": "awq_hqq_kv2_axis1",
+      "prefix_len": 512
+    },
+    "awq_fused_int2_v2": {
+      "ppl": 6.0446,
+      "mean_nll": 1.799163,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        3.2316,
+        4.1618,
+        4.896,
+        7.4279,
+        7.3001,
+        6.7382,
+        11.0805,
+        6.685
+      ],
+      "elapsed_sec": 31.8,
+      "config": "awq_fused_int2_v2",
+      "prefix_len": 512
+    },
+    "awq_fused_adaptive_v2": {
+      "ppl": 5.9816,
+      "mean_nll": 1.788685,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        3.1593,
+        4.1699,
+        4.8242,
+        7.3498,
+        7.2995,
+        6.7516,
+        10.8698,
+        6.5493
+      ],
+      "elapsed_sec": 31.9,
+      "config": "awq_fused_adaptive_v2",
+      "prefix_len": 512
+    }
+  },
+  "1024": {
+    "awq_fp16kv": {
+      "ppl": 5.7307,
+      "mean_nll": 1.745842,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        4.5938,
+        5.1258,
+        6.3879,
+        5.7052,
+        8.177,
+        9.6346,
+        3.7755,
+        4.5574
+      ],
+      "elapsed_sec": 27.6,
+      "config": "awq_fp16kv",
+      "prefix_len": 1024
+    },
+    "awq_hqq_kv2_axis1": {
+      "ppl": 5.9994,
+      "mean_nll": 1.791659,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        4.9587,
+        5.2681,
+        6.6273,
+        6.275,
+        8.2551,
+        9.769,
+        4.1525,
+        4.6133
+      ],
+      "elapsed_sec": 39.8,
+      "config": "awq_hqq_kv2_axis1",
+      "prefix_len": 1024
+    },
+    "awq_fused_int2_v2": {
+      "ppl": 5.9839,
+      "mean_nll": 1.789068,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        4.9669,
+        5.0744,
+        6.4213,
+        6.4995,
+        8.6864,
+        10.1244,
+        3.8698,
+        4.5918
+      ],
+      "elapsed_sec": 32.3,
+      "config": "awq_fused_int2_v2",
+      "prefix_len": 1024
+    },
+    "awq_fused_adaptive_v2": {
+      "ppl": 5.9754,
+      "mean_nll": 1.787653,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        5.0107,
+        5.0288,
+        6.5005,
+        6.3482,
+        8.6222,
+        10.1737,
+        3.8798,
+        4.5928
+      ],
+      "elapsed_sec": 32.1,
+      "config": "awq_fused_adaptive_v2",
+      "prefix_len": 1024
+    }
+  },
+  "2048": {
+    "awq_fp16kv": {
+      "ppl": 4.8932,
+      "mean_nll": 1.587842,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        5.5654,
+        6.5099,
+        5.3433,
+        7.2586,
+        2.9788,
+        6.8694,
+        3.0244,
+        3.7792
+      ],
+      "elapsed_sec": 28.8,
+      "config": "awq_fp16kv",
+      "prefix_len": 2048
+    },
+    "awq_hqq_kv2_axis1": {
+      "ppl": 5.1942,
+      "mean_nll": 1.647551,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        6.2452,
+        6.5276,
+        5.8888,
+        7.7316,
+        3.2299,
+        7.2323,
+        2.9866,
+        4.0919
+      ],
+      "elapsed_sec": 42.8,
+      "config": "awq_hqq_kv2_axis1",
+      "prefix_len": 2048
+    },
+    "awq_fused_int2_v2": {
+      "ppl": 5.0525,
+      "mean_nll": 1.619887,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        6.138,
+        6.6428,
+        5.6566,
+        6.8938,
+        3.1291,
+        7.4638,
+        2.9769,
+        3.8418
+      ],
+      "elapsed_sec": 33.2,
+      "config": "awq_fused_int2_v2",
+      "prefix_len": 2048
+    },
+    "awq_fused_adaptive_v2": {
+      "ppl": 5.0224,
+      "mean_nll": 1.613906,
+      "n_samples": 8,
+      "n_tokens": 1024,
+      "per_sample_ppls": [
+        5.9392,
+        6.5574,
+        5.5081,
+        6.9157,
+        3.1883,
+        7.3795,
+        3.0198,
+        3.8408
+      ],
+      "elapsed_sec": 33.0,
+      "config": "awq_fused_adaptive_v2",
+      "prefix_len": 2048
+    }
+  }
+}
