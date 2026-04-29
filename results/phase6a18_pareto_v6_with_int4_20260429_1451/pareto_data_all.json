@@ -1,0 +1,386 @@
+{
+  "ctx2048_bs1": {
+    "useful": {
+      "Qwen2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 35.8876,
+          "ppl": 5.3303
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 39.3501,
+          "ppl": 5.316
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 36.5454,
+          "ppl": 5.4498
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 35.7003,
+          "ppl": 5.5667
+        }
+      ],
+      "Llama-2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 34.0208,
+          "ppl": 5.1264
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 38.4973,
+          "ppl": 5.1308
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 33.5897,
+          "ppl": 5.3109
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 33.8439,
+          "ppl": 5.3377
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 32.973,
+          "ppl": 6.2716
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 36.9465,
+          "ppl": 6.2352
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 31.9086,
+          "ppl": 6.6327
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 31.8483,
+          "ppl": 6.7998
+        }
+      ]
+    },
+    "hqq_supp": {
+      "Qwen2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 31.657,
+          "ppl": 2076.3245
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 31.5351,
+          "ppl": 50883.362
+        }
+      ],
+      "Llama-2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 25.3867,
+          "ppl": 69.0585
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 25.3867,
+          "ppl": 5.4302
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 27.3139,
+          "ppl": 102.1559
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 27.3139,
+          "ppl": 7.2031
+        }
+      ]
+    }
+  },
+  "ctx2048_bs4": {
+    "useful": {
+      "Qwen2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 120.2948,
+          "ppl": 5.3303
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 133.1449,
+          "ppl": 5.316
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 120.6765,
+          "ppl": 5.4498
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 121.4357,
+          "ppl": 5.5667
+        }
+      ],
+      "Llama-2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 74.1951,
+          "ppl": 5.1264
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 125.5014,
+          "ppl": 5.1308
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 75.7575,
+          "ppl": 5.3109
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 76.4936,
+          "ppl": 5.3377
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 111.2878,
+          "ppl": 6.2716
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 119.2399,
+          "ppl": 6.2352
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 108.93,
+          "ppl": 6.6327
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 108.1324,
+          "ppl": 6.7998
+        }
+      ]
+    },
+    "hqq_supp": {
+      "Qwen2-7B": [],
+      "Llama-2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 43.7068,
+          "ppl": 69.0585
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 43.7068,
+          "ppl": 5.4302
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 92.26,
+          "ppl": 102.1559
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 92.26,
+          "ppl": 7.2031
+        }
+      ]
+    }
+  },
+  "ctx8192_bs1": {
+    "useful": {
+      "Qwen2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 29.9011,
+          "ppl": 5.3303
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 32.6544,
+          "ppl": 5.316
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 30.3549,
+          "ppl": 5.4498
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 29.7344,
+          "ppl": 5.5667
+        }
+      ],
+      "Llama-2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 18.056,
+          "ppl": 5.1264
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 31.2036,
+          "ppl": 5.1308
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 18.5411,
+          "ppl": 5.3109
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 18.7415,
+          "ppl": 5.3377
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 27.1632,
+          "ppl": 6.2716
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 29.4811,
+          "ppl": 6.2352
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 26.4166,
+          "ppl": 6.6327
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 26.5834,
+          "ppl": 6.7998
+        }
+      ]
+    },
+    "hqq_supp": {
+      "Qwen2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 26.2893,
+          "ppl": 2076.3245
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 26.6123,
+          "ppl": 50883.362
+        }
+      ],
+      "Llama-2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 10.5071,
+          "ppl": 69.0585
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 10.5071,
+          "ppl": 5.4302
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 22.2962,
+          "ppl": 102.1559
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 22.2962,
+          "ppl": 7.2031
+        }
+      ]
+    }
+  },
+  "ctx8192_bs4": {
+    "useful": {
+      "Qwen2-7B": [],
+      "Llama-2-7B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 20.7685,
+          "ppl": 5.1264
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 21.6294,
+          "ppl": 5.3109
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 21.9286,
+          "ppl": 5.3377
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "Fused INT4 v2",
+          "tps": 47.885,
+          "ppl": 6.2716
+        },
+        {
+          "label": "FP16 KV",
+          "tps": 66.6092,
+          "ppl": 6.2352
+        },
+        {
+          "label": "Fused Adaptive v2",
+          "tps": 48.8013,
+          "ppl": 6.6327
+        },
+        {
+          "label": "Fused INT2 v2",
+          "tps": 49.0748,
+          "ppl": 6.7998
+        }
+      ]
+    },
+    "hqq_supp": {
+      "Qwen2-7B": [],
+      "Llama-2-7B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 11.7915,
+          "ppl": 69.0585
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 11.7915,
+          "ppl": 5.4302
+        }
+      ],
+      "Llama-3-8B": [
+        {
+          "label": "HQQ axis=0",
+          "tps": 35.1555,
+          "ppl": 102.1559
+        },
+        {
+          "label": "HQQ axis=1",
+          "tps": 35.1555,
+          "ppl": 7.2031
+        }
+      ]
+    }
+  }
+}

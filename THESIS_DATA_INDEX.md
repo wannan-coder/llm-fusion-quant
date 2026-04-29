@@ -1,13 +1,23 @@
 # 学位论文实验数据与图表统一索引
 
-> 最后更新：2026-04-28（Phase 6A.17b OOM 边界 fragmentation 修复完成 —— 最强单点 +82.9% → **+86.8%**）
+> 最后更新：**2026-04-29**（Phase 6A.18 Pareto plot v6 完成 + 研究动机独立成文）
 > 模型：Qwen2-7B / Llama-2-7B / Llama-3-8B（全部 AWQ W4A16）
 > 硬件：单卡 RTX 4090
-> 这是论文写作时**唯一需要看的入口文档** —— 全部数据、图、文档都从这里链接进去。
+> 这是论文写作时**唯一需要看的数据/图表入口** —— 全部数据、图、文档都从这里链接进去。
 
 ---
 
-## 0. 论文主张（一句话）
+## 0. 先读：研究动机（论文 §Introduction 蓝本）
+
+**完整动机叙事见 [`docs/thesis_motivation.md`](docs/thesis_motivation.md)**——按"领域 → 问题 → 解决 → 效果"展开，含中英文摘要候选。所有其他文档（含本索引下面的章节）的"动机"小节都不再重复领域背景，只引用这里。
+
+一句话浓缩：
+
+> 长上下文 LLM 推理中 KV cache 是新瓶颈；KIVI 解决了 sub-3-bit 量化布局可行性但**所有层均匀 INT2**，且**不集成到 HuggingFace transformers**（生态内 HQQ 后端不可用）。本文在 KIVI 布局上提出**敏感度感知的 per-layer 自适应位宽分配**，并提供 Triton 实现填补生态空白；3 模型上严格 Pareto 支配 uniform INT2，系统几乎免费。
+
+---
+
+## 0.5 论文主张（一句话）
 
 **在 KIVI [Liu et al. 2024] 提出的 K-per-channel + V-per-token 量化布局基础上，
 我们提出基于敏感度的 per-layer 自适应位宽分配框架。在三个模型上 Adaptive 在 Pareto
@@ -40,22 +50,32 @@
 | **6A.16** | **Uniform INT4 baseline**（PPL + 系统） | ✅ 新 | `results/phase6a16_uniform_int4_baseline_20260428_1207/` | [`RESULTS_OVERVIEW.md`](results/phase6a16_uniform_int4_baseline_20260428_1207/RESULTS_OVERVIEW.md) |
 | **6A.17** | **系统侧完整 grid**（5 配置 × 3 模型 × 6 cells，统一 run） | ✅ 新 | `results/phase6a17_system_full_grid_20260428_1557/` | [`RESULTS_OVERVIEW.md`](results/phase6a17_system_full_grid_20260428_1557/RESULTS_OVERVIEW.md) |
 | **6A.17b** | **OOM 边界 fragmentation 修复**（cold-start subprocess + 切换 GPU） | ✅ 新 | `results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/` | [`RESULTS_OVERVIEW.md`](results/phase6a17b_oom_boundary_rerun_gpu1_20260428_2014/RESULTS_OVERVIEW.md) |
+| **6A.18** | **Pareto plot v6 加 INT4 点**（主图最终版） | ✅ 新 2026-04-29 | `results/phase6a18_pareto_v6_with_int4_20260429_1451/` | [`RESULTS_OVERVIEW.md`](results/phase6a18_pareto_v6_with_int4_20260429_1451/RESULTS_OVERVIEW.md) |
 
 ---
 
 ## 2. 论文核心证据（按章节组织）
 
-### §1 论文图 1（主图）：Pareto 严格支配
+### §1 论文图 1（主图）：Pareto 严格支配（**v6 含 INT4，最终版**）
 
-**首选**：[`phase6a11_p0_p1_20260427_1745/pareto/pareto_main_ctx2048_bs4.png`](results/phase6a11_p0_p1_20260427_1745/pareto/pareto_main_ctx2048_bs4.png)
+**首选（v6，2026-04-29）**：
+[`phase6a18_pareto_v6_with_int4_20260429_1451/figures/pareto_main_ctx2048_bs4.png`](results/phase6a18_pareto_v6_with_int4_20260429_1451/figures/pareto_main_ctx2048_bs4.png)
 
-3-panel × (Qwen2 / Llama-2 / Llama-3) × ctx=2048 bs=4。每 panel 显示 Adaptive Diamond
-在 INT2 hollow Circle 左侧（更低 PPL）+ 同高度（同 tps）→ Pareto 严格支配。
+3-panel × (Qwen2 / Llama-2 / Llama-3) × ctx=2048 bs=4。**4 个 useful 配置**：
+FP16 灰星 ≈ INT4 蓝方 → Adaptive 绿钻 → INT2 橙圆，frontier 单调清晰。
 
-备选其他 (ctx, bs) 组合：[`phase6a11_p0_p1_20260427_1745/pareto/`](results/phase6a11_p0_p1_20260427_1745/pareto/)
-4 张主图（ctx ∈ {2048, 8192} × bs ∈ {1, 4}）+ 4 张附录补充图（含 HQQ 失败点）。
+**杀手单点**（边界 trade-off）：
+[`phase6a18_*/figures/pareto_main_ctx8192_bs4.png`](results/phase6a18_pareto_v6_with_int4_20260429_1451/figures/pareto_main_ctx8192_bs4.png)
+—— Llama-2 panel：FP16 OOM，INT4/Adaptive/INT2 都跑通，peak memory 严格按 nbits 排序。
 
-**图说明**：[`pareto/README.md`](results/phase6a11_p0_p1_20260427_1745/pareto/README.md)
+**4 个 (ctx, bs) 主图 + 4 个 supp 全图**（supp 含 HQQ 失败点 + log-x scale）：
+[`phase6a18_*/figures/`](results/phase6a18_pareto_v6_with_int4_20260429_1451/figures/)
+
+**图说明**：[`figures/README.md`](results/phase6a18_pareto_v6_with_int4_20260429_1451/figures/README.md)
+**结果说明**：[`RESULTS_OVERVIEW.md`](results/phase6a18_pareto_v6_with_int4_20260429_1451/RESULTS_OVERVIEW.md)
+**生成脚本**：[`experiments/step6a18_pareto_plot_v6.py`](experiments/step6a18_pareto_plot_v6.py)（[模块说明](experiments/step6a18_pareto_plot_v6.md)）
+
+> 旧 v5（3 配置，无 INT4）保留在 [`phase6a11_p0_p1_20260427_1745/pareto/`](results/phase6a11_p0_p1_20260427_1745/pareto/)，**论文以 v6 为准**。
 
 ### §2 论文表 1：三模型 PPL 对照（含 INT4 新基线）
 
@@ -208,6 +228,7 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 | **Phase 6A.16 INT4 baseline 叙事调整** | [`docs/phase6a16_int4_findings.md`](docs/phase6a16_int4_findings.md) |
 | **Phase 6A.17 系统 full grid 关键发现** | [`docs/phase6a17_findings.md`](docs/phase6a17_findings.md) |
 | **Phase 6A.17b OOM fragmentation 修复** | [`docs/phase6a17b_oom_fragmentation_fix.md`](docs/phase6a17b_oom_fragmentation_fix.md) |
+| **相关工作对比（KIVI / GEAR / MiKV / SqueezeLLM / HQQ）** | [`docs/related_work_comparison.md`](docs/related_work_comparison.md) |
 
 ---
 
@@ -270,7 +291,9 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 
 ### 待做 ⏳
 
-- [ ] Pareto plot v6（在现有 3-panel 上加 INT4 点）
+- [x] ~~Pareto plot v6（在现有 3-panel 上加 INT4 点）~~ → ✅ **2026-04-29 完成**（[`phase6a18`](results/phase6a18_pareto_v6_with_int4_20260429_1451/)）
+- [x] ~~相关工作对比文档~~ → ✅ **2026-04-29 完成**（[`docs/related_work_comparison.md`](docs/related_work_comparison.md)）
+- [ ] Phase 6B Jetson 边缘部署实验执行（框架已搭，[`docs/phase6b_design.md`](docs/phase6b_design.md)）
 - [ ] Llama 多 ctx PPL 扩展到 ctx≥4096
 - [ ] Multi-needle NIAH（如想强化任务级证据）
 - [ ] Uniform INT3 baseline（找真正的 Pareto knee point，可选）
@@ -285,15 +308,15 @@ n=20 噪声大，结果矛盾。论文写作建议**降级为辅助证据或放�
 
 ## 7. 一句话总结
 
-**Phase 6A.5b → 6A.17 全部完成（约 97% 进度）。
-主线证据完整：3 模型 Pareto 严格支配 + 3 个独立消融（位宽 / residual / group size）+
+**Phase 6A.5b → 6A.18 全部完成（约 99% 进度，论文图表全部就绪）。
+主线证据完整：3 模型 Pareto 严格支配（4 配置 v6 主图）+ 3 个独立消融（位宽 / residual / group size）+
 任务级 NIAH safety check（短 + 长 ctx）+ KIVI 算法等价性证明（防御性）+ Uniform INT4 baseline（叙事重定位）+
-**系统侧完整 grid（6A.17，84 cells，3 张主图）**。
+**系统侧完整 grid（6A.17，84 cells，3 张主图）+ Pareto v6 论文主图（6A.18，4 panel × 2 mode）**。
 意外加分：g=32 优于 KIVI 默认 g=64（独立小卖点）+ INT4 KV 几乎无损（≤0.6% 退化）+
-**Llama-2 ctx=8192 bs=4 边界点 Adaptive 是唯一 Triton 配置跑通**（杀手级单点）。
+**Llama-2 ctx=8192 bs=4 边界点 FP16 OOM 而 3 个 Triton 量化都跑通**（杀手级单点）。
 论文叙事 v3：从"接近 FP16 quality"改为"在 2-3 bit memory regime 内 sensitivity-aware
-allocation 严格优于 uniform；Triton 后端 vs HQQ 加速 +14%~+83%"。
-剩余仅 Pareto plot v6（加 INT4 点）即可正式投稿/答辩。**
+allocation 严格优于 uniform；Triton 后端 vs HQQ 加速 +14%~+87%"。
+**剩余可选**：Phase 6B Jetson 边缘部署实验执行（论文 §4.6 边缘部署章节，框架已搭好）。**
 
 ---
 
